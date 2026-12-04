@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "309540672931",
+    "project_id": "gofreee-c581f",
+    "storage_bucket": "gofreee-c581f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309540672931:android:fd11efc48ce931ea403616",
+        "android_client_info": {
+          "package_name": "com.example.kirana_os"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDioKZ7YRPgY0BXeT4BA3MMY1fwWWPS3wI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309540672931:android:564e69af1faccc52403616",
+        "android_client_info": {
+          "package_name": "com.kiranaos.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDioKZ7YRPgY0BXeT4BA3MMY1fwWWPS3wI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

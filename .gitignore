@@ -1,0 +1,65 @@
+# ===== Secrets: never commit =====
+backend/serviceAccountKey.json
+serviceAccountKey*.json
+backend/.env
+assets/.env
+.env
+
+# ===== Python backend =====
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== Flutter / Dart =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.lock.bak
+coverage/
+
+# ===== Android =====
+android/.gradle/
+android/local.properties
+android/.idea/
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# ===== iOS / macOS =====
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Pods/
+macos/Flutter/ephemeral/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# ===== IDE / editor =====
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ===== Logs and temp =====
+*.log
+*.tmp
