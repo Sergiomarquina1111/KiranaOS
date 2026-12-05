@@ -8,7 +8,7 @@ from app.firebase_client import init_firebase
 def current_user(authorization: str | None = Header(default=None)) -> dict:
     """Checks the Firebase login token the Flutter app sends in the Authorization header."""
     if not AUTH_ENABLED:
-        return {"uid": "dev-user"}
+        return {"uid": "demo-shop", "email": "demo@kiranaos.local"}
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Please sign in first")
     token = authorization.removeprefix("Bearer ").strip()

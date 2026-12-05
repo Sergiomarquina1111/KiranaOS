@@ -1,32 +1,25 @@
-from datetime import datetime, timezone
-
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.auth import current_user
-from app.firebase_client import get_db
+from app.core.tenancy import ShopStore, get_shop_store
 from app.models import ProductIn
 
-router = APIRouter(prefix="/products", tags=["products"], dependencies=[Depends(current_user)])
+router = APIRouter(prefix="/products", tags=["products"])
 
 
 @router.get("")
-def list_products():
-    db = get_db()
-    return [{"id": d.id, **d.to_dict()} for d in db.collection("products").stream()]
+def list_products(store: ShopStore = Depends(get_shop_store)):
+    return store.list_products()
 
 
-@router.get("/{barcode}")
-def get_product(barcode: str):
-    snap = get_db().collection("products").document(barcode).get()
-    if not snap.exists:
+@router.get("/{sku_or_barcode}")
+def get_product(sku_or_barcode: str, store: ShopStore = Depends(get_shop_store)):
+    product = store.get_product(sku_or_barcode)
+    if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
-    return {"id": snap.id, **snap.to_dict()}
+    return product
 
 
 @router.post("", status_code=201)
-def add_or_update_product(product: ProductIn):
-    """Creates a product, or updates it if the barcode already exists."""
-    data = product.model_dump(exclude={"barcode"})
-    data["updated_at"] = datetime.now(timezone.utc)
-    get_db().collection("products").document(product.barcode).set(data, merge=True)
-    return {"id": product.barcode, **data}
+def add_or_update_product(product: ProductIn, store: ShopStore = Depends(get_shop_store)):
+    """Creates a product, or updates it if the SKU already exists."""
+    return store.upsert_product(product)

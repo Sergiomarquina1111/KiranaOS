@@ -2,9 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
-from app.routes import agent, dashboard, products, sales, udhaar
+from app.routes import agent, dashboard, products, sales, shop, udhaar
 
-app = FastAPI(title="Kirana OS API", version="0.2.0")
+app = FastAPI(title="Kirana OS API", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,8 +16,15 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "version": "2.0.0"}
 
 
-for router in (products.router, sales.router, udhaar.router, dashboard.router, agent.router):
+for router in (
+    shop.router,
+    products.router,
+    sales.router,
+    udhaar.router,
+    dashboard.router,
+    agent.router,
+):
     app.include_router(router)
