@@ -46,6 +46,16 @@ service cloud.firestore {
         allow read, write: if isShopOwner(shopId);
       }
 
+      match /agent_runs/{runId} {
+        allow read: if isShopOwner(shopId);
+        allow write: if false;
+      }
+
+      match /agent_actions/{actionId} {
+        allow read: if isShopOwner(shopId);
+        allow write: if false;
+      }
+
       match /idempotency/{key} {
         allow read, create: if isShopOwner(shopId);
         allow update, delete: if false;

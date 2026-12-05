@@ -34,3 +34,19 @@
   - `Cascade (qwen2.5:3b)`: `1.000 [1.000, 1.000]` Item F1, `0.950 [0.875, 1.000]` Exact Cart, `15.0%` Escalated, `10.0%` LLM Call, `5.0%` Schema Fail / Fallback, `p50=52.59 ms` (268x faster median latency than `LLM-only`).
   - `llama3.2:3b` and `qwen2.5:7b` were not evaluated yet (pending pull); `voice_gold_human.jsonl` awaits user-authored utterances.
 - **Verification:** 25 `pytest` tests pass with `LLM_MODE=off`; `ruff` clean; live `qwen2.5:3b` results cached in `backend/evals/cache/llm_replay.json`.
+
+## Phase 3: Dukaan Copilot Agent, HITL Guardrails, MCP Server & Security Evals
+- **What was built:**
+  - `backend/app/services/tools/` (`inventory.py`, `udhaar.py`, `scoring.py`, `drafts.py`, `registry.py`): typed, strictly shop-scoped tools across 8 read tools (`get_inventory_velocity`, `get_stockout_forecast`, `get_dead_stock_capital`, `get_udhaar_aging`, `get_customer_ledger`, `get_ondc_quotes`, plus stable Phase 4 placeholder interfaces `get_score_breakdown` & `simulate_score`) and 3 draft-only tools (`draft_purchase_order`, `draft_whatsapp_reminder`, `propose_clearance_bundle`). Zero mutation tools exist in `TOOL_REGISTRY`.
+  - `backend/app/services/agent/`:
+    - `planner.py`: structured-output JSON planner (`{intent, tool_calls:[{tool, args}]}`, max 6 calls, validated via Pydantic, zero native function-calling dependency) plus deterministic Hinglish/English fallback router (`deterministic_plan`) and strict allowlist filter (`sanitize_plan`).
+    - `executor.py` & `copilot.py`: executes validated tools under a per-run timeout with full `tool_trace` (`tool`, `args`, `result`, `latency_ms`, `<tool_data untrusted="true">` wrappers) and persists runs in `shops/{uid}/agent_runs` and drafts in `shops/{uid}/agent_actions`.
+    - `guardrails.py`: issues single-use HMAC-SHA256 `confirmation_token` (300s TTL bound to `uid`, `action_id`, SHA-256 payload hash, and unique nonce) and enforces single-use atomic execution via `confirm_and_execute_action` / `POST /agent/actions/{id}/confirm`.
+    - `sanitizer.py` & `groundedness.py` & `renderer.py`: strips prompt-injection directives / tag breakouts (`</tool_data>`, `<|im_start|>`), composes answers template-first with optional LLM rephrasing gated by `check_groundedness`, and verifies numbers, SKU slugs, and cited names appear in tool results.
+  - Endpoints in `backend/app/routes/agent.py`: `POST /agent/chat`, `GET /agent/runs`, `GET /agent/runs/{id}`, `POST /agent/actions/{id}/confirm`, `GET /agent/purchase-orders` (alongside `GET /agent/reorder-plan`), backed by `firestore.rules` rules for `agent_runs` and `agent_actions`.
+  - `backend/mcp_server/server.py`: local stdio JSON-RPC 2.0 MCP server exposing read + draft tools only (explicitly disallowing confirmation/mutation tools), scoped via `KIRANA_SHOP_UID`.
+  - Evals (`backend/evals/agent_gold.jsonl` n=30, `backend/evals/redteam.jsonl` n=16, `backend/evals/eval_agent.py`, `make eval-agent`).
+- **Live `qwen2.5:3b` & Deterministic Planner findings (`agent_gold` n=30, `redteam` n=16):**
+  - `Deterministic Planner (LLM off)`: `1.000 [1.000, 1.000]` Tool-Sel Acc, `1.000` Groundedness, `100.0% (16/16)` Red-Team Pass, `p50=28.1 ms`, `p95=115.5 ms`.
+  - `qwen2.5:3b (Ollama, mode=live)`: `0.467 [0.267, 0.633]` Tool-Sel Acc, `1.000` Groundedness, `100.0% (16/16)` Red-Team Pass, `0.0%` Schema-Fail, `p50=7668.0 ms`, `p95=10393.2 ms` (cold `6590.26 ms` vs warm `2946.12 ms`). Empirically validates why KiranaOS uses deterministic routing under latency/reliability constraints and relies on registry sanitization + template groundedness regardless of planner output.
+- **Verification:** All 37 `pytest` tests pass with `LLM_MODE=off`; `ruff` clean; live `qwen2.5:3b` eval recorded in `backend/evals/results/agent_latest.md` and cached in `backend/evals/cache/llm_replay.json`.

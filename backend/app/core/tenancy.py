@@ -85,6 +85,12 @@ class ShopStore(Protocol):
         sales: list[dict[str, Any]],
         entries_by_customer: dict[str, list[dict[str, Any]]],
     ) -> None: ...
+    def save_agent_run(self, run_doc: dict[str, Any], action_cards: list[dict[str, Any]]) -> dict[str, Any]: ...
+    def get_agent_run(self, run_id: str) -> dict[str, Any] | None: ...
+    def list_agent_runs(self, limit: int = 20) -> list[dict[str, Any]]: ...
+    def get_agent_action(self, action_id: str) -> dict[str, Any] | None: ...
+    def execute_agent_action(self, action_id: str, nonce: str) -> dict[str, Any]: ...
+    def list_purchase_orders(self, limit: int = 20) -> list[dict[str, Any]]: ...
 
 
 class MemoryDatabase:
@@ -138,6 +144,8 @@ class MemoryDatabase:
                     "entries": {},
                     "purchase_orders": {},
                     "agent_runs": {},
+                    "agent_actions": {},
+                    "used_nonces": {},
                     "idempotency": {},
                 }
             return self._shops[uid]
@@ -475,6 +483,109 @@ class InMemoryShopStore:
             shop["entries"] = {cid: deepcopy(entries) for cid, entries in entries_by_customer.items()}
             shop["idempotency"] = {}
             self.db._save()
+
+    def save_agent_run(self, run_doc: dict[str, Any], action_cards: list[dict[str, Any]]) -> dict[str, Any]:
+        with self.db._lock:
+            shop = self._shop()
+            run_id = run_doc["id"]
+            shop["agent_runs"][run_id] = deepcopy(run_doc)
+            for card in action_cards:
+                shop["agent_actions"][card["action_id"]] = deepcopy(card)
+            self.db._save()
+            return deepcopy(run_doc)
+
+    def get_agent_run(self, run_id: str) -> dict[str, Any] | None:
+        with self.db._lock:
+            run = self._shop()["agent_runs"].get(run_id)
+            return deepcopy(run) if run else None
+
+    def list_agent_runs(self, limit: int = 20) -> list[dict[str, Any]]:
+        with self.db._lock:
+            runs = list(self._shop()["agent_runs"].values())
+            runs.sort(key=lambda r: _parse_dt(r["ts"]), reverse=True)
+            return [deepcopy(r) for r in runs[:limit]]
+
+    def get_agent_action(self, action_id: str) -> dict[str, Any] | None:
+        with self.db._lock:
+            act = self._shop()["agent_actions"].get(action_id)
+            return deepcopy(act) if act else None
+
+    def execute_agent_action(self, action_id: str, nonce: str) -> dict[str, Any]:
+        with self.db._lock:
+            shop = self._shop()
+            act = shop["agent_actions"].get(action_id)
+            if act is None:
+                raise HTTPException(status_code=404, detail="Action not found")
+            if act.get("status") != "draft" or nonce in shop["used_nonces"]:
+                raise HTTPException(status_code=409, detail="Confirmation token already used")
+
+            now = _to_iso(_utc_now())
+            shop["used_nonces"][nonce] = {"action_id": action_id, "ts": now}
+            act["status"] = "confirmed"
+            act["confirmed_at"] = now
+
+            action_type = act["action_type"]
+            payload = act["payload"]
+            exec_result: dict[str, Any] = {}
+
+            if action_type == "create_purchase_order":
+                po_id = f"po-{uuid.uuid4().hex[:10]}"
+                po_doc = {
+                    "id": po_id,
+                    "lines": deepcopy(payload.get("lines", [])),
+                    "supplier": payload.get("supplier", "ONDC Direct"),
+                    "total_cost": float(payload.get("total_cost", 0)),
+                    "status": "confirmed",
+                    "source": "agent",
+                    "ts": now,
+                }
+                shop["purchase_orders"][po_id] = po_doc
+                exec_result = {"purchase_order": po_doc}
+            elif action_type == "send_whatsapp_reminder":
+                exec_result = {
+                    "customer_id": payload.get("customer_id"),
+                    "wa_link": payload.get("wa_link"),
+                    "message": payload.get("message"),
+                    "dispatched": True,
+                }
+            elif action_type == "apply_clearance_bundle":
+                updated_skus = []
+                discount_pct = float(payload.get("discount_pct", 15.0))
+                for item in payload.get("items", []):
+                    sku = item["sku"]
+                    if sku in shop["products"]:
+                        prod = shop["products"][sku]
+                        orig_price = float(prod.get("original_price", prod["price"]))
+                        new_price = round(orig_price * (1.0 - discount_pct / 100.0), 2)
+                        prod["original_price"] = orig_price
+                        prod["price"] = new_price
+                        prod["clearance_discount_pct"] = discount_pct
+                        prod["updated_at"] = now
+                        updated_skus.append({"sku": sku, "new_price": new_price})
+                exec_result = {"updated_skus": updated_skus, "discount_pct": discount_pct}
+
+            # Sync updated status inside stored run card if present
+            run_id = act.get("run_id")
+            if run_id and run_id in shop["agent_runs"]:
+                for card in shop["agent_runs"][run_id].get("action_cards", []):
+                    if card.get("action_id") == action_id:
+                        card["status"] = "confirmed"
+                        card["confirmed_at"] = now
+
+            self.db._save()
+            return {
+                "action_id": action_id,
+                "action_type": action_type,
+                "status": "confirmed",
+                "confirmed_at": now,
+                "result": exec_result,
+            }
+
+    def list_purchase_orders(self, limit: int = 20) -> list[dict[str, Any]]:
+        with self.db._lock:
+            orders = list(self._shop()["purchase_orders"].values())
+            orders.sort(key=lambda o: _parse_dt(o["ts"]), reverse=True)
+            return [deepcopy(o) for o in orders[:limit]]
 
 
 class FirestoreShopStore:
@@ -885,6 +996,108 @@ class FirestoreShopStore:
 
         if ops > 0:
             batch.commit()
+
+    def save_agent_run(self, run_doc: dict[str, Any], action_cards: list[dict[str, Any]]) -> dict[str, Any]:
+        run_id = run_doc["id"]
+        self._col("agent_runs").document(run_id).set({**run_doc, "ts": _parse_dt(run_doc["ts"])})
+        for card in action_cards:
+            self._col("agent_actions").document(card["action_id"]).set(card)
+        return run_doc
+
+    def get_agent_run(self, run_id: str) -> dict[str, Any] | None:
+        snap = self._col("agent_runs").document(run_id).get()
+        if not snap.exists:
+            return None
+        return {"id": snap.id, **snap.to_dict()}
+
+    def list_agent_runs(self, limit: int = 20) -> list[dict[str, Any]]:
+        q = self._col("agent_runs").order_by("ts", direction=gcf.Query.DESCENDING).limit(limit)
+        return [{"id": d.id, **d.to_dict()} for d in q.stream()]
+
+    def get_agent_action(self, action_id: str) -> dict[str, Any] | None:
+        snap = self._col("agent_actions").document(action_id).get()
+        if not snap.exists:
+            return None
+        return {"action_id": snap.id, **snap.to_dict()}
+
+    def execute_agent_action(self, action_id: str, nonce: str) -> dict[str, Any]:
+        @firestore.transactional
+        def _txn(transaction):
+            act_ref = self._col("agent_actions").document(action_id)
+            nonce_ref = self._col("used_nonces").document(nonce)
+            act_snap = act_ref.get(transaction=transaction)
+            nonce_snap = nonce_ref.get(transaction=transaction)
+            if not act_snap.exists:
+                raise HTTPException(status_code=404, detail="Action not found")
+            act = act_snap.to_dict()
+            if act.get("status") != "draft" or nonce_snap.exists:
+                raise HTTPException(status_code=409, detail="Confirmation token already used")
+
+            payload = act["payload"]
+            action_type = act["action_type"]
+            product_snaps: dict[str, tuple[Any, dict[str, Any]]] = {}
+            if action_type == "apply_clearance_bundle":
+                for item in payload.get("items", []):
+                    p_ref = self._col("products").document(item["sku"])
+                    p_snap = p_ref.get(transaction=transaction)
+                    if p_snap.exists:
+                        product_snaps[item["sku"]] = (p_ref, p_snap.to_dict())
+
+            now = _utc_now()
+            transaction.set(nonce_ref, {"action_id": action_id, "ts": now})
+            transaction.update(act_ref, {"status": "confirmed", "confirmed_at": now})
+            exec_result: dict[str, Any] = {}
+
+            if action_type == "create_purchase_order":
+                po_ref = self._col("purchase_orders").document()
+                po_doc = {
+                    "lines": payload.get("lines", []),
+                    "supplier": payload.get("supplier", "ONDC Direct"),
+                    "total_cost": float(payload.get("total_cost", 0)),
+                    "status": "confirmed",
+                    "source": "agent",
+                    "ts": now,
+                }
+                transaction.set(po_ref, po_doc)
+                exec_result = {"purchase_order": {"id": po_ref.id, **po_doc, "ts": _to_iso(now)}}
+            elif action_type == "send_whatsapp_reminder":
+                exec_result = {
+                    "customer_id": payload.get("customer_id"),
+                    "wa_link": payload.get("wa_link"),
+                    "message": payload.get("message"),
+                    "dispatched": True,
+                }
+            elif action_type == "apply_clearance_bundle":
+                discount_pct = float(payload.get("discount_pct", 15.0))
+                updated_skus = []
+                for sku, (p_ref, prod) in product_snaps.items():
+                    orig_price = float(prod.get("original_price", prod["price"]))
+                    new_price = round(orig_price * (1.0 - discount_pct / 100.0), 2)
+                    transaction.update(
+                        p_ref,
+                        {
+                            "original_price": orig_price,
+                            "price": new_price,
+                            "clearance_discount_pct": discount_pct,
+                            "updated_at": now,
+                        },
+                    )
+                    updated_skus.append({"sku": sku, "new_price": new_price})
+                exec_result = {"updated_skus": updated_skus, "discount_pct": discount_pct}
+
+            return {
+                "action_id": action_id,
+                "action_type": action_type,
+                "status": "confirmed",
+                "confirmed_at": _to_iso(now),
+                "result": exec_result,
+            }
+
+        return _txn(self.db.transaction())
+
+    def list_purchase_orders(self, limit: int = 20) -> list[dict[str, Any]]:
+        q = self._col("purchase_orders").order_by("ts", direction=gcf.Query.DESCENDING).limit(limit)
+        return [{"id": d.id, **d.to_dict()} for d in q.stream()]
 
 
 _default_persist = (
