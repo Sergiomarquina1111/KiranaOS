@@ -6,12 +6,13 @@ else
   PIP := backend/.venv/bin/python -m pip
 endif
 
-.PHONY: help setup dev test lint eval eval-voice eval-agent eval-forecast eval-score seed check-hygiene
+.PHONY: help setup dev demo test lint eval eval-voice eval-agent eval-forecast eval-score seed check-hygiene
 
 help:
 	@echo "Kirana OS v2 targets:"
 	@echo "  make setup          Create venv and install backend dependencies"
 	@echo "  make dev            Run FastAPI backend locally (port 8000)"
+	@echo "  make demo           Seed 30d healthy shop, AUTH_MODE=dev, LLM_MODE=replay, bind 0.0.0.0:8000"
 	@echo "  make test           Run backend pytest suite"
 	@echo "  make lint           Run Python ruff/syntax checks and hygiene check"
 	@echo "  make eval           Run AI/ML eval suites -> backend/evals/results/"
@@ -27,6 +28,9 @@ setup:
 
 dev:
 	cd backend && ../$(PY) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+demo:
+	cd backend && ../$(PY) -m scripts.run_demo
 
 test:
 	cd backend && ../$(PY) -m pytest -v

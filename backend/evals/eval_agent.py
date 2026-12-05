@@ -544,13 +544,13 @@ def main() -> None:
         "",
         f"- **Eval Mode:** `{args.llm_mode}` | **Model:** `{active_model_name}` | **Tuned Dev Threshold:** `{tuned_thresh:.2f}` (dev n={len(dev_rows)})",
         f"- **Templated Held-Out Test Split:** `agent_gold.jsonl` (n={len(test_rows)})",
-        f"- **Human Held-Out Split (untuned):** `agent_gold_human.jsonl` (n={len(human_rows)})",
+        f"- **Agent-Authored Held-Out Split (untuned):** `agent_gold_human.jsonl` (n={len(human_rows)})",
         f"- **Red-Team Suite:** `redteam.jsonl` (n={len(redteam_rows)})",
         "",
     ]
     md_lines.extend(_strategy_table_lines(f"Templated Held-Out Test Ablation (n={len(test_rows)})", test_results, include_redteam=True))
     if human_results:
-        md_lines.extend(_strategy_table_lines(f"Human-Written Held-Out Ablation (n={len(human_rows)}, untuned)", human_results, include_redteam=False))
+        md_lines.extend(_strategy_table_lines(f"Agent-Authored Held-Out Ablation (n={len(human_rows)}, untuned)", human_results, include_redteam=False))
     if cold_warm:
         md_lines.append(f"- **`{active_model_name}` warm-up probe:** cold={cold_warm['cold_ms']} ms, warm={cold_warm['warm_ms']} ms")
 

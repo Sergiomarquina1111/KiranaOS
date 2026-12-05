@@ -13,6 +13,11 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    if config.AUTH_MODE == "dev":
+        logger.warning(
+            "SECURITY WARNING: AUTH_MODE=dev is active (DEMO-ONLY fixed shop uid=%s). Never use in production.",
+            config.DEMO_SHOP_UID,
+        )
     if config.LLM_MODE == "live":
         try:
             ms = OllamaProvider().warm_up(timeout=15.0)
@@ -34,7 +39,14 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": "2.0.0"}
+    return {
+        "status": "ok",
+        "version": "2.0.0",
+        "auth_mode": config.AUTH_MODE,
+        "llm_mode": config.LLM_MODE,
+        "storage_backend": config.STORAGE_BACKEND,
+        "demo_mode": config.AUTH_MODE == "dev",
+    }
 
 
 for router in (

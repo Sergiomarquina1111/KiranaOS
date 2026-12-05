@@ -7,7 +7,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 FIREBASE_CREDENTIALS_PATH = os.getenv("FIREBASE_CREDENTIALS_PATH", "serviceAccountKey.json")
+AUTH_MODE = os.getenv("AUTH_MODE", "firebase").lower()  # firebase | dev (dev is demo-only)
 AUTH_ENABLED = os.getenv("AUTH_ENABLED", "true").lower() == "true"
+DEMO_SHOP_UID = os.getenv("DEMO_SHOP_UID", "demo-shop").strip() or "demo-shop"
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "auto").lower()
 LOCAL_STORE_PATH = os.getenv("LOCAL_STORE_PATH", "").strip()
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]

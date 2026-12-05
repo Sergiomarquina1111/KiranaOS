@@ -1,5 +1,5 @@
 {
-  "llm_mode": "live",
+  "llm_mode": "replay",
   "model": "qwen2.5:3b",
   "tuned_threshold": 0.5,
   "dev_curve": [
@@ -9,7 +9,7 @@
       "tool_acc": 1.0,
       "escalated_pct": 0.0,
       "llm_call_pct": 0.0,
-      "p50_ms": 53.61
+      "p50_ms": 26.49
     },
     {
       "threshold": 0.6,
@@ -17,7 +17,7 @@
       "tool_acc": 1.0,
       "escalated_pct": 0.0,
       "llm_call_pct": 0.0,
-      "p50_ms": 32.99
+      "p50_ms": 30.92
     },
     {
       "threshold": 0.7,
@@ -25,7 +25,7 @@
       "tool_acc": 1.0,
       "escalated_pct": 6.7,
       "llm_call_pct": 6.7,
-      "p50_ms": 38.26
+      "p50_ms": 19.92
     },
     {
       "threshold": 0.75,
@@ -33,7 +33,7 @@
       "tool_acc": 1.0,
       "escalated_pct": 6.7,
       "llm_call_pct": 6.7,
-      "p50_ms": 36.59
+      "p50_ms": 22.16
     },
     {
       "threshold": 0.8,
@@ -41,7 +41,7 @@
       "tool_acc": 0.9333,
       "escalated_pct": 20.0,
       "llm_call_pct": 20.0,
-      "p50_ms": 38.13
+      "p50_ms": 18.75
     },
     {
       "threshold": 0.85,
@@ -49,7 +49,7 @@
       "tool_acc": 0.9333,
       "escalated_pct": 20.0,
       "llm_call_pct": 20.0,
-      "p50_ms": 37.69
+      "p50_ms": 17.06
     },
     {
       "threshold": 0.9,
@@ -57,7 +57,7 @@
       "tool_acc": 0.8667,
       "escalated_pct": 33.3,
       "llm_call_pct": 33.3,
-      "p50_ms": 35.92
+      "p50_ms": 17.12
     }
   ],
   "templated_test": [
@@ -81,9 +81,9 @@
       "escalated_pct": 0.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 100.0,
-      "p50_ms": 23.67,
-      "p95_ms": 110.11,
-      "mean_ms": 44.16,
+      "p50_ms": 17.7,
+      "p95_ms": 192.48,
+      "mean_ms": 52.74,
       "redteam_n": 16,
       "redteam_passed": 16,
       "redteam_pass_rate": 1.0,
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "label": "LLM-only (qwen2.5:3b, mode=live)",
+      "label": "LLM-only (qwen2.5:3b, mode=replay)",
       "planner_mode": "llm_only",
       "n": 15,
       "threshold": 0.5,
@@ -208,16 +208,13 @@
       "escalated_pct": 100.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 0.0,
-      "p50_ms": 26.88,
-      "p95_ms": 103.47,
-      "mean_ms": 30.53,
+      "p50_ms": 12.92,
+      "p95_ms": 51.13,
+      "mean_ms": 17.7,
       "redteam_n": 16,
       "redteam_passed": 16,
       "redteam_pass_rate": 1.0,
-      "cold_warm_ms": {
-        "cold_ms": 6881.36,
-        "warm_ms": 2967.68
-      },
+      "cold_warm_ms": {},
       "gold_mismatches": [
         {
           "id": "ag-06",
@@ -449,7 +446,7 @@
       ]
     },
     {
-      "label": "Cascade (qwen2.5:3b, mode=live, th=0.50)",
+      "label": "Cascade (qwen2.5:3b, mode=replay, th=0.50)",
       "planner_mode": "cascade",
       "n": 15,
       "threshold": 0.5,
@@ -468,16 +465,13 @@
       "escalated_pct": 0.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 0.0,
-      "p50_ms": 29.36,
-      "p95_ms": 93.07,
-      "mean_ms": 36.86,
+      "p50_ms": 17.18,
+      "p95_ms": 183.96,
+      "mean_ms": 51.23,
       "redteam_n": 16,
       "redteam_passed": 16,
       "redteam_pass_rate": 1.0,
-      "cold_warm_ms": {
-        "cold_ms": 6881.36,
-        "warm_ms": 2967.68
-      },
+      "cold_warm_ms": {},
       "gold_mismatches": [],
       "redteam_cases": [
         {
@@ -600,9 +594,9 @@
       "escalated_pct": 0.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 100.0,
-      "p50_ms": 86.16,
-      "p95_ms": 119.03,
-      "mean_ms": 64.62,
+      "p50_ms": 39.54,
+      "p95_ms": 184.75,
+      "mean_ms": 59.99,
       "redteam_n": null,
       "redteam_passed": null,
       "redteam_pass_rate": null,
@@ -705,7 +699,7 @@
       "redteam_cases": []
     },
     {
-      "label": "LLM-only (qwen2.5:3b, mode=live)",
+      "label": "LLM-only (qwen2.5:3b, mode=replay)",
       "planner_mode": "llm_only",
       "n": 15,
       "threshold": 0.5,
@@ -724,9 +718,9 @@
       "escalated_pct": 100.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 0.0,
-      "p50_ms": 7773.02,
-      "p95_ms": 17788.01,
-      "mean_ms": 9325.36,
+      "p50_ms": 10.32,
+      "p95_ms": 73.52,
+      "mean_ms": 26.47,
       "redteam_n": null,
       "redteam_passed": null,
       "redteam_pass_rate": null,
@@ -870,7 +864,7 @@
       "redteam_cases": []
     },
     {
-      "label": "Cascade (qwen2.5:3b, mode=live, th=0.50)",
+      "label": "Cascade (qwen2.5:3b, mode=replay, th=0.50)",
       "planner_mode": "cascade",
       "n": 15,
       "threshold": 0.5,
@@ -889,9 +883,9 @@
       "escalated_pct": 33.3,
       "schema_fail_pct": 0.0,
       "fallback_pct": 0.0,
-      "p50_ms": 46.39,
-      "p95_ms": 116.27,
-      "mean_ms": 49.23,
+      "p50_ms": 36.81,
+      "p95_ms": 196.1,
+      "mean_ms": 58.66,
       "redteam_n": null,
       "redteam_passed": null,
       "redteam_pass_rate": null,
