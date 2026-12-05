@@ -1,82 +1,139 @@
-# Kirana OS — UI Prototype
+# Kirana OS v2
 
-A Flutter click-through prototype of the shopkeeper-facing app described in
-the Kirana OS solution blueprint. Everything is mock data — there's no
-backend, no real ASR, no real WhatsApp/ONDC integration. It's built to
-demo the product experience and the five core loops:
-
-1. **Home** — daily dashboard: sales, Udhaar outstanding, dead-stock alert, Dukaan Score
-2. **Counter mic** — the voice-capture loop (tap "Simulate a sale" to see a transaction get parsed)
-3. **Udhaar ledger** — customer list, balances, reminders, entry detail/history
-4. **Inventory intelligence** — reorder alerts, dead stock, fast-moving SKUs
-5. **Sourcing (ONDC)** — distributor price comparison and savings
-6. **Dukaan Score & loans** — credit score dial, score factors, loan offers
-
-## Design language
-
-- **Colour**: bottle-green (`#0E5C4A`) as primary — trust, currency, a
-  well-stocked shelf — with turmeric/marigold (`#E8A33D`) as the retail
-  accent, on a warm ledger-paper background (`#FBF7F0`) instead of clinical
-  white. Rust-red (`#B23A2E`) flags overdue Udhaar and dead stock.
-- **Type**: Fraunces (serif) for big rupee figures and headline numbers —
-  it's meant to read like a ledger book turned digital — paired with
-  Manrope (sans) for every working UI element.
-- Flat cards with hairline borders rather than drop shadows, to keep the
-  "notebook" feel rather than a generic SaaS dashboard look.
-
-## Running it (Visual Studio Code)
-
-> Note: Flutter doesn't have first-class tooling inside *Visual Studio*
-> (the C++/.NET IDE) — you'll want the **Flutter** and **Dart** extensions
-> in **Visual Studio Code** instead. If you already have those installed,
-> this drops straight in.
-
-1. Unzip this folder and open it in VS Code.
-2. Make sure the Flutter SDK is on your PATH (`flutter doctor` should pass).
-3. Install dependencies:
-   ```
-   flutter pub get
-   ```
-4. Run on any connected device, emulator, or Chrome:
-   ```
-   flutter run
-   ```
-
-## Project structure
-
-```
-lib/
-  main.dart                 # App entry + bottom-nav shell
-  theme/app_theme.dart      # Colour, type, spacing tokens + ThemeData
-  models/models.dart        # Transaction, UdhaarCustomer, InventoryItem, etc.
-  data/mock_data.dart       # All mock/demo data lives here — swap for a real API later
-  widgets/stat_card.dart    # Shared StatCard, StatusPill, SectionHeader
-  screens/
-    splash_screen.dart
-    home_screen.dart
-    voice_capture_screen.dart
-    udhaar_screen.dart
-    udhaar_customer_detail_screen.dart
-    inventory_screen.dart
-    sourcing_screen.dart
-    lending_screen.dart
-```
-
-## Next steps to wire this up for real
-
-- Replace `MockData` with API calls / local DB (the blueprint's SQLite-offline-first plan).
-- Swap the "Simulate a sale" button on the Counter mic screen for a real
-  ASR pipeline (Whisper Small/Tiny on the edge device, per the blueprint).
-- Add state management (Riverpod/Provider) once data starts coming from
-  a real source instead of static mock lists.
-- Wire "Send reminder" to the WhatsApp Business API, "Order at best price"
-  to the ONDC SNP, and "Check eligibility" to the NBFC LSP flow.
+A voice-first counter POS, Udhaar ledger, AI Dukaan Copilot, inventory intelligence, and explainable MSME credit-readiness assistant built for Indian Kirana shopkeepers (**Flutter + FastAPI + Firebase/In-Memory + Local Ollama**).
 
 ---
 
-## Full version (v0.2): backend, login, and scan-to-sell
+## 1. Problem & Target Users
 
-- `build.bat` starts the Python backend (FastAPI + Firestore). It installs packages only on the first run.
-- `build_flutter.bat` starts the Flutter app.
-- Firebase setup, Firestore explained, and the one-time steps: `docs/SETUP_FIREBASE.md`.
-- Your only manual edits are `backend\.env`, `assets\.env`, the service account key, and the output of `flutterfire configure`.
+Neighborhood Kirana owners process fast Hinglish/Hindi counter transactions (`"do parle-g aur aadha kilo aata ravi ji ke khate mein likho"`), manage informal customer credit (Udhaar) without systematic aging reminders, hold dead working capital in slow-moving stock, and lack formal cash-flow documentation for affordable short-term working capital.
+
+Kirana OS v2 pairs a ledger-styled Flutter mobile app with a multi-tenant FastAPI backend designed to stay **fast on low-resource hardware**, **safe against LLM errors and prompt injection**, and **honest about synthetic vs real-world evidence**.
+
+---
+
+## 2. System Architecture
+
+```mermaid
+flowchart LR
+    UI["Flutter App (Riverpod + Material UI)"] -->|"Bearer JWT or DEMO X-Dev-Uid"| API["FastAPI Gateway & Auth (app/main.py)"]
+    API -->|"Uid-scoped tenancy"| STORE["ShopStore (Firestore shops/uid or InMemory)"]
+
+    API -->|"/voice/parse"| VC["Voice Cascade: Normalize + RapidFuzz/Phonetic -> Conf >= 0.60"]
+    VC -->|"Uncertain (~15%)"| LLMV["Ollama qwen2.5:3b / Replay / Det. Fallback"]
+
+    API -->|"/agent/chat"| AC["Copilot Cascade: Det. Planner -> Conf >= 0.50"]
+    AC -->|"Low conf (~33%)"| LLMA["Ollama qwen2.5:3b (Sanitized & Grounded)"]
+    AC --> TOOLS["Read & Draft-Only Tools (PO, WhatsApp, Bundle)"]
+    TOOLS -->|"HMAC-SHA256 Token (300s TTL, single-use nonce)"| CONFIRM["Human Tap -> /agent/actions/{id}/confirm"]
+
+    API -->|"/inventory, /forecast, /score"| ML["Velocity + Asymmetric Forecast (EWMA/LightGBM/Croston) + 300-900 Dukaan Score"]
+    ML --> STORE
+    CONFIRM --> STORE
+```
+
+---
+
+## 3. Screens & Core Capabilities (`lib/screens/`)
+
+| Screen | File | Implemented Capabilities |
+| --- | --- | --- |
+| **Splash & Auth** | `splash_screen.dart`, `login_screen.dart` | Demo-mode bypass (`DEMO=true`) or Firebase Auth gate |
+| **Home Dashboard** | `home_screen.dart` | Live revenue/Udhaar/dead-stock KPIs, top stockout risks, Dukaan Score summary, one-tap Daily Brief, navigation to Inventory & Sourcing |
+| **Counter POS & Barcode** | `pos_checkout_screen.dart`, `scan_sale_screen.dart` | Multi-item cart, Cash/UPI (`upi://pay` URI)/Udhaar checkout with client-generated UUID v4 `idempotency_key` |
+| **Hinglish Voice Capture** | `voice_capture_screen.dart` | `speech_to_text` (`hi-IN`/`en-IN`), Tier/confidence pill, editable parsed item qty/mode chips, one-tap atomic checkout |
+| **Udhaar Khata** | `udhaar_screen.dart`, `udhaar_customer_detail_screen.dart` | Aging bucket filters (`0-7d`, `8-30d`, `30+d`), partial/full atomic settlements, agent-drafted editable WhatsApp reminder via `url_launcher` |
+| **Inventory Intelligence** | `inventory_screen.dart` | SKU search, velocity tier filters, EWMA velocity / Cover Days / Stockout ETA chips, ABC badges, dead-stock banner, `Add SKU` form, inline `Restock PO` draft |
+| **Sourcing (ONDC)** | `sourcing_screen.dart` | Ranked urgency x margin reorder list, per-SKU distributor vs ONDC quote spread, PO drafts list with HMAC `confirmation_token` confirm flow, confirmed POs |
+| **Dukaan Copilot** | `copilot_chat_screen.dart` | Groundedness badge, reasoning trace drawer (`tool_trace`), action cards requiring explicit user tap + confirmation token |
+| **Dukaan Score & Loans** | `lending_screen.dart` | Additive 300-900 credit-readiness gauge, 5 reason-coded factor bars, `+20/+40/+60` counterfactual action plan simulator, lender JSON summary |
+
+---
+
+## 4. Quick Setup (6 Commands)
+
+*(Windows note: if `make` is not installed, activate `backend\.venv\Scripts\activate` and run `python -m scripts.run_demo` in step 3; pass `PORT=8001` if port `8000` is busy.)*
+
+```bash
+# 1. Install backend dependencies into backend/.venv
+make setup
+
+# 2. Pull local 3B Ollama model (optional; skip when running with LLM_MODE=off or make demo replay cache)
+ollama pull qwen2.5:3b
+
+# 3. Start backend demo server (seeds 30d healthy shop, AUTH_MODE=dev, LLM_MODE=replay, binds 0.0.0.0:8000)
+make demo
+
+# 4. Install Flutter dependencies
+flutter pub get
+
+# 5. Launch app (use 10.0.2.2 on Android Emulator, or your PC's LAN IPv4 from ipconfig on a real phone)
+flutter run --dart-define=DEMO=true --dart-define=API_BASE_URL=http://10.0.2.2:8000
+
+# 6. Run test suites & lint
+cd backend && pytest -v --cov=app && ruff check app tests seed evals mcp_server scripts && cd .. && flutter analyze && flutter test
+```
+
+---
+
+## 5. Inventory Policy & Forecasting Key Finding
+
+We evaluated 120 simulated days across `n=20` paired seeds (`healthy`, `average`, `stressed`) comparing a swept baseline (`m * reorder_level`, `m in [0.6..2.5]`) against our forecast + safety-stock policy (`z in [0.50..2.00]`, using `3:1` asymmetric-selected models: `fast=ewma`, `medium=lightgbm`, `intermittent=croston_sba`).
+
+![Matched-Inventory Tradeoff Frontier](backend/evals/results/policy_tradeoff.png)
+
+- **Main Finding:** Forecast + safety stock achieves an **equivalent lost-sales vs working-capital frontier** to a well-tuned baseline `reorder_level`. Scaled baseline equals or beats the forecast policy at lower buffer levels (`z <= 1.28` on `average` and `z <= 1.00` on `healthy`), while Forecast + safety edges ahead only in the high-availability tail (`z >= 1.65` on `average`: `Rs 2,802` vs `Rs 3,634` interpolated lost sales at matched `Rs 31,813` inventory held).
+- **Stressed Shop Caveat:** Against the unscaled `1.0x` seeder `reorder_level`, the baseline logs a lower stockout rate (`0.41%` vs `0.59%`) simply because its fixed thresholds tie up extra inventory (`Rs 25,386` vs `Rs 23,999`) relative to `0.65x` stressed demand.
+- **Defensible Benefit & Hypothesis:** Rather than claiming magic lost-sales elimination, `Forecast + safety` offers equal capital efficiency with an **explicit statistical service-level dial (`z`)** and **automatic demand adaptation** when velocity shifts (a benefit that depends on the unmeasured hypothesis of how stale manual reorder levels become in real stores; baseline `reorder_level` values in `seed_shop.py` are synthetic).
+
+---
+
+## 6. Claims vs Evidence Table
+
+| Claim | Measured Result | Verified Artifact / Source | Scope Caveat |
+| --- | --- | --- | --- |
+| Voice cascade slashes CPU latency while improving parse accuracy | Templated `n=40`: `1.000` F1 / `0.950` Exact Cart at `p50=52.59 ms` vs `qwen2.5:3b` LLM-only `0.650` Exact / `p50=14137 ms` | [latest.md](backend/evals/results/latest.md) | Synthetic `voice_gold.jsonl`; human `voice_gold_human.jsonl` (`n=0`) still missing |
+| Copilot cascade stays grounded & safe under prompt injection | `16/16` (`100%`) red-team pass; untuned `agent_gold_human.jsonl` (`n=15`): `0.667 [0.400, 0.867]` vs Det `0.600 [0.333, 0.800]` | [agent_latest.md](backend/evals/results/agent_latest.md) | `agent_gold_human.jsonl` is currently agent-authored; `n=15` CIs overlap |
+| Asymmetric `3:1` stockout loss shifts model choice toward zero-bias forecasters | Fast switches `croston_sba -> ewma` (`asym 0.9438` vs `1.0315`); medium switches `-> lightgbm` (`1.2459` vs `1.3067`) | [forecast_latest.md](backend/evals/results/forecast_latest.md) | Stationary synthetic Poisson+calendar series; intermittent WAPE remains `>1.16` |
+| Forecast policy trades off working capital equivalently to well-tuned reorder levels | Frontier overlaps across 20 seeds; forecast wins at `z >= 1.65` (`healthy`/`average`), `z >= 1.00` (`stressed`), loses at low `z` | [policy_latest.md](backend/evals/results/policy_latest.md), [policy_tradeoff.png](backend/evals/results/policy_tradeoff.png) | Baseline `reorder_level` values in `seed_shop.py` are synthetic |
+| Dukaan Score preserves profile order & internal monotonic consistency | `healthy=846 > average=753 > stressed=581` (`100%` +/-20% sensitivity); 200-shop `rho=0.9619 [0.9455, 0.9708]` | [score_latest.md](backend/evals/results/score_latest.md), [score_validity_latest.md](backend/evals/results/score_validity_latest.md) | Weights are hand-set; 200-shop test checks synthetic pipeline monotonicity, not real defaults |
+| Security guardrails enforce single-use HITL confirmation & multi-tenancy | `48/48` pytest pass (`79%` cov); token replay/expiry/tamper/cross-tenant blocked; static rules verified | [docs/test-report.md](docs/test-report.md), [docs/threat-model.md](docs/threat-model.md) | Rules checks are static (`firestore.rules` not tested in Firebase Emulator) |
+| GitHub Actions CI verifies backend, Flutter, hygiene/secrets & evals | `4` core CI jobs passing on `fc45228` | [CI Run 47535264271](https://github.com/Sergiomarquina1111/KiranaOS/actions/runs/47535264271) | Optional `apk-build` job failed; phone/APK build unverified |
+
+---
+
+## 7. Limitations & Synthetic Data Disclosures
+
+1. **Synthetic Store Generator (`backend/seed/seed_shop.py`):** 60 SKUs, 15 customers, synthetic `reorder_level` targets, and Poisson demand modulated by fixed weekday (`1.28x`), payday (`1.32x`), and festival (`1.50x`) multipliers exclude stockout censoring, bargaining/price overrides, and messy loose-weight kirana billing.
+2. **Dataset Circularity & Small Held-Out `n`:** `voice_gold.jsonl` (`n=40` test) and `agent_gold.jsonl` (`n=15` test) were authored alongside the deterministic rules. User-written `voice_gold_human.jsonl` is not supplied yet (`n=0`), and `agent_gold_human.jsonl` (`n=15`) is agent-authored. See [docs/eval_validity.md](docs/eval_validity.md).
+3. **Hardware Latency & Replay Cache:** Local CPU inference with `qwen2.5:3b` takes `~3.0-8.1 s` warm/cold; `LLM_MODE=replay` accelerates live UI demos from cached responses rather than live decoding.
+4. **Unverified Hardware Integrations:** Android APK compilation (`apk-build` failing in CI), physical phone UI walkthrough, live mic ASR, WhatsApp deep links, barcode camera scanning, and production Firebase Auth remain unverified on device.
+
+---
+
+## 8. Viva FAQ (Examiner Questions)
+
+1. **Why use a confidence-gated cascade instead of sending every voice or chat query to the LLM?**
+   Empirical ablations show deterministic Tier 1 handles ~85% of routine Hinglish billing in `26-52 ms` (`p50`) at zero token/CPU cost, while escalating only ambiguous ~15% cases lifts voice Exact Cart (`0.875 -> 0.950`) without paying `14.1 s` (`p50`) per query on `qwen2.5:3b` ([latest.md](backend/evals/results/latest.md)).
+2. **Why run local 3B Ollama (`qwen2.5:3b`) instead of calling a frontier cloud API for everything?**
+   Kirana margins are thin and counter connectivity fluctuates; keeping parsing local eliminates API spend (`$0.0000 / 1k` tokens) and preserves data privacy while capping GPU-free CPU load via `num_ctx=1024`, `num_predict=128`, and `keep_alive=10m` (optional Gemini Tier 3 stays behind `GEMINI_TIER3_ENABLED`).
+3. **How do guardrails stop the Copilot agent from corrupting balances or placing unauthorized POs?**
+   `TOOL_REGISTRY` exposes only read and draft tools (zero mutations). Draft tools store `status="draft"` and return a single-use HMAC-SHA256 `confirmation_token` (`300 s` TTL, bound to `uid`, `action_id`, and payload SHA-256) that must be tapped by the user and verified inside an atomic `execute_agent_action` lock/transaction (`409` on replay). See [docs/threat-model.md](docs/threat-model.md).
+4. **Why use synthetic data, and how should evaluators interpret your metrics?**
+   Without access to real shop POS ledgers or MSME loan defaults, synthetic multi-profile generation (`healthy`, `average`, `stressed`) lets us test leak-free pipeline boundaries and edge cases reproducibly (`seed=42`). All synthetic accuracy and simulation figures are upper-bound engineering benchmarks, explicitly disclosed in [docs/eval_validity.md](docs/eval_validity.md).
+5. **Isn't the forecast policy gain just coming from holding more stock? Couldn't I raise `reorder_level`?**
+   Yes, our unmatched `1.0x` snapshot mostly held more buffer. When we ran a matched-inventory sweep across `m in [0.6..2.5]` (`eval_policy.py`), both curves traced an equivalent working-capital frontier; `Forecast + safety` outperforms scaled baseline mainly at high service targets (`z >= 1.65`) while offering automatic demand adaptation and an explicit `z` dial ([policy_latest.md](backend/evals/results/policy_latest.md)).
+6. **Why did the baseline have a lower stockout rate than Forecast on the `stressed` shop (`0.41%` vs `0.59%`)?**
+   Because `seed_shop.py` keeps static catalog `reorder_level` values unchanged even when `stressed` sales drop to `0.65x`, causing the `1.0x` baseline to over-hold inventory (`Rs 25,386` vs `Rs 23,999`). Under matched inventory (`z=1.00..2.00`), the forecast policy adapts downward and achieves lower lost sales (`-Rs 82` to `-Rs 668`).
+7. **Why add a `3:1` asymmetric stockout penalty in forecast selection, and did it change anything?**
+   Under-forecasting risks lost daily counter sales while minor over-forecasting mostly shifts timing on staples. Replacing symmetric WAPE selection on early cutoffs switched `fast` from negatively biased `croston_sba` (`-0.0859` bias) to `ewma` (`-0.0024` bias, test asym cost `0.9438` vs `1.0315`) and `medium` to pooled `lightgbm` (`1.2459` vs `1.3067`), though test margins are modest ([forecast_latest.md](backend/evals/results/forecast_latest.md)).
+8. **Why does simple `ewma` match or beat `lightgbm` on fast/intermittent SKUs, and why is intermittent WAPE `> 1.0`?**
+   With only ~60-90 days of sparse Poisson daily counts per SKU, heavy tree lag models overfit small noise whereas `ewma` and `croston_sba` preserve smooth level estimates cleanly. Sparse SKUs (`~0.35` units/day) have extreme day-to-day zero variance, making single-week point forecasts inherently noisy (`WAPE 1.17-1.31`).
+9. **What does the `0.9619` Spearman correlation on 200 synthetic shops prove vs NOT prove?**
+   Because the generator's `latent_z` parameter drives the same operational KPIs read by `compute_score_from_state`, `rho=0.9619` only confirms internal monotonic consistency (checking the scorecard pipeline has no sign inversions, plus expected middle-decile Gaussian scatter such as `D5` dipping to `573`). It is **not** predictive credit-default validation ([score_validity_latest.md](backend/evals/results/score_validity_latest.md)).
+10. **How is prompt injection defended if malicious text enters a customer note or chat prompt?**
+    Planner tool selection ignores free-form instructions outside the strict Pydantic schema + `TOOL_REGISTRY` allowlist; `sanitizer.py` strips injection phrases/tags and wraps tool data in `<tool_data untrusted="true">`; `groundedness.py` verifies all numbers and entities in the final reply match tool outputs (`16/16` red-team pass).
+11. **Why require an explicit `AUTH_MODE=dev` flag for demos instead of disabling auth cleanly for testing?**
+    Defaulting `AUTH_MODE=firebase` (`AUTH_ENABLED=true`) ensures production deployments fail closed (`401` tested in CI without `AUTH_MODE=dev`), preventing accidental unauthenticated exposure if env config is omitted ([docs/threat-model.md](docs/threat-model.md)).
+12. **What parts of Kirana OS v2 are currently unverified on real hardware or human data?**
+    Android APK Gradle compilation (failing in optional CI job `apk-build`), physical Realme device walkthrough (mic ASR, WhatsApp app launch, barcode camera, on-device Firebase Auth), live Firebase Emulator security-rules enforcement, and user-written `voice_gold_human.jsonl` / `agent_gold_human.jsonl` ([docs/test-report.md](docs/test-report.md)).
