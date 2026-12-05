@@ -1,0 +1,161 @@
+{
+  "llm_mode": "off",
+  "primary_model": "qwen2.5:3b",
+  "installed_ollama_models": [],
+  "dev_rows": 60,
+  "test_rows": 40,
+  "tuned_threshold": 0.6,
+  "dev_curve": [
+    {
+      "threshold": 0.5,
+      "tier1_coverage_pct": 100.0,
+      "tier1_precision": 0.9333,
+      "cascade_item_f1": 0.9778,
+      "cascade_exact_cart": 0.9333,
+      "escalated_pct": 0.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "tier1_coverage_pct": 100.0,
+      "tier1_precision": 0.9333,
+      "cascade_item_f1": 0.9778,
+      "cascade_exact_cart": 0.9333,
+      "escalated_pct": 0.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "tier1_coverage_pct": 85.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 15.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "tier1_coverage_pct": 85.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 15.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "tier1_coverage_pct": 80.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 20.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "tier1_coverage_pct": 80.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 20.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.78,
+      "tier1_coverage_pct": 80.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 20.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.82,
+      "tier1_coverage_pct": 80.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 20.0,
+      "llm_call_pct": 0.0
+    },
+    {
+      "threshold": 0.88,
+      "tier1_coverage_pct": 65.0,
+      "tier1_precision": 1.0,
+      "cascade_item_f1": 0.9967,
+      "cascade_exact_cart": 0.9833,
+      "escalated_pct": 35.0,
+      "llm_call_pct": 0.0
+    }
+  ],
+  "test_ablation": {
+    "Tier1-only": {
+      "n": 40,
+      "item_f1": 0.9333,
+      "qty_acc": 0.9,
+      "payment_acc": 1.0,
+      "customer_acc": 1.0,
+      "exact_cart_match": 0.875,
+      "escalated_pct": 0.0,
+      "llm_call_pct": 0.0,
+      "p50_ms": 92.72,
+      "p95_ms": 143.7,
+      "est_cost_per_1k": 0.0
+    },
+    "LLM-only": {
+      "n": 40,
+      "item_f1": 0.9617,
+      "qty_acc": 0.95,
+      "payment_acc": 1.0,
+      "customer_acc": 1.0,
+      "exact_cart_match": 0.9,
+      "escalated_pct": 100.0,
+      "llm_call_pct": 0.0,
+      "p50_ms": 428.11,
+      "p95_ms": 564.27,
+      "est_cost_per_1k": 0.0
+    },
+    "Cascade": {
+      "n": 40,
+      "item_f1": 0.995,
+      "qty_acc": 0.975,
+      "payment_acc": 1.0,
+      "customer_acc": 1.0,
+      "exact_cart_match": 0.95,
+      "escalated_pct": 15.0,
+      "llm_call_pct": 0.0,
+      "p50_ms": 111.81,
+      "p95_ms": 512.89,
+      "est_cost_per_1k": 0.0
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "ollama/qwen2.5:3b",
+      "status": "not pulled locally"
+    },
+    {
+      "model": "ollama/qwen2.5:7b",
+      "status": "not pulled locally"
+    },
+    {
+      "model": "ollama/llama3.2:3b",
+      "status": "not pulled locally"
+    },
+    {
+      "model": "deterministic-fallback (LLM_MODE=off)",
+      "status": "evaluated",
+      "llm_only_item_f1": 0.9617,
+      "llm_only_exact": 0.9,
+      "cascade_item_f1": 0.995,
+      "cascade_exact": 0.95,
+      "p50_ms": 110.28,
+      "p95_ms": 505.89,
+      "cost_per_1k": 0.0
+    },
+    {
+      "model": "gemini/gemini-2.5-flash",
+      "status": "skipped (GEMINI_API_KEY not set)"
+    }
+  ]
+}

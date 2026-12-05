@@ -6,7 +6,7 @@ else
   PIP := backend/.venv/bin/python -m pip
 endif
 
-.PHONY: help setup dev test lint eval seed check-hygiene
+.PHONY: help setup dev test lint eval eval-voice seed check-hygiene
 
 help:
 	@echo "Kirana OS v2 targets:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make test           Run backend pytest suite"
 	@echo "  make lint           Run Python ruff/syntax checks and hygiene check"
 	@echo "  make eval           Run AI/ML eval suite -> backend/evals/results/latest.md"
+	@echo "  make eval-voice     Run Phase 2 Hinglish voice eval & ablation"
 	@echo "  make seed           Seed 30-day synthetic Kirana shop data"
 
 setup:
@@ -30,8 +31,10 @@ test:
 lint: check-hygiene
 	cd backend && ../$(PY) -m ruff check app tests seed
 
-eval:
-	cd backend && ../$(PY) -m evals.run_all
+eval: eval-voice
+
+eval-voice:
+	cd backend && ../$(PY) -m evals.eval_voice
 
 seed:
 	cd backend && ../$(PY) -m seed.seed_shop

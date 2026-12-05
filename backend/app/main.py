@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
-from app.routes import agent, dashboard, products, sales, shop, udhaar
+from app.routes import agent, dashboard, products, sales, shop, udhaar, voice
 
 app = FastAPI(title="Kirana OS API", version="2.0.0")
 
@@ -26,5 +26,6 @@ for router in (
     udhaar.router,
     dashboard.router,
     agent.router,
+    voice.router,
 ):
     app.include_router(router)
