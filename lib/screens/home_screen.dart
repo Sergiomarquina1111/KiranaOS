@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -21,9 +21,9 @@ class HomeScreen extends ConsumerWidget {
     ref.invalidate(dashboardSummaryProvider);
     ref.invalidate(inventoryVelocityProvider);
     ref.invalidate(scoreProvider);
-    await Future.wait([
-      ref.read(dashboardSummaryProvider.future).catchError((_) => ref.read(dashboardSummaryProvider).value!),
-    ]).catchError((_) => <dynamic>[]);
+    try {
+      await ref.read(dashboardSummaryProvider.future);
+    } catch (_) {}
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -141,7 +141,8 @@ class _PosCheckoutScreenState extends ConsumerState<PosCheckoutScreen> {
                         loading: () => const LinearProgressIndicator(),
                         error: (e, _) => Text('Error loading customers: $e'),
                         data: (custs) => DropdownButtonFormField<String>(
-                          value: custs.any((c) => c.id == cart.customerId) ? cart.customerId : null,
+                          key: ValueKey(cart.customerId),
+                          initialValue: custs.any((c) => c.id == cart.customerId) ? cart.customerId : null,
                           decoration: const InputDecoration(labelText: 'Select Udhaar customer'),
                           items: custs
                               .map(

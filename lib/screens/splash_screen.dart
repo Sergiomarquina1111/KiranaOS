@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../main.dart';
 
@@ -19,7 +19,7 @@ class SplashScreen extends StatelessWidget {
                 width: 84,
                 height: 84,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.12),
+                  color: Colors.white.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(22),
                 ),
                 child: const Icon(Icons.storefront_rounded, color: AppColors.accent, size: 44),
@@ -33,7 +33,7 @@ class SplashScreen extends StatelessWidget {
               Text(
                 'Make the invisible losses visible —\nfor free, until the data makes you a lender.',
                 textAlign: TextAlign.center,
-                style: AppText.body.copyWith(color: Colors.white.withOpacity(0.82)),
+                style: AppText.body.copyWith(color: Colors.white.withValues(alpha: 0.82)),
               ),
               const Spacer(flex: 4),
               SizedBox(

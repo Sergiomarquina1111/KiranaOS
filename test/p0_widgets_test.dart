@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -226,10 +226,15 @@ void main() {
     await tester.tap(find.text('Parse Order'));
     await tester.pumpAndSettle();
 
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.pumpAndSettle();
+
     expect(find.textContaining('TIER1'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.add_circle_outline));
     await tester.pumpAndSettle();
 
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.pumpAndSettle();
     expect(find.text('One-Tap Checkout · ₹30'), findsOneWidget);
     await tester.tap(find.text('One-Tap Checkout · ₹30'));
     await tester.pumpAndSettle();
@@ -241,7 +246,7 @@ void main() {
     await tester.pumpWidget(_wrap(repo, const CopilotChatScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('is hafte kya mangwana chahiye?'));
+    await tester.tap(find.text('kaunsa maal kal tak khatam hoga?'));
     await tester.pumpAndSettle();
 
     expect(find.text('Draft PO (2 SKUs)'), findsOneWidget);

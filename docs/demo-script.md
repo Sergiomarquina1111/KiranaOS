@@ -2,11 +2,17 @@
 
 ## Prerequisites
 
-1. **Start Demo Backend** (seeds 30-day `healthy` profile, sets `AUTH_MODE=dev` and `LLM_MODE=replay`, binds `0.0.0.0:8000`):
+1. **Start Demo Backend** (seeds 30-day `healthy` profile, sets `AUTH_MODE=dev` and `LLM_MODE=replay`, binds `0.0.0.0:8000` by default):
    ```bash
    make demo
    ```
-   Verify `http://localhost:8000/health` returns `"status": "ok"`, `"demo_mode": true`, `"llm_mode": "replay"`.
+   On Windows PowerShell without `make`:
+   ```powershell
+   cd backend
+   $env:PORT = "8001"   # optional if another local service occupies port 8000
+   .\.venv\Scripts\python.exe -m scripts.run_demo
+   ```
+   Verify `http://localhost:8000/health` (or `:8001/health`) returns `"status": "ok"`, `"demo_mode": true`, `"llm_mode": "replay"`.
 
 2. **Run Flutter App**
    - **Android Emulator** (`10.0.2.2` maps cleanly to host `localhost`):

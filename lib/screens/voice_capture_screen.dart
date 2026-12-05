@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -69,7 +69,7 @@ class _VoiceCaptureScreenState extends ConsumerState<VoiceCaptureScreen> {
       _error = null;
     });
     await _speech.listen(
-      localeId: _localeId,
+      listenOptions: SpeechListenOptions(localeId: _localeId),
       onResult: (result) {
         if (!mounted) return;
         setState(() => _utteranceCtrl.text = result.recognizedWords);
@@ -330,7 +330,8 @@ class _VoiceCaptureScreenState extends ConsumerState<VoiceCaptureScreen> {
                   loading: () => const LinearProgressIndicator(),
                   error: (e, _) => Text('Could not load customers: $e'),
                   data: (custs) => DropdownButtonFormField<String>(
-                    value: custs.any((c) => c.id == _customerId) ? _customerId : null,
+                    key: ValueKey(_customerId),
+                    initialValue: custs.any((c) => c.id == _customerId) ? _customerId : null,
                     decoration: const InputDecoration(labelText: 'Customer khata'),
                     items: custs
                         .map((c) => DropdownMenuItem(value: c.id, child: Text('${c.name} (${currency.format(c.balance)})')))
