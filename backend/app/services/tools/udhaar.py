@@ -2,29 +2,36 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any
 
 from rapidfuzz import fuzz
 
-from app.core.tenancy import ShopStore
+from app.core.tenancy import ShopStore, _parse_dt
 
 
-def get_udhaar_aging(store: ShopStore) -> dict[str, Any]:
-    customers = store.list_customers()
+def summarize_aging_from_customers(
+    customers: list[dict[str, Any]],
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    ref_now = now or datetime.now(timezone.utc)
     buckets: dict[str, dict[str, Any]] = {
         "0_7": {"count": 0, "amount": 0.0, "customers": []},
         "8_30": {"count": 0, "amount": 0.0, "customers": []},
         "30_plus": {"count": 0, "amount": 0.0, "customers": []},
     }
     total_outstanding = 0.0
-    priority_list = []
+    accounts: list[dict[str, Any]] = []
 
     for c in customers:
         bal = round(float(c.get("balance", 0)), 2)
         if bal <= 0:
             continue
         total_outstanding = round(total_outstanding + bal, 2)
-        days = int(c.get("days_outstanding", 0))
+        if c.get("last_entry_ts"):
+            days = max(0, (ref_now - _parse_dt(c["last_entry_ts"])).days)
+        else:
+            days = int(c.get("days_outstanding", 0))
         if days <= 7:
             bkey = "0_7"
         elif days <= 30:
@@ -44,12 +51,12 @@ def get_udhaar_aging(store: ShopStore) -> dict[str, Any]:
             "bucket": bkey,
         }
         buckets[bkey]["customers"].append(entry)
-        priority_list.append(entry)
+        accounts.append(entry)
 
-    priority_list.sort(key=lambda x: (x["days_outstanding"] > 30, x["balance"]), reverse=True)
+    accounts.sort(key=lambda x: (x["days_outstanding"] > 30, x["balance"]), reverse=True)
     return {
         "total_outstanding": total_outstanding,
-        "active_debtors_count": len(priority_list),
+        "active_debtors_count": len(accounts),
         "overdue_30_plus_count": buckets["30_plus"]["count"],
         "overdue_30_plus_amount": buckets["30_plus"]["amount"],
         "buckets": {
@@ -57,8 +64,13 @@ def get_udhaar_aging(store: ShopStore) -> dict[str, Any]:
             "8_30": {"count": buckets["8_30"]["count"], "amount": buckets["8_30"]["amount"]},
             "30_plus": {"count": buckets["30_plus"]["count"], "amount": buckets["30_plus"]["amount"]},
         },
-        "top_debtors": priority_list[:10],
+        "accounts": accounts,
+        "top_debtors": accounts[:10],
     }
+
+
+def get_udhaar_aging(store: ShopStore) -> dict[str, Any]:
+    return summarize_aging_from_customers(store.list_customers())
 
 
 def get_customer_ledger(store: ShopStore, customer_query: str) -> dict[str, Any]:

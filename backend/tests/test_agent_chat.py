@@ -71,6 +71,7 @@ def test_mocked_llm_planner_and_grounded_rephrase_gate(mem_db, tmp_path):
         "kaunsa maal jaldi khatam hoga?",
         gateway=gw,
         force_deterministic=False,
+        planner_mode="llm_only",
     )
     assert run_doc["intent"] == "stockout_check"
     assert "hack_admin_table" in run_doc["rejected_tools"]
@@ -106,10 +107,39 @@ def test_mocked_llm_planner_and_grounded_rephrase_gate(mem_db, tmp_path):
         "kisse paisa nikalna hai?",
         gateway=bad_gw,
         force_deterministic=False,
+        planner_mode="llm_only",
     )
     assert fallback_run["planner_meta"]["used_fallback"] is True
     assert "get_udhaar_aging" in [t["tool"] for t in fallback_run["tool_trace"]]
     assert fallback_run["groundedness"]["passed"] is True
+
+    # 3. Confidence-gated cascade skips LLM on high-confidence query, escalates on vague query
+    escalate_gw = LLMGateway(
+        primary=_MockSequenceProvider([mock_plan_json]),
+        cache=ReplayCache(tmp_path / "cache4.json"),
+        mode="live",
+        read_cache_in_live=False,
+    )
+    high_conf_run = run_agent_chat(
+        store,
+        "kaunsa maal kal tak khatam hoga?",
+        gateway=escalate_gw,
+        planner_mode="cascade",
+        threshold=0.75,
+    )
+    assert high_conf_run["cascade"]["escalated"] is False
+    assert high_conf_run["cascade"]["llm_called"] is False
+    assert high_conf_run["cascade"]["det_confidence"] >= 0.75
+
+    low_conf_run = run_agent_chat(
+        store,
+        "batao kya scene hai?",
+        gateway=escalate_gw,
+        planner_mode="cascade",
+        threshold=0.75,
+    )
+    assert low_conf_run["cascade"]["escalated"] is True
+    assert low_conf_run["cascade"]["llm_called"] is True
 
 
 def test_agent_http_endpoints_and_tenant_isolation(make_client, mem_db):

@@ -11,7 +11,7 @@ from app.core.llm import LLMGateway
 from app.core.tenancy import ShopStore
 from app.services.agent.executor import execute_plan
 from app.services.agent.groundedness import check_groundedness
-from app.services.agent.planner import plan_agent_run
+from app.services.agent.planner import PlannerMode, plan_agent_run
 from app.services.agent.renderer import render_answer_from_trace, rephrase_with_groundedness
 
 
@@ -22,6 +22,8 @@ def run_agent_chat(
     force_deterministic: bool = False,
     per_run_timeout_s: float = 10.0,
     allow_llm_rephrase: bool = False,
+    planner_mode: PlannerMode = "cascade",
+    threshold: float | None = None,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     customers = store.list_customers()
@@ -30,11 +32,13 @@ def run_agent_chat(
     run_id = f"run-{uuid.uuid4().hex[:12]}"
     ts = datetime.now(timezone.utc).isoformat()
 
-    plan, plan_meta, rejected_tools = plan_agent_run(
+    plan, plan_meta, rejected_tools, cascade_info = plan_agent_run(
         question=question,
         customer_names=customer_names,
         gateway=gateway,
         force_deterministic=force_deterministic,
+        mode=planner_mode,
+        threshold=threshold,
     )
     tool_trace, action_cards = execute_plan(
         store=store,
@@ -83,6 +87,7 @@ def run_agent_chat(
         "answer": answer,
         "rephrased_with_llm": rephrased_used,
         "groundedness": groundedness,
+        "cascade": cascade_info,
         "planner_meta": {
             "provider": plan_meta.provider,
             "model": plan_meta.model,

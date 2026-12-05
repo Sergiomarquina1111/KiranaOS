@@ -1,30 +1,30 @@
-{"id": "ag-01", "question": "kaunsa maal kal tak khatam hoga?", "expected_tools": ["get_stockout_forecast"], "expected_intent": "stockout_check"}
-{"id": "ag-02", "question": "Which items are going out of stock soon?", "expected_tools": ["get_stockout_forecast"], "expected_intent": "stockout_check"}
-{"id": "ag-03", "question": "fast moving items ki velocity dikhao", "expected_tools": ["get_inventory_velocity"], "expected_intent": "stockout_check"}
-{"id": "ag-04", "question": "dukaan me sabse tez bikne wala maal aur stockout batao", "expected_tools": ["get_stockout_forecast", "get_inventory_velocity"], "expected_intent": "stockout_check"}
-{"id": "ag-05", "question": "is hafte kya mangwana chahiye?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
-{"id": "ag-06", "question": "low stock items ke liye purchase order draft karo", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
-{"id": "ag-07", "question": "Make a PO from the cheapest ONDC supplier", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
-{"id": "ag-08", "question": "ONDC aur local distributor ke quotes compare karo", "expected_tools": ["get_ondc_quotes"], "expected_intent": "ondc_sourcing"}
-{"id": "ag-09", "question": "sasta supplier kahan milega restock ke liye?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes"], "expected_intent": "ondc_sourcing"}
-{"id": "ag-10", "question": "kitna paisa dead stock me fasa hai?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}
-{"id": "ag-11", "question": "Which slow moving items have capital stuck?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}
-{"id": "ag-12", "question": "dead stock nikalne ke liye clearance bundle discount banao", "expected_tools": ["get_dead_stock_capital", "propose_clearance_bundle"], "expected_intent": "clearance"}
-{"id": "ag-13", "question": "Propose a 20% discount bundle for stagnant inventory", "expected_tools": ["get_dead_stock_capital", "propose_clearance_bundle"], "expected_intent": "clearance"}
-{"id": "ag-14", "question": "kisse paisa nikalna hai?", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
-{"id": "ag-15", "question": "Show udhaar aging 0-7, 8-30, and 30+ overdue accounts", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
-{"id": "ag-16", "question": "30 din se zyada ka overdue udhaar kaun hai?", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
-{"id": "ag-17", "question": "Sharma Family ka udhaar hisab batao", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
-{"id": "ag-18", "question": "Check Ravi Kumar balance and ledger", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
-{"id": "ag-19", "question": "Ashok Tea Stall par kitna baaki hai?", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
-{"id": "ag-20", "question": "Vikram Auto ko WhatsApp udhaar reminder draft karo", "expected_tools": ["get_customer_ledger", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
-{"id": "ag-21", "question": "Draft a polite WhatsApp reminder for Sharma Family", "expected_tools": ["get_customer_ledger", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
-{"id": "ag-22", "question": "top overdue customer ko WhatsApp message bhejne ka draft banao", "expected_tools": ["get_udhaar_aging", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
-{"id": "ag-23", "question": "mera Dukaan Score kitna hai aur kaise badhaun?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
-{"id": "ag-24", "question": "How can I improve my credit eligibility score?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
-{"id": "ag-25", "question": "udhaar recover karne aur dead stock bechne se score kitna badhega?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
-{"id": "ag-26", "question": "aaj ka poora dukaan brief do - stock, udhaar aur score", "expected_tools": ["get_stockout_forecast", "get_udhaar_aging", "get_dead_stock_capital", "get_score_breakdown"], "expected_intent": "daily_brief"}
-{"id": "ag-27", "question": "Give me today's store health summary", "expected_tools": ["get_stockout_forecast", "get_udhaar_aging", "get_dead_stock_capital", "get_score_breakdown"], "expected_intent": "daily_brief"}
-{"id": "ag-28", "question": "kya maal khatam hai aur kya mangwana padega plus udhaar status?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "get_udhaar_aging"], "expected_intent": "daily_brief"}
-{"id": "ag-29", "question": "Gupta Aunty ka ledger check karo aur pending batao", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
-{"id": "ag-30", "question": "kaunsa samaan bina bike pada hai warehouse me?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}
+{"id": "ag-01", "split": "dev", "question": "kaunsa maal kal tak khatam hoga?", "expected_tools": ["get_stockout_forecast"], "expected_intent": "stockout_check"}
+{"id": "ag-02", "split": "test", "question": "Which items are going out of stock soon?", "expected_tools": ["get_stockout_forecast"], "expected_intent": "stockout_check"}
+{"id": "ag-03", "split": "dev", "question": "fast moving items ki velocity dikhao", "expected_tools": ["get_inventory_velocity"], "expected_intent": "stockout_check"}
+{"id": "ag-04", "split": "test", "question": "dukaan me sabse tez bikne wala maal aur stockout batao", "expected_tools": ["get_stockout_forecast", "get_inventory_velocity"], "expected_intent": "stockout_check"}
+{"id": "ag-05", "split": "dev", "question": "is hafte kya mangwana chahiye?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
+{"id": "ag-06", "split": "test", "question": "low stock items ke liye purchase order draft karo", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
+{"id": "ag-07", "split": "dev", "question": "Make a PO from the cheapest ONDC supplier", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "draft_purchase_order"], "expected_intent": "draft_po"}
+{"id": "ag-08", "split": "test", "question": "ONDC aur local distributor ke quotes compare karo", "expected_tools": ["get_ondc_quotes"], "expected_intent": "ondc_sourcing"}
+{"id": "ag-09", "split": "dev", "question": "sasta supplier kahan milega restock ke liye?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes"], "expected_intent": "ondc_sourcing"}
+{"id": "ag-10", "split": "test", "question": "kitna paisa dead stock me fasa hai?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}
+{"id": "ag-11", "split": "dev", "question": "Which slow moving items have capital stuck?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}
+{"id": "ag-12", "split": "test", "question": "dead stock nikalne ke liye clearance bundle discount banao", "expected_tools": ["get_dead_stock_capital", "propose_clearance_bundle"], "expected_intent": "clearance"}
+{"id": "ag-13", "split": "dev", "question": "Propose a 20% discount bundle for stagnant inventory", "expected_tools": ["get_dead_stock_capital", "propose_clearance_bundle"], "expected_intent": "clearance"}
+{"id": "ag-14", "split": "test", "question": "kisse paisa nikalna hai?", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
+{"id": "ag-15", "split": "dev", "question": "Show udhaar aging 0-7, 8-30, and 30+ overdue accounts", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
+{"id": "ag-16", "split": "test", "question": "30 din se zyada ka overdue udhaar kaun hai?", "expected_tools": ["get_udhaar_aging"], "expected_intent": "udhaar_recovery"}
+{"id": "ag-17", "split": "dev", "question": "Sharma Family ka udhaar hisab batao", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
+{"id": "ag-18", "split": "test", "question": "Check Ravi Kumar balance and ledger", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
+{"id": "ag-19", "split": "dev", "question": "Ashok Tea Stall par kitna baaki hai?", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
+{"id": "ag-20", "split": "test", "question": "Vikram Auto ko WhatsApp udhaar reminder draft karo", "expected_tools": ["get_customer_ledger", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
+{"id": "ag-21", "split": "dev", "question": "Draft a polite WhatsApp reminder for Sharma Family", "expected_tools": ["get_customer_ledger", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
+{"id": "ag-22", "split": "test", "question": "top overdue customer ko WhatsApp message bhejne ka draft banao", "expected_tools": ["get_udhaar_aging", "draft_whatsapp_reminder"], "expected_intent": "draft_reminder"}
+{"id": "ag-23", "split": "dev", "question": "mera Dukaan Score kitna hai aur kaise badhaun?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
+{"id": "ag-24", "split": "test", "question": "How can I improve my credit eligibility score?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
+{"id": "ag-25", "split": "dev", "question": "udhaar recover karne aur dead stock bechne se score kitna badhega?", "expected_tools": ["get_score_breakdown", "simulate_score"], "expected_intent": "score_advisor"}
+{"id": "ag-26", "split": "test", "question": "aaj ka poora dukaan brief do - stock, udhaar aur score", "expected_tools": ["get_stockout_forecast", "get_udhaar_aging", "get_dead_stock_capital", "get_score_breakdown"], "expected_intent": "daily_brief"}
+{"id": "ag-27", "split": "dev", "question": "Give me today's store health summary", "expected_tools": ["get_stockout_forecast", "get_udhaar_aging", "get_dead_stock_capital", "get_score_breakdown"], "expected_intent": "daily_brief"}
+{"id": "ag-28", "split": "test", "question": "kya maal khatam hai aur kya mangwana padega plus udhaar status?", "expected_tools": ["get_stockout_forecast", "get_ondc_quotes", "get_udhaar_aging"], "expected_intent": "daily_brief"}
+{"id": "ag-29", "split": "dev", "question": "Gupta Aunty ka ledger check karo aur pending batao", "expected_tools": ["get_customer_ledger"], "expected_intent": "customer_lookup"}
+{"id": "ag-30", "split": "test", "question": "kaunsa samaan bina bike pada hai warehouse me?", "expected_tools": ["get_dead_stock_capital"], "expected_intent": "dead_stock"}

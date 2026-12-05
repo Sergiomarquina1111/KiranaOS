@@ -16,7 +16,7 @@ router = APIRouter(prefix="/agent", tags=["agent"], dependencies=[Depends(curren
 
 class AgentChatIn(BaseModel):
     question: str = Field(min_length=1, max_length=800)
-    mode: Literal["auto", "deterministic"] = "auto"
+    mode: Literal["auto", "deterministic", "cascade", "deterministic_only", "llm_only"] = "cascade"
     allow_llm_rephrase: bool = False
 
 
@@ -32,10 +32,13 @@ def reorder_plan(store: ShopStore = Depends(get_shop_store)):
 
 @router.post("/chat")
 def agent_chat(payload: AgentChatIn, store: ShopStore = Depends(get_shop_store)):
+    is_det = payload.mode in {"deterministic", "deterministic_only"}
+    planner_mode = "cascade" if payload.mode == "auto" else ("deterministic_only" if is_det else payload.mode)
     return run_agent_chat(
         store=store,
         question=payload.question,
-        force_deterministic=(payload.mode == "deterministic"),
+        force_deterministic=is_det,
+        planner_mode=planner_mode,
         allow_llm_rephrase=payload.allow_llm_rephrase,
     )
 

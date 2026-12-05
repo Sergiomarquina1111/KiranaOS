@@ -2275,5 +2275,489 @@
       "used_fallback": false,
       "attempts": 1
     }
+  },
+  "fe003782f934b26797731adf": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 28,
+      "latency_ms": 14005.3,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "7de454448ff98001bede54bc": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 1
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 50,
+      "latency_ms": 7702.15,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4e30eacca30079fd79825e4b": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 109,
+      "latency_ms": 12118.0,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "595fa83a2e1dd55639983c11": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 13,
+      "latency_ms": 4897.71,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2e95f7eb2ed07690e58af537": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 109,
+      "latency_ms": 12282.92,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "1089bc16f712dca02eaf8d22": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "product_categories": [
+              "mahino"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 26,
+      "latency_ms": 5983.77,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "5433b2f763bab8f0d7d3ff31": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {
+            "customer": "Ravi Kumar",
+            "product": "Chocolate Truffle",
+            "offer": "sasta",
+            "quantity": 100
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 71,
+      "latency_ms": 9330.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "95ec2c71a74bf8c4705d5a4e": {
+    "data": {
+      "intent": "udhaar_recovery",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 68,
+      "latency_ms": 9114.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b2427d2ce777c2c8839216cc": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 28,
+      "latency_ms": 5912.31,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "95eef97b70d047042710c1c2": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "draft_whatsapp_reminder",
+          "args": {
+            "customer_name": "Sharma Family",
+            "message": "Sharma ji, thoda pyar se payment yaad dila, please settle your dues."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 52,
+      "latency_ms": 7766.07,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0cad61a6918043f12498d7b2": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 13,
+      "latency_ms": 4882.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9a982d84d940c91582875384": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 115,
+      "latency_ms": 11889.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "0a08ed6afab258da3811ba52": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 28,
+      "latency_ms": 6178.56,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9cb71af8afa3a2d239d1bae1": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 28,
+      "latency_ms": 5949.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "115b5867facf54c421416c4a": {
+    "data": {
+      "intent": "daily_brief",
+      "tool_calls": [
+        {
+          "tool": "get_dead_stock_capital",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 28,
+      "latency_ms": 6235.13,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
   }
 }

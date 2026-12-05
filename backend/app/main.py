@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import config
 from app.core.llm import OllamaProvider
-from app.routes import agent, dashboard, products, sales, shop, udhaar, voice
+from app.routes import agent, dashboard, forecast, inventory, products, sales, score, shop, udhaar, voice
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +40,9 @@ def health():
 for router in (
     shop.router,
     products.router,
+    inventory.router,
+    forecast.router,
+    score.router,
     sales.router,
     udhaar.router,
     dashboard.router,

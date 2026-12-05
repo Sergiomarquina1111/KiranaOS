@@ -82,8 +82,9 @@ def test_score_breakdown_and_simulation():
 
     bd = get_score_breakdown(store)
     assert 300 <= bd["score"] <= 900
-    assert "placeholder" in bd["disclaimer"].lower()
-    assert len(bd["factors"]) == 4
+    assert bd["reconciled"] is True
+    assert sum(f["points"] for f in bd["factors"]) == bd["score"]
+    assert len(bd["factors"]) == 5
 
     sim = simulate_score(store)
     assert 300 <= sim["projected_score"] <= 900
