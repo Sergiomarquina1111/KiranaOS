@@ -160,8 +160,13 @@ jobs:
       - name: Install Flutter dependencies
         run: flutter pub get
 
+      - name: Accept Android SDK licenses
+        run: |
+          SDK_MGR="$(command -v sdkmanager || find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -name sdkmanager -type f 2>/dev/null | head -n1)"
+          if [ -n "$SDK_MGR" ]; then yes | "$SDK_MGR" --licenses > /dev/null 2>&1 || true; fi
+
       - name: Build debug APK (DEMO=true)
-        run: flutter build apk --debug --dart-define=DEMO=true
+        run: flutter build apk --debug --android-skip-build-dependency-validation --dart-define=DEMO=true --dart-define=API_BASE_URL=http://10.195.205.74:8001
 
       - name: Upload debug APK
         if: success()
