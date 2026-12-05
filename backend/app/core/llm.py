@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Generic, TypeVar
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from app import config
 
@@ -30,6 +30,9 @@ class LLMCallMeta:
     est_cost_usd: float = 0.0
     from_cache: bool = False
     fallback_reason: str | None = None
+    schema_failed: bool = False
+    used_fallback: bool = False
+    attempts: int = 1
 
 
 @dataclass
@@ -43,6 +46,10 @@ class ToolChatResult:
     content: str
     tool_calls: list[dict[str, Any]]
     meta: LLMCallMeta
+
+
+class SchemaValidationFailure(Exception):
+    """Raised when an LLM returned invalid JSON or failed Pydantic schema validation."""
 
 
 class LLMProvider(ABC):
@@ -100,7 +107,7 @@ class ReplayCache:
 
 
 class OllamaProvider(LLMProvider):
-    """Local-first Ollama provider using native JSON-schema `format` enforcement."""
+    """Local-first Ollama provider using native JSON-schema `format` and keep_alive."""
 
     name = "ollama"
 
@@ -109,10 +116,31 @@ class OllamaProvider(LLMProvider):
         base_url: str | None = None,
         model: str | None = None,
         timeout: float | None = None,
+        keep_alive: str | None = None,
+        num_ctx: int | None = None,
+        num_predict: int | None = None,
     ) -> None:
         self.base_url = (base_url or config.OLLAMA_BASE_URL).rstrip("/")
         self.model = model or config.OLLAMA_MODEL
         self.timeout = timeout or config.LLM_TIMEOUT_SECONDS
+        self.keep_alive = keep_alive or config.OLLAMA_KEEP_ALIVE
+        self.num_ctx = num_ctx or config.OLLAMA_NUM_CTX
+        self.num_predict = num_predict or config.OLLAMA_NUM_PREDICT
+
+    def warm_up(self, timeout: float | None = None) -> float:
+        """Load the model into memory once so live counter calls avoid cold-start penalty."""
+        t0 = time.perf_counter()
+        req_body = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": "ok"}],
+            "stream": False,
+            "keep_alive": self.keep_alive,
+            "options": {"temperature": 0.0, "num_ctx": 128, "num_predict": 1},
+        }
+        with httpx.Client(timeout=timeout or self.timeout) as client:
+            resp = client.post(f"{self.base_url}/api/chat", json=req_body)
+            resp.raise_for_status()
+        return round((time.perf_counter() - t0) * 1000.0, 2)
 
     def generate_structured(
         self,
@@ -131,8 +159,13 @@ class OllamaProvider(LLMProvider):
             "model": self.model,
             "messages": messages,
             "stream": False,
+            "keep_alive": self.keep_alive,
             "format": schema.model_json_schema(),
-            "options": {"temperature": 0.0, "num_ctx": 1536, "num_predict": 180},
+            "options": {
+                "temperature": 0.0,
+                "num_ctx": self.num_ctx,
+                "num_predict": self.num_predict,
+            },
         }
         req_timeout = timeout or self.timeout
         with httpx.Client(timeout=req_timeout) as client:
@@ -141,7 +174,11 @@ class OllamaProvider(LLMProvider):
             body = resp.json()
 
         raw_text = body.get("message", {}).get("content", "")
-        parsed = schema.model_validate_json(raw_text)
+        try:
+            parsed = schema.model_validate_json(raw_text)
+        except ValidationError as exc:
+            raise SchemaValidationFailure(f"Invalid schema JSON from {self.model}: {exc}") from exc
+
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         tokens_in = int(body.get("prompt_eval_count", 0))
         tokens_out = int(body.get("eval_count", 0))
@@ -154,7 +191,7 @@ class OllamaProvider(LLMProvider):
                 tokens_in=tokens_in,
                 tokens_out=tokens_out,
                 latency_ms=latency_ms,
-                est_cost_usd=0.0,  # local Ollama inference is Rs 0 / $0
+                est_cost_usd=0.0,
             ),
         )
 
@@ -170,7 +207,8 @@ class OllamaProvider(LLMProvider):
             "messages": messages,
             "tools": tools,
             "stream": False,
-            "options": {"temperature": 0.0},
+            "keep_alive": self.keep_alive,
+            "options": {"temperature": 0.0, "num_ctx": self.num_ctx, "num_predict": self.num_predict},
         }
         with httpx.Client(timeout=timeout or self.timeout) as client:
             resp = client.post(f"{self.base_url}/api/chat", json=req_body)
@@ -194,7 +232,7 @@ class OllamaProvider(LLMProvider):
 
 
 def _strip_additional_props(node: Any) -> Any:
-    """Gemini responseJsonSchema rejects unsupported JSON Schema keys like additionalProperties/$defs."""
+    """Gemini responseJsonSchema rejects unsupported JSON Schema keys."""
     if isinstance(node, dict):
         return {
             k: _strip_additional_props(v)
@@ -254,7 +292,11 @@ class GeminiProvider(LLMProvider):
 
         candidates = body.get("candidates", [])
         text = candidates[0]["content"]["parts"][0]["text"]
-        parsed = schema.model_validate_json(text)
+        try:
+            parsed = schema.model_validate_json(text)
+        except ValidationError as exc:
+            raise SchemaValidationFailure(f"Invalid schema JSON from {self.model}: {exc}") from exc
+
         usage = body.get("usageMetadata", {})
         tokens_in = int(usage.get("promptTokenCount", 0))
         tokens_out = int(usage.get("candidatesTokenCount", 0))
@@ -319,7 +361,11 @@ class OpenAICompatibleProvider(LLMProvider):
             body = resp.json()
 
         raw_text = body["choices"][0]["message"]["content"]
-        parsed = schema.model_validate_json(raw_text)
+        try:
+            parsed = schema.model_validate_json(raw_text)
+        except ValidationError as exc:
+            raise SchemaValidationFailure(f"Invalid schema JSON from {self.model}: {exc}") from exc
+
         usage = body.get("usage", {})
         tokens_in = int(usage.get("prompt_tokens", 0))
         tokens_out = int(usage.get("completion_tokens", 0))
@@ -368,6 +414,7 @@ class DeterministicFallback(LLMProvider):
                 tokens_out=0,
                 latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
                 est_cost_usd=0.0,
+                used_fallback=True,
             ),
         )
 
@@ -379,7 +426,7 @@ class LLMGateway:
     - Retries with backoff + hard timeout
     - Pydantic schema validation
     - Optional Tier 3 cloud escalation (Gemini)
-    - Deterministic fallback guarantee
+    - Deterministic fallback guarantee + failure telemetry
     """
 
     def __init__(
@@ -389,12 +436,14 @@ class LLMGateway:
         cache: ReplayCache | None = None,
         mode: str | None = None,
         max_retries: int = 1,
+        read_cache_in_live: bool = False,
     ) -> None:
         self.primary = primary or OllamaProvider()
         self.tier3 = tier3
         self.cache = cache or ReplayCache(config.LLM_CACHE_PATH)
         self.mode = (mode or config.LLM_MODE).lower()
         self.max_retries = max_retries
+        self.read_cache_in_live = read_cache_in_live
 
     def generate_structured(
         self,
@@ -417,6 +466,7 @@ class LLMGateway:
                     model="deterministic-v1",
                     latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
                     fallback_reason="LLM_MODE=off",
+                    used_fallback=True,
                 ),
             )
 
@@ -425,7 +475,7 @@ class LLMGateway:
             provider.name, provider.model, schema.__name__, system_prompt, prompt
         )
 
-        if mode == "replay":
+        if mode == "replay" or (mode == "live" and self.read_cache_in_live):
             cached = self.cache.get(cache_key)
             if cached is not None:
                 try:
@@ -434,21 +484,26 @@ class LLMGateway:
                     return LLMResult(data=data, meta=meta)
                 except Exception as exc:
                     logger.warning("Replay cache validation failed: %s", exc)
-            t0 = time.perf_counter()
-            data = fallback_fn()
-            return LLMResult(
-                data=data,
-                meta=LLMCallMeta(
-                    provider="fallback",
-                    model="deterministic-v1",
-                    latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
-                    fallback_reason="replay_cache_miss",
-                ),
-            )
+            if mode == "replay":
+                t0 = time.perf_counter()
+                data = fallback_fn()
+                return LLMResult(
+                    data=data,
+                    meta=LLMCallMeta(
+                        provider="fallback",
+                        model="deterministic-v1",
+                        latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+                        fallback_reason="replay_cache_miss",
+                        used_fallback=True,
+                    ),
+                )
 
         # mode == "live"
         last_error: str | None = None
+        schema_failed = False
+        attempts = 0
         for attempt in range(self.max_retries + 1):
+            attempts += 1
             try:
                 res = provider.generate_structured(
                     schema=schema,
@@ -456,6 +511,7 @@ class LLMGateway:
                     system_prompt=system_prompt,
                     timeout=timeout,
                 )
+                res.meta.attempts = attempts
                 self.cache.put(
                     cache_key,
                     {
@@ -468,14 +524,23 @@ class LLMGateway:
                             "latency_ms": res.meta.latency_ms,
                             "est_cost_usd": res.meta.est_cost_usd,
                             "fallback_reason": None,
+                            "schema_failed": False,
+                            "used_fallback": False,
+                            "attempts": attempts,
                         },
                     },
                 )
                 return res
+            except SchemaValidationFailure as exc:
+                schema_failed = True
+                last_error = f"{type(exc).__name__}: {exc}"
+            except ValidationError as exc:
+                schema_failed = True
+                last_error = f"{type(exc).__name__}: {exc}"
             except Exception as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
-                if attempt < self.max_retries:
-                    time.sleep(0.25 * (2**attempt))
+            if attempt < self.max_retries:
+                time.sleep(0.25 * (2**attempt))
 
         # Escalate to Tier 3 Gemini only if enabled and configured
         if (
@@ -491,7 +556,11 @@ class LLMGateway:
                     system_prompt=system_prompt,
                     timeout=timeout,
                 )
+                res.meta.schema_failed = schema_failed
                 return res
+            except SchemaValidationFailure as exc:
+                schema_failed = True
+                last_error = f"{last_error}; tier3 {type(exc).__name__}: {exc}"
             except Exception as exc:
                 last_error = f"{last_error}; tier3 {type(exc).__name__}: {exc}"
 
@@ -504,6 +573,9 @@ class LLMGateway:
                 model="deterministic-v1",
                 latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
                 fallback_reason=last_error or "provider_unavailable",
+                schema_failed=schema_failed,
+                used_fallback=True,
+                attempts=attempts,
             ),
         )
 

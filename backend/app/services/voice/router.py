@@ -38,6 +38,8 @@ def route_voice_parse(
             "tier_used": "tier1",
             "escalated": False,
             "llm_called": False,
+            "schema_failed": False,
+            "used_fallback": False,
             "model_used": "tier1-symbolic",
             "latency_ms": latency_ms,
             "tokens_in": 0,
@@ -47,7 +49,6 @@ def route_voice_parse(
             "threshold_used": thresh,
         }
 
-    # Escalate to Tier 2 (or forced llm_only)
     t2_out, llm_res = parse_tier2(
         utterance=utterance,
         products=products,
@@ -57,7 +58,13 @@ def route_voice_parse(
     )
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     meta = llm_res.meta
-    tier_label = f"tier2_{meta.provider}" if not meta.from_cache else f"tier2_replay_{meta.provider}"
+    if meta.provider == "fallback":
+        tier_label = "deterministic_tier2_off" if gw.mode == "off" else "tier2_fallback"
+    elif meta.from_cache:
+        tier_label = f"tier2_replay_{meta.provider}"
+    else:
+        tier_label = f"tier2_{meta.provider}"
+
     llm_called = meta.provider != "fallback"
 
     return {
@@ -71,8 +78,11 @@ def route_voice_parse(
         "tier_used": tier_label,
         "escalated": True,
         "llm_called": llm_called,
+        "schema_failed": meta.schema_failed,
+        "used_fallback": meta.used_fallback,
+        "fallback_reason": meta.fallback_reason,
         "model_used": meta.model,
-        "latency_ms": latency_ms,
+        "latency_ms": meta.latency_ms if meta.from_cache else latency_ms,
         "tokens_in": meta.tokens_in,
         "tokens_out": meta.tokens_out,
         "est_cost_usd": meta.est_cost_usd,

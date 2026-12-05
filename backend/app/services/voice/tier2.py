@@ -16,20 +16,19 @@ from app.services.voice.tier1 import (
     score_phrase_against_products,
 )
 
-MAX_CANDIDATE_SKUS = 12
-MAX_CANDIDATE_CUSTOMERS = 5
+MAX_CANDIDATE_SKUS = 8
+MAX_CANDIDATE_CUSTOMERS = 4
 
 SYSTEM_PROMPT = (
-    "You are a precision Indian kirana store order parser. "
-    "Extract ordered items, integer quantities, payment mode (cash, upi, or udhaar), "
-    "and customer_id (ONLY when payment is udhaar) from code-mixed Hinglish, Hindi, or English speech.\n"
-    "Strict rules:\n"
-    "1. ONLY pick sku values from the provided Candidate SKUs list and customer_id values from Candidate Customers.\n"
-    "2. Payment mode rules: if the utterance mentions udhaar, udhar, khata, khate, likh do, likh dena, likho, likhna, baad me, or baaki, set payment='udhaar' and pick the matching customer_id. If it mentions upi, gpay, phonepe, paytm, qr, or online, set payment='upi' and customer_id=null. Otherwise set payment='cash' and customer_id=null.\n"
-    "3. Ignore context descriptors (kapde dhone, bathroom, pooja, chai ke saath, sabzi, nashte) — only include items being ordered.\n"
-    "4. If an item is NOT in Candidate SKUs (electronics, medicines, unlisted brands), put its phrase in unknown_items and do NOT substitute another SKU.\n"
-    "5. Honor corrections (nahi nahi, sorry, galti se) and negations (mat dena, nahi chahiye, cancel).\n"
-    "6. Align spoken pack weights (e.g. '5 kilo atta' for a 5kg pack is qty 1; 'ek darjan' is qty 12)."
+    "Parse Indian kirana Hinglish/Hindi/English order into strict JSON.\n"
+    "Rules:\n"
+    "- Pick sku ONLY from Candidate SKUs (exact sku string, never invent).\n"
+    "- Payment: udhaar/udhar/khata/likh do/likh dena/likho/baad me -> payment='udhaar' + matching customer_id. "
+    "upi/gpay/phonepe/paytm/online -> payment='upi', customer_id=null. Else payment='cash', customer_id=null.\n"
+    "- Unlisted items (electronics/medicines/missing brands) go in unknown_items.\n"
+    "- Apply corrections (nahi nahi/sorry) and negations (mat dena/cancel).\n"
+    'Example: "2 parle aur namak gupta aunty ko likh dena" -> '
+    '{"items":[{"sku":"parle-g-200g","qty":2},{"sku":"tata-salt-1kg","qty":1}],"payment":"udhaar","customer_id":"gupta-aunty","unknown_items":[]}'
 )
 
 
@@ -99,19 +98,18 @@ def _build_prompt(
     candidate_customers: list[dict[str, Any]],
 ) -> str:
     sku_lines = "\n".join(
-        f"- sku={c['sku']} | name={c['name']} | aliases={','.join(c['aliases'])} | price={c['price']}"
+        f'"{c["sku"]}": {c["name"]} ({", ".join(c.get("aliases", [])[:2])})'
         for c in candidate_skus
     ) or "(none)"
     cust_lines = "\n".join(
-        f"- id={c['id']} | name={c['name']} | aliases={','.join(c.get('aliases', [])[:3])}"
+        f'"{c["id"]}": {c["name"]}'
         for c in candidate_customers
     ) or "(none)"
 
     return (
-        f"Utterance: {utterance}\n\n"
-        f"Candidate SKUs (ONLY allowed sku IDs):\n{sku_lines}\n\n"
-        f"Candidate Customers (ONLY allowed customer_id values):\n{cust_lines}\n\n"
-        "Return strict JSON matching the schema."
+        f"Utterance: {utterance}\n"
+        f"Candidate SKUs:\n{sku_lines}\n"
+        f"Candidate Customers:\n{cust_lines}"
     )
 
 

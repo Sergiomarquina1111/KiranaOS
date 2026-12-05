@@ -21,3 +21,16 @@
   - `backend/evals/eval_voice.py` (`make eval-voice`): tunes confidence threshold on `dev` only (`0.60` selected from precision/coverage curve in `evals/results/voice_dev_curve.md`) and reports held-out `test` ablation in `evals/results/latest.md`.
 - **Why:** Confidence-gated routing resolves ~85% of straightforward counter speech deterministically at Tier 1 while escalating only uncertain/ambiguous utterances (~15%) to Tier 2, beating both Tier1-only (`0.875` -> `0.950` exact cart under `LLM_MODE=off`) and LLM-only fallback (`0.900` -> `0.950`) at lower median latency (`111.81 ms` vs `428.11 ms`).
 - **Verification:** 21 `pytest` tests pass with `LLM_MODE=off`; `ruff` clean; single-call live probe on local Ollama `gemma2:2b` verified structured JSON extraction (`19.94s` on CPU), while `qwen2.5:3b`, `qwen2.5:7b`, and `llama3.2:3b` are not pulled locally yet (batch live run deferred until target models are pulled).
+
+## Phase 2.5: Honest Voice Evaluation & Latency Engineering
+- **What was built:**
+  - Honest reporting labels in `backend/evals/eval_voice.py`: `LLM_MODE=off` rows are strictly labeled `Deterministic Tier2 (LLM off)` and `Cascade (LLM off)` rather than `LLM-only`.
+  - Cold/warm latency & failure telemetry in `backend/app/core/llm.py` and `backend/app/services/voice/router.py`: added `keep_alive=10m`, capped `num_ctx=1024` and `num_predict=128`, FastAPI startup `warm_up()`, cold vs warm measurement, `schema_failed` tracking, and `used_fallback` rate reporting.
+  - Statistical rigor & non-circular eval support: added 1,000-resample bootstrap 95% CIs for Item F1 and Exact Cart, stated `n` on every table, added `backend/evals/voice_gold_human.jsonl` separate held-out evaluation support (zero tuning on human utterances), and documented limitations in `docs/eval_validity.md`.
+- **Live `qwen2.5:3b` findings (`n=40` templated held-out test, local CPU):**
+  - Cold load vs warm inference: `8099.4 ms` cold vs `2968.5 ms` warm.
+  - `Tier1-only`: `0.933 [0.850, 0.992]` Item F1, `0.875 [0.775, 0.950]` Exact Cart, `p50=26.64 ms`.
+  - `LLM-only (qwen2.5:3b)`: `0.904 [0.817, 0.975]` Item F1, `0.650 [0.500, 0.800]` Exact Cart, `72.5%` LLM Call, `27.5%` Schema Fail / Fallback, `p50=14137.04 ms`.
+  - `Cascade (qwen2.5:3b)`: `1.000 [1.000, 1.000]` Item F1, `0.950 [0.875, 1.000]` Exact Cart, `15.0%` Escalated, `10.0%` LLM Call, `5.0%` Schema Fail / Fallback, `p50=52.59 ms` (268x faster median latency than `LLM-only`).
+  - `llama3.2:3b` and `qwen2.5:7b` were not evaluated yet (pending pull); `voice_gold_human.jsonl` awaits user-authored utterances.
+- **Verification:** 25 `pytest` tests pass with `LLM_MODE=off`; `ruff` clean; live `qwen2.5:3b` results cached in `backend/evals/cache/llm_replay.json`.

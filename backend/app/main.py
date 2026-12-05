@@ -1,14 +1,32 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import CORS_ORIGINS
+from app import config
+from app.core.llm import OllamaProvider
 from app.routes import agent, dashboard, products, sales, shop, udhaar, voice
 
-app = FastAPI(title="Kirana OS API", version="2.0.0")
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if config.LLM_MODE == "live":
+        try:
+            ms = OllamaProvider().warm_up(timeout=15.0)
+            logger.info("Warmed Ollama model %s in %.1f ms", config.OLLAMA_MODEL, ms)
+        except Exception as exc:
+            logger.warning("Ollama warm-up skipped (%s): %s", config.OLLAMA_MODEL, exc)
+    yield
+
+
+app = FastAPI(title="Kirana OS API", version="2.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=config.CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )

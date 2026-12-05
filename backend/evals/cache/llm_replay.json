@@ -1,0 +1,1303 @@
+{
+  "41570057a91262a15fa91e12": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 471,
+      "tokens_out": 87,
+      "latency_ms": 20672.34,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ed1f3bb330d02e2d3d62d0ed": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 495,
+      "tokens_out": 51,
+      "latency_ms": 10636.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c116611b641175588e351d4f": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 4
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 507,
+      "tokens_out": 53,
+      "latency_ms": 11152.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4901d059ccf2d23bd842f998": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 1
+        },
+        {
+          "sku": "mustard-oil-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 485,
+      "tokens_out": 81,
+      "latency_ms": 12825.76,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "8b99d3618a76be079f320629": {
+    "data": {
+      "items": [
+        {
+          "sku": "everest-mirchi-100g",
+          "qty": 1
+        },
+        {
+          "sku": "everest-haldi-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "toor-dal-1kg",
+        "tata-tea-250g",
+        "ariel-500g",
+        "wheel-500g",
+        "harpic-500ml",
+        "haldiram-bhujia-200g",
+        "tata-tea-250g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 115,
+      "latency_ms": 15500.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "657635cbd053345df2e39b68": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 483,
+      "tokens_out": 63,
+      "latency_ms": 13840.71,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "afb2f91ad093b88c72ccae26": {
+    "data": {
+      "items": [
+        {
+          "sku": "colgate-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 54,
+      "latency_ms": 11987.98,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2ef865996cb363e9dd9eb0e3": {
+    "data": {
+      "items": [
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        },
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 488,
+      "tokens_out": 86,
+      "latency_ms": 16265.08,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "267e27389211a81325dde5a0": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "sugar-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 504,
+      "tokens_out": 82,
+      "latency_ms": 17632.5,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d0a919166449ff87b4d01468": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 501,
+      "tokens_out": 85,
+      "latency_ms": 13725.31,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c696646878d24518819ec0d5": {
+    "data": {
+      "items": [
+        {
+          "sku": "red-label-250g",
+          "qty": 1
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 449,
+      "tokens_out": 77,
+      "latency_ms": 12782.7,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "37b912f947f7b8a00ecb0bf1": {
+    "data": {
+      "items": [
+        {
+          "sku": "basmati-rice-1kg",
+          "qty": 1
+        },
+        {
+          "sku": "marie-gold-250g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 49,
+      "latency_ms": 10761.18,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "487e9f8a4400c766a3a501e6": {
+    "data": {
+      "items": [
+        {
+          "sku": "wheel-500g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 444,
+      "tokens_out": 53,
+      "latency_ms": 10818.47,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "42e4e72daa12cb8f89c7f857": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 513,
+      "tokens_out": 80,
+      "latency_ms": 13500.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2b0e5ad7c14b72e8ffd5c13e": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-butter-100g",
+          "qty": 4
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 3
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 478,
+      "tokens_out": 87,
+      "latency_ms": 14662.8,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c8f6e05aeba004a8894ad40a": {
+    "data": {
+      "items": [
+        {
+          "sku": "dove-100g",
+          "qty": 2
+        },
+        {
+          "sku": "clinic-plus-175ml",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "pooja-didi",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 84,
+      "latency_ms": 12740.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "da631344cbbe3aeff600ce06": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 470,
+      "tokens_out": 78,
+      "latency_ms": 10773.22,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "32587d776216a065f3cf7c94": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 2
+        },
+        {
+          "sku": "kurkure-masala-75g",
+          "qty": 2
+        }
+      ],
+      "payment": "upi",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 447,
+      "tokens_out": 82,
+      "latency_ms": 11840.73,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3930027328b21806b0727b67": {
+    "data": {
+      "items": [
+        {
+          "sku": "aashirvaad-atta-5kg",
+          "qty": 1
+        },
+        {
+          "sku": "fortune-oil-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 477,
+      "tokens_out": 86,
+      "latency_ms": 13406.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "34eb30bc116eb1210f816397": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 446,
+      "tokens_out": 30,
+      "latency_ms": 8230.6,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "6b72e4a4668b37a8d907d9b5": {
+    "data": {
+      "items": [
+        {
+          "sku": "nescafe-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "sugar-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 78,
+      "latency_ms": 12319.98,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "15c2bd4df73d30ee9680f62c": {
+    "data": {
+      "items": [
+        {
+          "sku": "coca-cola-750ml",
+          "qty": 1
+        },
+        {
+          "sku": "farm-eggs-6pc",
+          "qty": 2
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 457,
+      "tokens_out": 86,
+      "latency_ms": 14470.04,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e173d5d610bb73c6a1fac268": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 471,
+      "tokens_out": 83,
+      "latency_ms": 12293.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "845104792f02861b5e809d2f": {
+    "data": {
+      "items": [
+        {
+          "sku": "vim-bar-200g",
+          "qty": 2
+        },
+        {
+          "sku": "rin-bar-250g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 480,
+      "tokens_out": 78,
+      "latency_ms": 12639.19,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "340a43cfac5b16668c069c07": {
+    "data": {
+      "items": [
+        {
+          "sku": "lifebuoy-125g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 34,
+      "latency_ms": 8801.86,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d6abc8334dde81ef0a88e42a": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 516,
+      "tokens_out": 58,
+      "latency_ms": 10899.22,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "37b70d9270c31f7c991e3333": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": null,
+      "unknown_items": [
+        "tata-tea-250g",
+        "poha-500g",
+        "sugar-1kg",
+        "amul-paneer-200g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 507,
+      "tokens_out": 126,
+      "latency_ms": 12364.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "afaca5ae8429bfb19aab1379": {
+    "data": {
+      "items": [
+        {
+          "sku": "vim-bar-200g",
+          "qty": 2
+        },
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 506,
+      "tokens_out": 79,
+      "latency_ms": 13411.49,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "557405c3d7b5eacc023ed1ac": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-masala-72g",
+          "qty": 2
+        },
+        {
+          "sku": "everest-haldi-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 514,
+      "tokens_out": 87,
+      "latency_ms": 13822.77,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e8d2ee098231f50c10413f5b": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 3
+        },
+        {
+          "sku": "lifebuoy-125g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "poha-500g",
+        "imported-truffle-box"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 489,
+      "tokens_out": 102,
+      "latency_ms": 14493.09,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "53fbebb87c8fffe9747c8e60": {
+    "data": {
+      "items": [
+        {
+          "sku": "lizol-500ml",
+          "qty": 1
+        },
+        {
+          "sku": "harpic-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 467,
+      "tokens_out": 87,
+      "latency_ms": 13084.3,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "067364c54d072d16d13b077f": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 5
+        },
+        {
+          "sku": "lays-classic-50g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 82,
+      "latency_ms": 13093.35,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "79b5cb7adb2d83d347316d63": {
+    "data": {
+      "items": [
+        {
+          "sku": "nescafe-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "kissan-jam-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "gourmet-matcha-tin",
+        "aashirvaad-atta-5kg",
+        "surf-excel-500g",
+        "dabur-honey-250g",
+        "jeera-100g",
+        "marie-gold-250g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 105,
+      "latency_ms": 14233.55,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "bc2cd3fcb39b41ff9ca6a54e": {
+    "data": {
+      "items": [
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 509,
+      "tokens_out": 86,
+      "latency_ms": 14385.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "944cb03a875c6305cf440c70": {
+    "data": {
+      "items": [
+        {
+          "sku": "poha-500g",
+          "qty": 1
+        },
+        {
+          "sku": "farm-eggs-6pc",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "pooja-didi",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 453,
+      "tokens_out": 84,
+      "latency_ms": 12343.86,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4c669f1f8893fc6d9ef5764e": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 1
+        },
+        {
+          "sku": "vim-bar-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "aashirvaad-atta-5kg",
+        "dove-100g",
+        "besan-500g",
+        "gourmet-matcha-tin"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 469,
+      "tokens_out": 125,
+      "latency_ms": 12466.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "fa09e0af6605b1b97b2fe5e7": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "imported-truffle-box"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 467,
+      "tokens_out": 91,
+      "latency_ms": 13660.03,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "7a0496fe4275b98f9d422f5b": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 479,
+      "tokens_out": 61,
+      "latency_ms": 10964.97,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "334ffa04c543aa2d1ce88b77": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 472,
+      "tokens_out": 78,
+      "latency_ms": 12925.16,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "024565ca929ee255d1a16eaf": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "dettol"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 87,
+      "latency_ms": 15040.94,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d3b09557292966941a208258": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 5
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 492,
+      "tokens_out": 82,
+      "latency_ms": 13041.95,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ab568be1e29ee4b4a1752af2": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 10
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "deshmukh-hostel",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 494,
+      "tokens_out": 87,
+      "latency_ms": 13997.53,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0bc1421d9b74d1c8006e30c7": {
+    "data": {
+      "items": [
+        {
+          "sku": "coca-cola-750ml",
+          "qty": 2
+        },
+        {
+          "sku": "kurkure-masala-75g",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "vikram-auto",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 482,
+      "tokens_out": 87,
+      "latency_ms": 13528.01,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "fe59073c2ff9232621869269": {
+    "data": {
+      "items": [
+        {
+          "sku": "basmati-rice-1kg",
+          "qty": 1
+        },
+        {
+          "sku": "toor-dal-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "joshi-uncle",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 488,
+      "tokens_out": 85,
+      "latency_ms": 13673.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ba0eb70fca66c777a8addfca": {
+    "data": {
+      "items": [
+        {
+          "sku": "kissan-ketchup-200g",
+          "qty": 1
+        },
+        {
+          "sku": "amul-paneer-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 508,
+      "tokens_out": 87,
+      "latency_ms": 14247.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  }
+}

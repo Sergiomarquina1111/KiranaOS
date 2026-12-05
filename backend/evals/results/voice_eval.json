@@ -1,9 +1,13 @@
 {
-  "llm_mode": "off",
+  "llm_mode": "live",
   "primary_model": "qwen2.5:3b",
-  "installed_ollama_models": [],
+  "installed_ollama_models": [
+    "qwen2.5:3b",
+    "gemma2:2b"
+  ],
   "dev_rows": 60,
   "test_rows": 40,
+  "human_rows": 0,
   "tuned_threshold": 0.6,
   "dev_curve": [
     {
@@ -28,134 +32,180 @@
       "threshold": 0.6,
       "tier1_coverage_pct": 85.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9667,
       "escalated_pct": 15.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 10.0
     },
     {
       "threshold": 0.65,
       "tier1_coverage_pct": 85.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9667,
       "escalated_pct": 15.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 10.0
     },
     {
       "threshold": 0.7,
       "tier1_coverage_pct": 80.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9333,
       "escalated_pct": 20.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 13.3
     },
     {
       "threshold": 0.75,
       "tier1_coverage_pct": 80.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9333,
       "escalated_pct": 20.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 13.3
     },
     {
       "threshold": 0.78,
       "tier1_coverage_pct": 80.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9333,
       "escalated_pct": 20.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 13.3
     },
     {
       "threshold": 0.82,
       "tier1_coverage_pct": 80.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9833,
+      "cascade_exact_cart": 0.9333,
       "escalated_pct": 20.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 13.3
     },
     {
       "threshold": 0.88,
       "tier1_coverage_pct": 65.0,
       "tier1_precision": 1.0,
-      "cascade_item_f1": 0.9967,
-      "cascade_exact_cart": 0.9833,
+      "cascade_item_f1": 0.9361,
+      "cascade_exact_cart": 0.8167,
       "escalated_pct": 35.0,
-      "llm_call_pct": 0.0
+      "llm_call_pct": 26.7
     }
   ],
-  "test_ablation": {
+  "templated_ablation": {
     "Tier1-only": {
       "n": 40,
       "item_f1": 0.9333,
+      "item_f1_ci": [
+        0.85,
+        0.9917
+      ],
       "qty_acc": 0.9,
       "payment_acc": 1.0,
       "customer_acc": 1.0,
       "exact_cart_match": 0.875,
+      "exact_cart_ci": [
+        0.775,
+        0.95
+      ],
       "escalated_pct": 0.0,
       "llm_call_pct": 0.0,
-      "p50_ms": 92.72,
-      "p95_ms": 143.7,
+      "schema_fail_pct": 0.0,
+      "fallback_pct": 0.0,
+      "p50_ms": 26.64,
+      "p95_ms": 42.47,
       "est_cost_per_1k": 0.0
     },
-    "LLM-only": {
+    "LLM-only (qwen2.5:3b)": {
       "n": 40,
-      "item_f1": 0.9617,
-      "qty_acc": 0.95,
-      "payment_acc": 1.0,
-      "customer_acc": 1.0,
-      "exact_cart_match": 0.9,
+      "item_f1": 0.9042,
+      "item_f1_ci": [
+        0.8167,
+        0.975
+      ],
+      "qty_acc": 0.825,
+      "payment_acc": 0.875,
+      "customer_acc": 0.9,
+      "exact_cart_match": 0.65,
+      "exact_cart_ci": [
+        0.5,
+        0.8
+      ],
       "escalated_pct": 100.0,
-      "llm_call_pct": 0.0,
-      "p50_ms": 428.11,
-      "p95_ms": 564.27,
+      "llm_call_pct": 72.5,
+      "schema_fail_pct": 27.5,
+      "fallback_pct": 27.5,
+      "p50_ms": 14137.04,
+      "p95_ms": 31365.39,
       "est_cost_per_1k": 0.0
     },
-    "Cascade": {
+    "Cascade (qwen2.5:3b)": {
       "n": 40,
-      "item_f1": 0.995,
+      "item_f1": 1.0,
+      "item_f1_ci": [
+        1.0,
+        1.0
+      ],
       "qty_acc": 0.975,
-      "payment_acc": 1.0,
-      "customer_acc": 1.0,
+      "payment_acc": 0.975,
+      "customer_acc": 0.975,
       "exact_cart_match": 0.95,
+      "exact_cart_ci": [
+        0.875,
+        1.0
+      ],
       "escalated_pct": 15.0,
-      "llm_call_pct": 0.0,
-      "p50_ms": 111.81,
-      "p95_ms": 512.89,
+      "llm_call_pct": 10.0,
+      "schema_fail_pct": 5.0,
+      "fallback_pct": 5.0,
+      "p50_ms": 52.59,
+      "p95_ms": 14976.89,
       "est_cost_per_1k": 0.0
     }
   },
+  "human_ablation": {},
+  "cold_vs_warm": [
+    {
+      "model": "qwen2.5:3b",
+      "cold_ms": 8099.4,
+      "warm_ms": 2968.52
+    }
+  ],
   "model_comparison": [
     {
       "model": "ollama/qwen2.5:3b",
-      "status": "not pulled locally"
-    },
-    {
-      "model": "ollama/qwen2.5:7b",
-      "status": "not pulled locally"
-    },
-    {
-      "model": "ollama/llama3.2:3b",
-      "status": "not pulled locally"
-    },
-    {
-      "model": "deterministic-fallback (LLM_MODE=off)",
       "status": "evaluated",
+      "n": 40,
+      "llm_only_item_f1": 0.9042,
+      "llm_only_exact": 0.65,
+      "cascade_item_f1": 1.0,
+      "cascade_exact": 0.95,
+      "llm_call_pct": 10.0,
+      "schema_fail_pct": 27.5,
+      "fallback_pct": 27.5,
+      "p50_ms": 52.59,
+      "p95_ms": 14976.89,
+      "cost_per_1k": 0.0
+    },
+    {
+      "model": "Deterministic Tier2 / Cascade (LLM_MODE=off)",
+      "status": "evaluated",
+      "n": 40,
       "llm_only_item_f1": 0.9617,
       "llm_only_exact": 0.9,
       "cascade_item_f1": 0.995,
       "cascade_exact": 0.95,
-      "p50_ms": 110.28,
-      "p95_ms": 505.89,
+      "llm_call_pct": 0.0,
+      "schema_fail_pct": 0.0,
+      "fallback_pct": 15.0,
+      "p50_ms": 47.43,
+      "p95_ms": 191.86,
       "cost_per_1k": 0.0
     },
     {
       "model": "gemini/gemini-2.5-flash",
-      "status": "skipped (GEMINI_API_KEY not set)"
+      "status": "skipped (GEMINI_API_KEY not set)",
+      "n": 40
     }
   ]
 }
