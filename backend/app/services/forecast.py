@@ -289,11 +289,16 @@ def _predict_statistical(
     raise ValueError(f"Unknown statistical model '{model_name}'")
 
 
-def _compute_forecast_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
+def _compute_forecast_metrics(
+    records: list[dict[str, Any]],
+    under_penalty: float = 3.0,
+    over_penalty: float = 1.0,
+) -> dict[str, Any]:
     if not records:
         return {
             "n_windows": 0,
             "wape": 0.0,
+            "asym_cost": 0.0,
             "mape_nonzero": None,
             "mape_n": 0,
             "bias": 0.0,
@@ -302,6 +307,7 @@ def _compute_forecast_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
         }
 
     abs_err = 0.0
+    asym_err = 0.0
     signed_err = 0.0
     sum_actual = 0.0
     ape_vals: list[float] = []
@@ -314,11 +320,13 @@ def _compute_forecast_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
         actuals = rec["actuals"]
         preds = rec["preds"]
         for y, yhat in zip(actuals, preds):
-            abs_err += abs(y - yhat)
+            diff = y - yhat
+            abs_err += abs(diff)
+            asym_err += (under_penalty * diff) if diff > 0 else (over_penalty * (-diff))
             signed_err += yhat - y
             sum_actual += y
             if y > 0:
-                ape_vals.append(abs(y - yhat) / y)
+                ape_vals.append(abs(diff) / y)
 
         opening_stock = rec["opening_stock"]
         actual_stockout = sum(actuals) >= opening_stock
@@ -331,6 +339,7 @@ def _compute_forecast_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
             fn += 1
 
     wape = round(abs_err / max(sum_actual, 1e-6), 4) if sum_actual > 0 else (0.0 if abs_err == 0 else 1.0)
+    asym_cost = round(asym_err / max(sum_actual, 1e-6), 4) if sum_actual > 0 else (0.0 if asym_err == 0 else float(over_penalty))
     bias = round(signed_err / max(sum_actual, 1e-6), 4) if sum_actual > 0 else 0.0
     mape_nz = round(sum(ape_vals) / len(ape_vals), 4) if ape_vals else None
     precision = round(tp / max(tp + fp, 1), 4) if (tp + fp) > 0 else 1.0
@@ -339,6 +348,7 @@ def _compute_forecast_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "n_windows": len(records),
         "wape": wape,
+        "asym_cost": asym_cost,
         "mape_nonzero": mape_nz,
         "mape_n": len(ape_vals),
         "bias": bias,
@@ -436,9 +446,11 @@ def run_rolling_origin_backtest(
     early_metrics = _eval_cutoffs(early_cutoffs)
     test_metrics = _eval_cutoffs(test_cutoffs)
 
-    # Select best model per class strictly from early validation WAPE (simpler tie-break)
+    # Select best model per class strictly from early validation WAPE and asymmetric stockout cost (3:1)
     simplicity_order = {"naive_seasonal": 0, "ewma": 1, "croston_sba": 2, "holt_winters": 3, "lightgbm": 4}
     selected_by_class: dict[str, str] = {}
+    selected_by_asym: dict[str, str] = {}
+    selection_changed: dict[str, bool] = {}
     for cls in ("fast", "medium", "intermittent"):
         best_model = min(
             MODEL_NAMES,
@@ -448,7 +460,17 @@ def run_rolling_origin_backtest(
                 simplicity_order[m],
             ),
         )
+        best_asym = min(
+            MODEL_NAMES,
+            key=lambda m: (
+                early_metrics[cls][m]["asym_cost"],
+                early_metrics[cls][m]["wape"],
+                simplicity_order[m],
+            ),
+        )
         selected_by_class[cls] = best_model
+        selected_by_asym[cls] = best_asym
+        selection_changed[cls] = best_asym != best_model
 
     class_sku_counts = {
         cls: sum(1 for c in sku_classes.values() if c == cls)
@@ -462,7 +484,10 @@ def run_rolling_origin_backtest(
         "early_cutoffs": early_cutoffs,
         "test_cutoffs": test_cutoffs,
         "class_sku_counts": class_sku_counts,
+        "asymmetric_loss_weights": {"under_forecast_penalty": 3.0, "over_forecast_penalty": 1.0},
         "selected_model_by_class": selected_by_class,
+        "selected_model_by_asymmetric_cost": selected_by_asym,
+        "selection_changed_by_class": selection_changed,
         "validation_early": early_metrics,
         "test_held_out": test_metrics,
     }

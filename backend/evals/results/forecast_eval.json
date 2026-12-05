@@ -21,16 +21,31 @@
     "medium": 30,
     "intermittent": 16
   },
+  "asymmetric_loss_weights": {
+    "under_forecast_penalty": 3.0,
+    "over_forecast_penalty": 1.0
+  },
   "selected_model_by_class": {
     "fast": "croston_sba",
     "medium": "croston_sba",
     "intermittent": "croston_sba"
+  },
+  "selected_model_by_asymmetric_cost": {
+    "fast": "ewma",
+    "medium": "lightgbm",
+    "intermittent": "croston_sba"
+  },
+  "selection_changed_by_class": {
+    "fast": true,
+    "medium": true,
+    "intermittent": false
   },
   "validation_early": {
     "fast": {
       "naive_seasonal": {
         "n_windows": 70,
         "wape": 0.5565,
+        "asym_cost": 1.0946,
         "mape_nonzero": 0.577,
         "mape_n": 457,
         "bias": 0.0184,
@@ -40,6 +55,7 @@
       "ewma": {
         "n_windows": 70,
         "wape": 0.4657,
+        "asym_cost": 0.9156,
         "mape_nonzero": 0.4662,
         "mape_n": 457,
         "bias": 0.0158,
@@ -49,6 +65,7 @@
       "holt_winters": {
         "n_windows": 70,
         "wape": 0.5055,
+        "asym_cost": 1.0234,
         "mape_nonzero": 0.5095,
         "mape_n": 457,
         "bias": -0.0125,
@@ -58,6 +75,7 @@
       "croston_sba": {
         "n_windows": 70,
         "wape": 0.4652,
+        "asym_cost": 0.9929,
         "mape_nonzero": 0.4356,
         "mape_n": 457,
         "bias": -0.0626,
@@ -67,6 +85,7 @@
       "lightgbm": {
         "n_windows": 70,
         "wape": 0.4718,
+        "asym_cost": 0.9459,
         "mape_nonzero": 0.4584,
         "mape_n": 457,
         "bias": -0.0023,
@@ -78,6 +97,7 @@
       "naive_seasonal": {
         "n_windows": 150,
         "wape": 0.8613,
+        "asym_cost": 1.703,
         "mape_nonzero": 0.5879,
         "mape_n": 751,
         "bias": 0.0196,
@@ -87,6 +107,7 @@
       "ewma": {
         "n_windows": 150,
         "wape": 0.6638,
+        "asym_cost": 1.2788,
         "mape_nonzero": 0.3339,
         "mape_n": 751,
         "bias": 0.0487,
@@ -96,6 +117,7 @@
       "holt_winters": {
         "n_windows": 150,
         "wape": 0.7411,
+        "asym_cost": 1.4841,
         "mape_nonzero": 0.4496,
         "mape_n": 751,
         "bias": -0.0018,
@@ -105,6 +127,7 @@
       "croston_sba": {
         "n_windows": 150,
         "wape": 0.642,
+        "asym_cost": 1.3079,
         "mape_nonzero": 0.3171,
         "mape_n": 751,
         "bias": -0.0239,
@@ -114,6 +137,7 @@
       "lightgbm": {
         "n_windows": 150,
         "wape": 0.6556,
+        "asym_cost": 1.2117,
         "mape_nonzero": 0.3075,
         "mape_n": 751,
         "bias": 0.0994,
@@ -125,6 +149,7 @@
       "naive_seasonal": {
         "n_windows": 80,
         "wape": 1.3693,
+        "asym_cost": 2.733,
         "mape_nonzero": 0.7433,
         "mape_n": 150,
         "bias": 0.0057,
@@ -134,6 +159,7 @@
       "ewma": {
         "n_windows": 80,
         "wape": 1.2592,
+        "asym_cost": 2.4501,
         "mape_nonzero": 0.5687,
         "mape_n": 150,
         "bias": 0.0682,
@@ -143,6 +169,7 @@
       "holt_winters": {
         "n_windows": 80,
         "wape": 1.2692,
+        "asym_cost": 2.5261,
         "mape_nonzero": 0.6352,
         "mape_n": 150,
         "bias": 0.0124,
@@ -152,6 +179,7 @@
       "croston_sba": {
         "n_windows": 80,
         "wape": 1.2555,
+        "asym_cost": 2.4387,
         "mape_nonzero": 0.561,
         "mape_n": 150,
         "bias": 0.0722,
@@ -161,6 +189,7 @@
       "lightgbm": {
         "n_windows": 80,
         "wape": 1.5102,
+        "asym_cost": 2.6619,
         "mape_nonzero": 0.5544,
         "mape_n": 150,
         "bias": 0.3585,
@@ -174,6 +203,7 @@
       "naive_seasonal": {
         "n_windows": 70,
         "wape": 0.62,
+        "asym_cost": 1.2835,
         "mape_nonzero": 0.6261,
         "mape_n": 452,
         "bias": -0.0434,
@@ -183,6 +213,7 @@
       "ewma": {
         "n_windows": 70,
         "wape": 0.4707,
+        "asym_cost": 0.9438,
         "mape_nonzero": 0.4548,
         "mape_n": 452,
         "bias": -0.0024,
@@ -192,6 +223,7 @@
       "holt_winters": {
         "n_windows": 70,
         "wape": 0.4849,
+        "asym_cost": 0.977,
         "mape_nonzero": 0.4759,
         "mape_n": 452,
         "bias": -0.0072,
@@ -201,6 +233,7 @@
       "croston_sba": {
         "n_windows": 70,
         "wape": 0.4728,
+        "asym_cost": 1.0315,
         "mape_nonzero": 0.4276,
         "mape_n": 452,
         "bias": -0.0859,
@@ -210,6 +243,7 @@
       "lightgbm": {
         "n_windows": 70,
         "wape": 0.4705,
+        "asym_cost": 0.9844,
         "mape_nonzero": 0.4362,
         "mape_n": 452,
         "bias": -0.0433,
@@ -221,6 +255,7 @@
       "naive_seasonal": {
         "n_windows": 150,
         "wape": 0.7919,
+        "asym_cost": 1.6095,
         "mape_nonzero": 0.6113,
         "mape_n": 780,
         "bias": -0.0257,
@@ -230,6 +265,7 @@
       "ewma": {
         "n_windows": 150,
         "wape": 0.6312,
+        "asym_cost": 1.2338,
         "mape_nonzero": 0.3567,
         "mape_n": 780,
         "bias": 0.0287,
@@ -239,6 +275,7 @@
       "holt_winters": {
         "n_windows": 150,
         "wape": 0.6794,
+        "asym_cost": 1.3445,
         "mape_nonzero": 0.4426,
         "mape_n": 780,
         "bias": 0.0143,
@@ -248,6 +285,7 @@
       "croston_sba": {
         "n_windows": 150,
         "wape": 0.6165,
+        "asym_cost": 1.3067,
         "mape_nonzero": 0.3445,
         "mape_n": 780,
         "bias": -0.0738,
@@ -257,6 +295,7 @@
       "lightgbm": {
         "n_windows": 150,
         "wape": 0.605,
+        "asym_cost": 1.2459,
         "mape_nonzero": 0.3223,
         "mape_n": 780,
         "bias": -0.0358,
@@ -268,6 +307,7 @@
       "naive_seasonal": {
         "n_windows": 80,
         "wape": 1.246,
+        "asym_cost": 2.4759,
         "mape_nonzero": 0.6594,
         "mape_n": 160,
         "bias": 0.016,
@@ -277,6 +317,7 @@
       "ewma": {
         "n_windows": 80,
         "wape": 1.1982,
+        "asym_cost": 2.2485,
         "mape_nonzero": 0.5026,
         "mape_n": 160,
         "bias": 0.1479,
@@ -286,6 +327,7 @@
       "holt_winters": {
         "n_windows": 80,
         "wape": 1.21,
+        "asym_cost": 2.2945,
         "mape_nonzero": 0.5416,
         "mape_n": 160,
         "bias": 0.1256,
@@ -295,6 +337,7 @@
       "croston_sba": {
         "n_windows": 80,
         "wape": 1.168,
+        "asym_cost": 2.3435,
         "mape_nonzero": 0.5592,
         "mape_n": 160,
         "bias": -0.0075,
@@ -304,6 +347,7 @@
       "lightgbm": {
         "n_windows": 80,
         "wape": 1.3078,
+        "asym_cost": 2.4592,
         "mape_nonzero": 0.5547,
         "mape_n": 160,
         "bias": 0.1565,

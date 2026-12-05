@@ -49,19 +49,42 @@ def main() -> None:
 
     md_lines.extend([
         "",
-        "## Held-Out Test Windows: All Models x SKU Class",
+        "## Asymmetric Stockout-Cost Selection (Under-Forecast 3x vs Over-Forecast 1x Penalty, Early Val)",
         "",
-        "| SKU Class | Model | n (windows) | WAPE | MAPE (y>0, n) | Bias | Stockout Prec | Stockout Recall | Selected? |",
-        "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | :---: |",
+        "| SKU Class | WAPE Winner | Asym-Cost Winner | Changed? | Test Asym Cost (WAPE vs Asym) | Test WAPE (WAPE vs Asym) | Test Bias (WAPE vs Asym) |",
+        "| --- | --- | --- | :---: | --- | --- | --- |",
     ])
     for cls in ("fast", "medium", "intermittent"):
-        winner = report["selected_model_by_class"][cls]
+        w_win = report["selected_model_by_class"][cls]
+        a_win = report["selected_model_by_asymmetric_cost"][cls]
+        changed = "YES" if report["selection_changed_by_class"][cls] else "NO"
+        mw = report["test_held_out"][cls][w_win]
+        ma = report["test_held_out"][cls][a_win]
+        md_lines.append(
+            f"| {cls} | `{w_win}` | `{a_win}` | {changed} | {mw['asym_cost']:.4f} vs {ma['asym_cost']:.4f} | {mw['wape']:.4f} vs {ma['wape']:.4f} | {mw['bias']:+.4f} vs {ma['bias']:+.4f} |"
+        )
+
+    md_lines.extend([
+        "",
+        "## Held-Out Test Windows: All Models x SKU Class",
+        "",
+        "| SKU Class | Model | n (windows) | WAPE | Asym Cost (3:1) | MAPE (y>0, n) | Bias | Stockout Prec | Stockout Recall | Selected? |",
+        "| --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | :---: |",
+    ])
+    for cls in ("fast", "medium", "intermittent"):
+        w_win = report["selected_model_by_class"][cls]
+        a_win = report["selected_model_by_asymmetric_cost"][cls]
         for model_name in MODEL_NAMES:
             m = report["test_held_out"][cls][model_name]
             mape_str = f"{m['mape_nonzero']:.4f} (n={m['mape_n']})" if m["mape_nonzero"] is not None else "n/a (0)"
-            sel = "YES" if model_name == winner else ""
+            sel_tags = []
+            if model_name == w_win:
+                sel_tags.append("WAPE")
+            if model_name == a_win:
+                sel_tags.append("ASYM")
+            sel = ",".join(sel_tags)
             md_lines.append(
-                f"| {cls} | `{model_name}` | {m['n_windows']} | {m['wape']:.4f} | {mape_str} | {m['bias']:+.4f} | "
+                f"| {cls} | `{model_name}` | {m['n_windows']} | {m['wape']:.4f} | {m['asym_cost']:.4f} | {mape_str} | {m['bias']:+.4f} | "
                 f"{m['stockout_precision']:.3f} | {m['stockout_recall']:.3f} | {sel} |"
             )
 
