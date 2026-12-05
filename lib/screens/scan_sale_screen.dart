@@ -3,6 +3,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
+import 'voice_command_screen.dart';
 
 /// Scan a product barcode to record one sale. Stock goes down on the server.
 class ScanSaleScreen extends StatefulWidget {
@@ -74,6 +75,13 @@ class _ScanSaleScreenState extends State<ScanSaleScreen> {
       appBar: AppBar(
         title: const Text('Sell item'),
         actions: [
+          IconButton(
+            tooltip: 'Voice assistant',
+            icon: const Icon(Icons.mic),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const VoiceCommandScreen()),
+            ),
+          ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),

@@ -60,9 +60,8 @@ For iOS, open `ios\Runner\Info.plist` and add these lines inside the outer `<dic
 ```
 
 **8. Start everything**
-1. Double-click `build.bat`. Leave the window open. It is the backend.
-2. Double-click `build_flutter.bat`. It starts the app on your emulator or phone.
-3. In the app, tap **Create a new account**, enter an email and a password, and sign in.
+1. Double-click `build.bat`. It sets up everything, starts the backend in its own window, and runs the app on your emulator or phone. The first run takes a while because it downloads the AI model.
+2. In the app, tap **Create a new account**, enter an email and a password, and sign in.
 
 **9. Add some products**
 With the backend running, open a second Command Prompt in the `backend` folder and run:

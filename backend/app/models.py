@@ -10,6 +10,7 @@ class ProductIn(BaseModel):
     stock: int = Field(default=0, ge=0)
     reorder_level: int = Field(default=5, ge=0)
     unit: str = "pc"
+    aliases: list[str] = Field(default_factory=list, description="Other names the shopkeeper may say")
 
 
 class SaleIn(BaseModel):

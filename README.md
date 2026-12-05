@@ -74,9 +74,52 @@ lib/
 
 ---
 
-## Full version (v0.2): backend, login, and scan-to-sell
+## Full version (v0.3): backend, login, scan-to-sell, and voice assistant
 
-- `build.bat` starts the Python backend (FastAPI + Firestore). It installs packages only on the first run.
-- `build_flutter.bat` starts the Flutter app.
-- Firebase setup, Firestore explained, and the one-time steps: `docs/SETUP_FIREBASE.md`.
-- Your only manual edits are `backend\.env`, `assets\.env`, the service account key, and the output of `flutterfire configure`.
+There are three build files:
+
+- **`build_backend.bat`** sets up and runs the backend. Run it from "x64 Native Tools Command Prompt for VS". It installs Python packages, llama.cpp (OpenCL, with CPU fallback), the AI model, and sample products, then starts the server. Leave its window open.
+- **`build_flutter.bat`** sets up and runs the Flutter app. Run it once the backend is up.
+- **`build.bat`** runs both: it opens the backend in its own window, then starts the Flutter app.
+
+Double-clicking also works, because the backend file finds Visual Studio on its own. It installs and sets up:
+
+- Python environment and backend packages (FastAPI, Firebase)
+- The local AI engine (llama.cpp), built with OpenCL for PCs without an NVIDIA GPU. It falls back to a CPU build if OpenCL is not available.
+- The AI model (about 2 GB, downloaded once)
+- Android permissions for camera, microphone, and internet
+- Sample products in Firestore (once)
+- The backend server, in its own window
+- The Flutter app, on your emulator or phone
+
+Before the first run, copy these files into place (they are not in this zip because they contain your private keys):
+
+- `lib\firebase_options.dart` (from `flutterfire configure`)
+- `backend\serviceAccountKey.json` (from the Firebase console)
+
+Optional: set `UPI_VPA` in `backend\.env` to your UPI ID to show payment QR codes.
+
+### Using the voice assistant (English)
+
+1. Open the app, sign in, and tap the mic icon at the top of the Sell screen.
+2. Tap the mic and say, for example: "five Parle-G and two Rin sold".
+3. Check the list and total on the screen, then tap **Paid in cash** or **Show UPI QR**.
+4. Ask questions too, such as "how much Maggi is left?"
+
+Nothing is saved until you confirm. Stock is checked again at the moment of saving.
+
+### Files
+
+- `build.bat`: the single build and run file
+- `backend\app\services\llm.py`: loads the llama.cpp model
+- `backend\app\services\voice_agent.py`: plans, checks, and saves voice commands
+- `backend\app\routes\agent.py`: `/agent/command` (understand) and `/agent/confirm` (save)
+- `lib\screens\voice_command_screen.dart`: the voice screen
+- `OPENCL_NOTES.txt`: what to do if the OpenCL build does not work
+- `docs\SETUP_FIREBASE.md`: one-time Firebase setup
+
+### Future scope
+
+- Hindi, Marathi, and other Indian languages (the speech and the model prompt both need changing)
+- Udhaar and reminders through voice
+- A payment provider integration so UPI payments are confirmed automatically
