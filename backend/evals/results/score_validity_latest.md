@@ -1,10 +1,10 @@
-# Phase 6: Dukaan Score Synthetic Construct Validity (200 Random Shops)
+# Phase 6: Dukaan Score Internal-Consistency Check (200 Random Synthetic Shops)
 
 - **Dataset:** `200` random synthetic shops (`seed=2026`, `30d` POS history) driven by `latent_z ~ Uniform(0, 1)` + independent Gaussian driver noise.
-- **Spearman Rank Correlation (`rho`):** **0.9619** (95% bootstrap CI `[0.9455, 0.9708]`, `p=1.69e-113`)
+- **Spearman Rank Correlation (`rho`):** **0.9619** (95% bootstrap CI `[0.9455, 0.9708]`)
 - **Pearson Linear Correlation (`r`):** **0.9429**
 
-> **Scope Disclosure:** This experiment verifies internal consistency and monotonic ranking on synthetic data against the documented latent health generator (`sales_mult`, `stock_mult`, `udhaar_balance_mult`, `aging_shift`, `dead_stock_mult`, `upi_share`, `skip_day_prob`, `volatility`). It is **not** validation against real MSME loan default or repayment outcomes.
+> **Internal Consistency Check (Not Predictive Validation):** The synthetic generator's latent health parameter `z` directly drives the same shop KPIs (`sales_mult`, `stock_mult`, `udhaar_balance_mult`, `aging_shift`, `dead_stock_mult`, `upi_share`, `skip_day_prob`, `volatility`) that the scorecard aggregates. Therefore, high correlation is expected and verifies that the pipeline is monotonic and bug-free on synthetic data; it does **not** establish predictive credit validity on real merchant defaults. Decile progression is broadly monotonic with realistic Gaussian noise visible in middle deciles (notably noisy decile D5 dipping to `min 573`).
 
 ## Dukaan Score by Latent Health Decile (Decile 1 = Lowest Health, Decile 10 = Highest Health)
 

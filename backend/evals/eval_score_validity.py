@@ -1,8 +1,8 @@
-"""Phase 6: Dukaan Score construct validity across 200 synthetic shops with latent health parameter z.
+"""Phase 6: Dukaan Score internal-consistency check on 200 random synthetic shops.
 
-NOTE: This evaluation checks internal monotonic/ranking consistency on synthetic shops generated
-from a documented latent health parameter z in [0, 1]. It does NOT establish real-world credit
-risk prediction or repayment performance.
+NOTE: Because the synthetic generator's latent health parameter `z` drives the same
+underlying shop metrics that the scorecard reads, a high rank correlation checks that the
+multi-factor scorecard is internally consistent and monotonic, NOT real-world credit performance.
 """
 
 from __future__ import annotations
@@ -204,13 +204,13 @@ def main() -> None:
     report = run_score_validity_eval()
 
     lines = [
-        "# Phase 6: Dukaan Score Synthetic Construct Validity (200 Random Shops)",
+        "# Phase 6: Dukaan Score Internal-Consistency Check (200 Random Synthetic Shops)",
         "",
         f"- **Dataset:** `{report['n_shops']}` random synthetic shops (`seed={report['seed']}`, `30d` POS history) driven by `latent_z ~ Uniform(0, 1)` + independent Gaussian driver noise.",
-        f"- **Spearman Rank Correlation (`rho`):** **{report['spearman_rho']:.4f}** (95% bootstrap CI `[{report['spearman_ci95'][0]:.4f}, {report['spearman_ci95'][1]:.4f}]`, `p={report['spearman_p_value']:.2e}`)",
+        f"- **Spearman Rank Correlation (`rho`):** **{report['spearman_rho']:.4f}** (95% bootstrap CI `[{report['spearman_ci95'][0]:.4f}, {report['spearman_ci95'][1]:.4f}]`)",
         f"- **Pearson Linear Correlation (`r`):** **{report['pearson_r']:.4f}**",
         "",
-        "> **Scope Disclosure:** This experiment verifies internal consistency and monotonic ranking on synthetic data against the documented latent health generator (`sales_mult`, `stock_mult`, `udhaar_balance_mult`, `aging_shift`, `dead_stock_mult`, `upi_share`, `skip_day_prob`, `volatility`). It is **not** validation against real MSME loan default or repayment outcomes.",
+        "> **Internal Consistency Check (Not Predictive Validation):** The synthetic generator's latent health parameter `z` directly drives the same shop KPIs (`sales_mult`, `stock_mult`, `udhaar_balance_mult`, `aging_shift`, `dead_stock_mult`, `upi_share`, `skip_day_prob`, `volatility`) that the scorecard aggregates. Therefore, high correlation is expected and verifies that the pipeline is monotonic and bug-free on synthetic data; it does **not** establish predictive credit validity on real merchant defaults. Decile progression is broadly monotonic with realistic Gaussian noise visible in middle deciles (notably noisy decile D5 dipping to `min 573`).",
         "",
         "## Dukaan Score by Latent Health Decile (Decile 1 = Lowest Health, Decile 10 = Highest Health)",
         "",

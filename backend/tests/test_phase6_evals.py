@@ -33,17 +33,29 @@ def test_asymmetric_stockout_cost_reported_in_backtest() -> None:
             assert metrics["asym_cost"] >= metrics["wape"]
 
 
-def test_policy_simulation_deterministic_and_runs_z_sweep() -> None:
+def test_policy_simulation_deterministic_and_runs_z_sweep(tmp_path: Path) -> None:
+    from evals.eval_policy import ASYMMETRIC_MODEL_MAP, _save_tradeoff_plot
+
     r1 = run_policy_simulation(seeds=[101, 102])
     r2 = run_policy_simulation(seeds=[101, 102])
     assert r1 == r2
+    assert r1["forecast_models_by_class"] == ASYMMETRIC_MODEL_MAP
+    assert "lightgbm" in r1["forecast_models_by_class"]["medium"]
+    assert "ewma" in r1["forecast_models_by_class"]["fast"]
     assert set(r1["profiles"].keys()) == {"healthy", "average", "stressed"}
-    for prof_data in r1["profiles"].values():
+    for prof, prof_data in r1["profiles"].items():
         for pol in ("baseline", "forecast_safety"):
             assert 0.0 <= prof_data[pol]["stockout_rate_pct"]["mean"] <= 100.0
             assert 0.0 <= prof_data[pol]["service_level_pct"]["mean"] <= 100.0
             assert prof_data[pol]["avg_inv_value_rs"]["mean"] > 0.0
+        assert len(r1["baseline_sweep"][prof]) == len(r1["baseline_mults"])
+        assert len(r1["forecast_sweep"][prof]) == len(r1["z_sweep_values"])
+        assert "verdict" in r1["matched_inventory"][prof]
     assert set(r1["z_sweep_average"].keys()) == {"0.5", "0.85", "1.0", "1.28", "1.65", "2.0"}
+
+    plot_out = tmp_path / "tradeoff.png"
+    _save_tradeoff_plot(r1, plot_out)
+    assert plot_out.exists() and plot_out.stat().st_size > 1000
 
 
 def test_score_validity_synthetic_correlation_positive() -> None:
