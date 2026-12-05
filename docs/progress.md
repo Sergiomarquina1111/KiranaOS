@@ -79,3 +79,13 @@
     - Backend `pytest -v` (`LLM_MODE=off`): **44 passed**; `ruff check`: **All checks passed**; zero `mock_data` references in `lib/`; `git ls-files` clean.
   - **UNVERIFIED (requires Android SDK / emulator / physical Realme phone hardware):**
     - On-device / emulator UI walkthrough across all 6 P0 screens, Android APK Gradle build, real microphone capture via `speech_to_text`, external WhatsApp app launch via `url_launcher`, camera barcode scanning via `mobile_scanner`, and Firebase `AUTH_MODE=firebase` on-device login (production enforces Firebase Auth; `DEMO=true` / `AUTH_MODE=dev` is strictly demo-only).
+
+## Phase 5b: `material_ui` Upgrade & P1 Inventory + Sourcing Screens
+- **What was built:**
+  - **Dependency Pin:** Bumped `intl` to `^0.20.2` (unlocked `material_ui >=0.0.2`) and pinned `material_ui: ^1.11.1` in `pubspec.yaml`, resolving to **`material_ui: 1.12.0`** and **`intl: 0.20.3`** in `pubspec.lock`.
+  - **P1 Models, Repo & Providers:** Extended `VelocityItem` with `priorityScore`, `unitMargin`, `safetyStock`, `reorderPoint`, `leadTimeDays`, and `supplierQuotes` spread helpers; added `PurchaseOrderSummary`, `upsertProduct`, `draftPurchaseOrder`, `fetchAgentRuns`, `fetchPurchaseOrders`, and `agentRunsProvider` / `purchaseOrdersProvider`.
+  - **Inventory Screen (`lib/screens/inventory_screen.dart`):** Live search bar, velocity filter chips (`All SKUs`, `Fast`, `Medium`, `Intermittent`, `Reorder Risk`, `Dead Stock`), EWMA velocity / Cover Days / Stockout ETA chips, ABC Pareto badges, dead-stock capital lockup banner, inline `Restock PO` draft via Copilot tool + confirm modal, manual `Add SKU` sheet (`POST /products`), pull-to-refresh, and loading/empty/error states.
+  - **Sourcing Screen (`lib/screens/sourcing_screen.dart`):** ONDC spread savings hero + combined `Draft Restock PO` action, `PO Drafts (Awaiting Confirmation)` list with HMAC `confirmation_token` confirm flow, per-SKU supplier quote spread rows sorted by price, urgency x margin ranked restock list, and live `Confirmed Purchase Orders` list.
+- **Verification Status:**
+  - **VERIFIED:** `flutter pub get` (`material_ui: 1.12.0`), `flutter analyze` (`No issues found!`), `flutter test` (**11 / 11 passed**: 4 unit tests in `test/api_client_and_models_test.dart`, 5 P0 widget tests in `test/p0_widgets_test.dart`, 2 P1 widget tests in `test/p1_inventory_sourcing_test.dart`), zero `mock_data` references across `lib/`, backend `pytest -v` (44 passed), `ruff check`, and `git ls-files` hygiene clean.
+  - **UNVERIFIED (requires Android SDK / emulator / physical phone):** Interactive walkthrough of P0 + P1 screens on Android device/emulator, Android Gradle build, and Firebase on-device auth.

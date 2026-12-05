@@ -21,6 +21,50 @@ class KiranaRepository {
     return data.whereType<Map<String, dynamic>>().map(Product.fromJson).toList();
   }
 
+  Future<Product> upsertProduct({
+    required String sku,
+    required String barcode,
+    required String name,
+    required double price,
+    required double cost,
+    required int stock,
+    int reorderLevel = 5,
+    String category = 'General',
+    String unit = 'pc',
+  }) async {
+    final data = await _client.post('/products', {
+      'sku': sku,
+      'barcode': barcode,
+      'name': name,
+      'price': price,
+      'cost': cost,
+      'stock': stock,
+      'reorder_level': reorderLevel,
+      'category': category,
+      'unit': unit,
+    }) as Map<String, dynamic>;
+    return Product.fromJson(data);
+  }
+
+  Future<List<AgentChatResponse>> fetchAgentRuns({int limit = 20}) async {
+    final data = await _client.get('/agent/runs', query: {'limit': limit.toString()}) as Map<String, dynamic>;
+    final runs = (data['runs'] as List<dynamic>? ?? const []);
+    return runs.whereType<Map<String, dynamic>>().map(AgentChatResponse.fromJson).toList();
+  }
+
+  Future<List<PurchaseOrderSummary>> fetchPurchaseOrders({int limit = 20}) async {
+    final data = await _client.get('/agent/purchase-orders', query: {'limit': limit.toString()}) as Map<String, dynamic>;
+    final pos = (data['purchase_orders'] as List<dynamic>? ?? const []);
+    return pos.whereType<Map<String, dynamic>>().map(PurchaseOrderSummary.fromJson).toList();
+  }
+
+  Future<AgentChatResponse> draftPurchaseOrder({String? skuName}) async {
+    final q = (skuName != null && skuName.isNotEmpty)
+        ? 'low stock item $skuName ke liye purchase order draft karo'
+        : 'low stock items ke liye purchase order draft karo';
+    return sendAgentChat(q);
+  }
+
   Future<InventoryVelocityResponse> fetchInventoryVelocity({int limit = 60, int days = 30}) async {
     final data = await _client.get('/inventory/velocity', query: {
       'limit': limit.toString(),

@@ -34,6 +34,14 @@ final scoreProvider = FutureProvider<DukaanScoreResponse>((ref) {
   return ref.watch(kiranaRepositoryProvider).fetchScore();
 });
 
+final agentRunsProvider = FutureProvider<List<AgentChatResponse>>((ref) {
+  return ref.watch(kiranaRepositoryProvider).fetchAgentRuns();
+});
+
+final purchaseOrdersProvider = FutureProvider<List<PurchaseOrderSummary>>((ref) {
+  return ref.watch(kiranaRepositoryProvider).fetchPurchaseOrders();
+});
+
 class CartState {
   final List<CartLineItem> items;
   final String paymentMode; // cash | upi | udhaar
@@ -240,6 +248,8 @@ class CopilotNotifier extends StateNotifier<CopilotState> {
       _ref.invalidate(inventoryVelocityProvider);
       _ref.invalidate(productsProvider);
       _ref.invalidate(scoreProvider);
+      _ref.invalidate(agentRunsProvider);
+      _ref.invalidate(purchaseOrdersProvider);
       state = state.copyWith(messages: updated);
     } catch (e) {
       state = state.copyWith(error: e.toString());

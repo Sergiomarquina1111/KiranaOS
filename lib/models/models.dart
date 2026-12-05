@@ -116,6 +116,12 @@ class VelocityItem {
   final int? suggestedReorderQty;
   final String? bestSupplier;
   final double? bestUnitPrice;
+  final double? unitMargin;
+  final double? priorityScore;
+  final double? safetyStock;
+  final double? reorderPoint;
+  final int? leadTimeDays;
+  final List<SupplierQuote> supplierQuotes;
 
   const VelocityItem({
     required this.sku,
@@ -135,9 +141,31 @@ class VelocityItem {
     this.suggestedReorderQty,
     this.bestSupplier,
     this.bestUnitPrice,
+    this.unitMargin,
+    this.priorityScore,
+    this.safetyStock,
+    this.reorderPoint,
+    this.leadTimeDays,
+    this.supplierQuotes = const [],
   });
 
+  double get quoteBestPrice {
+    if (supplierQuotes.isEmpty) return bestUnitPrice ?? cost;
+    return supplierQuotes.map((q) => q.price).reduce((a, b) => a < b ? a : b);
+  }
+
+  double get quoteWorstPrice {
+    if (supplierQuotes.isEmpty) return bestUnitPrice ?? cost;
+    return supplierQuotes.map((q) => q.price).reduce((a, b) => a > b ? a : b);
+  }
+
+  double get quoteSavingsAmount => (quoteWorstPrice - quoteBestPrice).clamp(0.0, double.infinity);
+
   factory VelocityItem.fromJson(Map<String, dynamic> json) {
+    final quotes = (json['supplier_quotes'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(SupplierQuote.fromJson)
+        .toList();
     return VelocityItem(
       sku: (json['sku'] ?? '').toString(),
       name: (json['name'] ?? '').toString(),
@@ -156,6 +184,43 @@ class VelocityItem {
       suggestedReorderQty: (json['suggested_reorder_qty'] as num?)?.toInt(),
       bestSupplier: json['best_supplier']?.toString(),
       bestUnitPrice: (json['best_unit_price'] as num?)?.toDouble(),
+      unitMargin: (json['unit_margin'] as num?)?.toDouble(),
+      priorityScore: (json['priority_score'] as num?)?.toDouble(),
+      safetyStock: (json['safety_stock'] as num?)?.toDouble(),
+      reorderPoint: (json['reorder_point'] as num?)?.toDouble(),
+      leadTimeDays: (json['lead_time_days'] as num?)?.toInt(),
+      supplierQuotes: quotes,
+    );
+  }
+}
+
+class PurchaseOrderSummary {
+  final String id;
+  final String supplier;
+  final double totalCost;
+  final String status;
+  final String ts;
+  final List<Map<String, dynamic>> lines;
+
+  const PurchaseOrderSummary({
+    required this.id,
+    required this.supplier,
+    required this.totalCost,
+    required this.status,
+    required this.ts,
+    this.lines = const [],
+  });
+
+  factory PurchaseOrderSummary.fromJson(Map<String, dynamic> json) {
+    return PurchaseOrderSummary(
+      id: (json['id'] ?? '').toString(),
+      supplier: (json['supplier'] ?? 'ONDC Direct').toString(),
+      totalCost: (json['total_cost'] as num?)?.toDouble() ?? 0.0,
+      status: (json['status'] ?? 'confirmed').toString(),
+      ts: (json['ts'] ?? '').toString(),
+      lines: (json['lines'] as List<dynamic>? ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .toList(),
     );
   }
 }

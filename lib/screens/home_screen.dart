@@ -10,6 +10,7 @@ import 'copilot_chat_screen.dart';
 import 'inventory_screen.dart';
 import 'pos_checkout_screen.dart';
 import 'scan_sale_screen.dart';
+import 'sourcing_screen.dart';
 import 'voice_capture_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -157,6 +158,32 @@ class HomeScreen extends ConsumerWidget {
                       },
                       icon: const Icon(Icons.shopping_cart_outlined, size: 18),
                       label: const Text('POS Cart'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const InventoryScreen()),
+                      ),
+                      icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                      label: const Text('Inventory & ABC'),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const SourcingScreen()),
+                      ),
+                      icon: const Icon(Icons.local_shipping_outlined, size: 18),
+                      label: const Text('Sourcing · ONDC'),
                     ),
                   ),
                 ],
