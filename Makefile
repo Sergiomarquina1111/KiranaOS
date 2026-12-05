@@ -1,0 +1,40 @@
+ifeq ($(OS),Windows_NT)
+  PY := backend\.venv\Scripts\python.exe
+  PIP := backend\.venv\Scripts\python.exe -m pip
+else
+  PY := backend/.venv/bin/python
+  PIP := backend/.venv/bin/python -m pip
+endif
+
+.PHONY: help setup dev test lint eval seed check-hygiene
+
+help:
+	@echo "Kirana OS v2 targets:"
+	@echo "  make setup          Create venv and install backend dependencies"
+	@echo "  make dev            Run FastAPI backend locally (port 8000)"
+	@echo "  make test           Run backend pytest suite"
+	@echo "  make lint           Run Python ruff/syntax checks and hygiene check"
+	@echo "  make eval           Run AI/ML eval suite -> backend/evals/results/latest.md"
+	@echo "  make seed           Seed 30-day synthetic Kirana shop data"
+
+setup:
+	python -m venv backend/.venv
+	$(PIP) install -r backend/requirements.txt -r backend/requirements-dev.txt
+
+dev:
+	cd backend && ../$(PY) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+test:
+	cd backend && ../$(PY) -m pytest -v
+
+lint: check-hygiene
+	cd backend && ../$(PY) -m ruff check app tests seed
+
+eval:
+	cd backend && ../$(PY) -m evals.run_all
+
+seed:
+	cd backend && ../$(PY) -m seed.seed_shop
+
+check-hygiene:
+	@git ls-files | grep -E "\.venv|\.env$$|serviceAccountKey" && exit 1 || echo "Hygiene check passed."

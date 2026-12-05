@@ -73,7 +73,6 @@ def _record_sale(transaction, db, sale: SaleIn):
 @router.post("/scan")
 def record_scanned_sale(sale: SaleIn):
     db = get_db()
-    print("Scanned barcode:", repr(sale.barcode))
     return _record_sale(db.transaction(), db, sale)
 
 
