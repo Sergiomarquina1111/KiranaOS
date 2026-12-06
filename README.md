@@ -1,6 +1,6 @@
-# Kirana OS v2
+# Kirana OS
 
-A voice-first counter POS, Udhaar ledger, AI Dukaan Copilot, inventory intelligence, and explainable MSME credit-readiness assistant built for Indian Kirana shopkeepers (**Flutter + FastAPI + Firebase/In-Memory + Local Ollama**).
+**Kirana OS: Voice-first, local-AI shop assistant for Indian kirana stores** (**Flutter + FastAPI + Firebase/In-Memory + Local Ollama**).
 
 ---
 
