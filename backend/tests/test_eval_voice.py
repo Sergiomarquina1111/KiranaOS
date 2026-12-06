@@ -55,6 +55,6 @@ def test_eval_voice_honest_labels_and_human_gold_table(tmp_path):
 
     md = (results_dir / "latest.md").read_text(encoding="utf-8")
     assert "## Templated Held-Out Test Set (n=2)" in md
-    assert "## Human-Written Held-Out Set (n=2)" in md
+    assert "## Externally Authored (Claude) Held-Out Set (n=2)" in md
     assert "95% CI" in md
     assert "Deterministic Tier2 (LLM off)" in md

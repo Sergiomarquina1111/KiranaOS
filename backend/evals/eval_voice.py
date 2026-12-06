@@ -354,13 +354,37 @@ def run_voice_eval(
         res = evaluate_split(test_rows, products, customers, mode=mode_arg, threshold=best_thresh, gateway=primary_gw)
         templated_ablation[label] = {k: v for k, v in res.items() if k != "per_row"}
 
-    # 3. Evaluate separately on human-written held-out set when supplied (NEVER tuned on it)
+    # 3. Evaluate separately on externally authored held-out set when supplied (NEVER tuned on it)
     human_ablation: dict[str, dict[str, Any]] = {}
+    human_failures: dict[str, list[dict[str, Any]]] = {}
     if human_rows:
+        row_lookup = {r.get("id", ""): r for r in human_rows}
         for label, mode_arg in labels:
             print(f"[human-eval] {label} (n={len(human_rows)})...", flush=True)
             res = evaluate_split(human_rows, products, customers, mode=mode_arg, threshold=best_thresh, gateway=primary_gw)
             human_ablation[label] = {k: v for k, v in res.items() if k != "per_row"}
+            fails = []
+            for pr in res["per_row"]:
+                if pr["exact_cart"] < 1.0:
+                    gold = row_lookup.get(pr["id"], {})
+                    pred = pr["pred"]
+                    fails.append({
+                        "id": pr["id"],
+                        "category": pr["category"],
+                        "utterance": gold.get("utterance", ""),
+                        "gold_items": gold.get("items", []),
+                        "pred_items": pred.get("items", []),
+                        "gold_payment": gold.get("payment", "cash"),
+                        "pred_payment": pred.get("payment"),
+                        "gold_customer": gold.get("customer_id"),
+                        "pred_customer": pred.get("customer_id"),
+                        "item_f1": round(pr["item_f1"], 3),
+                        "confidence": pred.get("confidence"),
+                        "escalated": pred.get("escalated"),
+                        "llm_called": pred.get("llm_called"),
+                        "unknown_items_pred": pred.get("unknown_items", []),
+                    })
+            human_failures[label] = fails
 
     # 4. Model comparison on templated test split (+ human split if available)
     compare_candidates = list(target_models_override) if target_models_override else ["qwen2.5:3b", "llama3.2:3b", "qwen2.5:7b"]
@@ -468,6 +492,7 @@ def run_voice_eval(
         "dev_curve": dev_curve,
         "templated_ablation": templated_ablation,
         "human_ablation": human_ablation,
+        "human_failures": human_failures,
         "cold_vs_warm": cold_warm_rows,
         "model_comparison": model_comparison,
     }
@@ -493,7 +518,7 @@ def run_voice_eval(
         "# Kirana OS v2 Eval Report (Phase 2.5 Honest Voice Eval)",
         "",
         "- **Templated Dataset:** `voice_gold.jsonl` (n=100: 60 dev, 40 held-out test, seed=42)",
-        f"- **Human Held-Out Dataset:** `voice_gold_human.jsonl` (n={len(human_rows)})",
+        f"- **Externally Authored (Claude) Held-Out Dataset:** `voice_gold_human.jsonl` (n={len(human_rows)})",
         f"- **LLM Mode:** `{chosen_mode}` | **Active Model:** `{summary['primary_model']}`",
         f"- **Tuned Threshold (dev n={len(dev_rows)} only):** `{best_thresh}`",
         "",
@@ -501,12 +526,12 @@ def run_voice_eval(
     md_lines.extend(_render_ablation_section("Templated Held-Out Test Set", len(test_rows), templated_ablation))
 
     if human_rows:
-        md_lines.extend(_render_ablation_section("Human-Written Held-Out Set", len(human_rows), human_ablation))
+        md_lines.extend(_render_ablation_section("Externally Authored (Claude) Held-Out Set", len(human_rows), human_ablation))
     else:
         md_lines.extend([
-            "## Human-Written Held-Out Set (n=0)",
+            "## Externally Authored (Claude) Held-Out Set (n=0)",
             "",
-            "> `backend/evals/voice_gold_human.jsonl` not supplied yet. Add ~30 hand-written messy utterances and re-run `make eval-voice` (no tuning is performed on this set).",
+            "> `backend/evals/voice_gold_human.jsonl` not supplied yet. Add ~30 externally authored messy utterances and re-run `make eval-voice` (no tuning is performed on this set).",
             "",
         ])
 

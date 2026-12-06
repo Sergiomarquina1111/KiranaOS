@@ -7,7 +7,7 @@
   ],
   "dev_rows": 60,
   "test_rows": 40,
-  "human_rows": 0,
+  "human_rows": 30,
   "tuned_threshold": 0.6,
   "dev_curve": [
     {
@@ -112,8 +112,8 @@
       "llm_call_pct": 0.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 0.0,
-      "p50_ms": 26.64,
-      "p95_ms": 42.47,
+      "p50_ms": 85.83,
+      "p95_ms": 126.26,
       "est_cost_per_1k": 0.0
     },
     "LLM-only (qwen2.5:3b)": {
@@ -135,8 +135,8 @@
       "llm_call_pct": 72.5,
       "schema_fail_pct": 27.5,
       "fallback_pct": 27.5,
-      "p50_ms": 14137.04,
-      "p95_ms": 31365.39,
+      "p50_ms": 13666.65,
+      "p95_ms": 53019.39,
       "est_cost_per_1k": 0.0
     },
     "Cascade (qwen2.5:3b)": {
@@ -158,17 +158,1024 @@
       "llm_call_pct": 10.0,
       "schema_fail_pct": 5.0,
       "fallback_pct": 5.0,
-      "p50_ms": 52.59,
-      "p95_ms": 14976.89,
+      "p50_ms": 92.39,
+      "p95_ms": 17175.05,
       "est_cost_per_1k": 0.0
     }
   },
-  "human_ablation": {},
+  "human_ablation": {
+    "Tier1-only": {
+      "n": 30,
+      "item_f1": 0.8778,
+      "item_f1_ci": [
+        0.7667,
+        0.9778
+      ],
+      "qty_acc": 0.85,
+      "payment_acc": 0.9,
+      "customer_acc": 0.9333,
+      "exact_cart_match": 0.7333,
+      "exact_cart_ci": [
+        0.5667,
+        0.8667
+      ],
+      "escalated_pct": 0.0,
+      "llm_call_pct": 0.0,
+      "schema_fail_pct": 0.0,
+      "fallback_pct": 0.0,
+      "p50_ms": 115.79,
+      "p95_ms": 229.07,
+      "est_cost_per_1k": 0.0
+    },
+    "LLM-only (qwen2.5:3b)": {
+      "n": 30,
+      "item_f1": 0.9444,
+      "item_f1_ci": [
+        0.8667,
+        1.0
+      ],
+      "qty_acc": 0.8167,
+      "payment_acc": 0.8333,
+      "customer_acc": 0.9,
+      "exact_cart_match": 0.6667,
+      "exact_cart_ci": [
+        0.5,
+        0.8333
+      ],
+      "escalated_pct": 100.0,
+      "llm_call_pct": 73.3,
+      "schema_fail_pct": 26.7,
+      "fallback_pct": 26.7,
+      "p50_ms": 18795.9,
+      "p95_ms": 52926.85,
+      "est_cost_per_1k": 0.0
+    },
+    "Cascade (qwen2.5:3b)": {
+      "n": 30,
+      "item_f1": 0.8778,
+      "item_f1_ci": [
+        0.7667,
+        0.9778
+      ],
+      "qty_acc": 0.85,
+      "payment_acc": 0.9,
+      "customer_acc": 0.9333,
+      "exact_cart_match": 0.7333,
+      "exact_cart_ci": [
+        0.5667,
+        0.8667
+      ],
+      "escalated_pct": 3.3,
+      "llm_call_pct": 0.0,
+      "schema_fail_pct": 3.3,
+      "fallback_pct": 3.3,
+      "p50_ms": 77.67,
+      "p95_ms": 156.05,
+      "est_cost_per_1k": 0.0
+    }
+  },
+  "human_failures": {
+    "Tier1-only": [
+      {
+        "id": "vh01",
+        "category": "clean",
+        "utterance": "bhaiya 2 maggi aur ek parle g de do, cash",
+        "gold_items": [
+          {
+            "sku": "maggi-70g",
+            "qty": 2
+          },
+          {
+            "sku": "parle-g-200g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.99,
+            "match_reason": "phonetic_fuzzy"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "2 maggi"
+        ]
+      },
+      {
+        "id": "vh10",
+        "category": "udhaar_upi",
+        "utterance": "ek lifebuoy aur ek dove, scan kar diya",
+        "gold_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "qty": 1
+          },
+          {
+            "sku": "dove-100g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "name": "Lifebuoy Total Soap 125g",
+            "qty": 1,
+            "price": 34.0,
+            "line_total": 34.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "dove-100g",
+            "name": "Dove Cream Beauty Bar 100g",
+            "qty": 1,
+            "price": 62.0,
+            "line_total": 62.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "upi",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.55,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "scan"
+        ]
+      },
+      {
+        "id": "vh12",
+        "category": "udhaar_upi",
+        "utterance": "ravi ke khate me 5 kilo atta likh lena",
+        "gold_items": [
+          {
+            "sku": "aashirvaad-atta-5kg",
+            "qty": 1
+          }
+        ],
+        "pred_items": [],
+        "gold_payment": "udhaar",
+        "pred_payment": "udhaar",
+        "gold_customer": "ravi-kumar",
+        "pred_customer": "ravi-kumar",
+        "item_f1": 0.0,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "atta lena"
+        ]
+      },
+      {
+        "id": "vh15",
+        "category": "udhaar_upi",
+        "utterance": "meena ka khata, 2 tata tea aur 1 parle g",
+        "gold_items": [
+          {
+            "sku": "tata-tea-250g",
+            "qty": 2
+          },
+          {
+            "sku": "parle-g-200g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "tata-tea-250g",
+            "name": "Tata Tea Gold 250g",
+            "qty": 2,
+            "price": 155.0,
+            "line_total": 310.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.99,
+            "match_reason": "phonetic_fuzzy"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "cash",
+        "gold_customer": "meena-verma",
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh16",
+        "category": "udhaar_upi",
+        "utterance": "joshi uncle ke naam pe ek ariel aur ek rin bar",
+        "gold_items": [
+          {
+            "sku": "ariel-500g",
+            "qty": 1
+          },
+          {
+            "sku": "rin-bar-250g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "ariel-500g",
+            "name": "Ariel Matic Powder 500g",
+            "qty": 1,
+            "price": 125.0,
+            "line_total": 125.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "rin-bar-250g",
+            "name": "Rin Detergent Bar 250g",
+            "qty": 1,
+            "price": 22.0,
+            "line_total": 22.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "cash",
+        "gold_customer": "joshi-uncle",
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh19",
+        "category": "corrections",
+        "utterance": "ek lays aur ek kurkure... kurkure nahi, do lays hi de do",
+        "gold_items": [
+          {
+            "sku": "lays-classic-50g",
+            "qty": 2
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lays-classic-50g",
+            "name": "Lay's Classic Salted 50g",
+            "qty": 3,
+            "price": 20.0,
+            "line_total": 60.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "kurkure-masala-75g",
+            "name": "Kurkure Masala Munch 75g",
+            "qty": 1,
+            "price": 20.0,
+            "line_total": 20.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "kurkure nahi"
+        ]
+      },
+      {
+        "id": "vh24",
+        "category": "ambiguous",
+        "utterance": "bhaiya biscuit dena do packet",
+        "gold_items": [],
+        "pred_items": [
+          {
+            "sku": "good-day-100g",
+            "name": "Britannia Good Day 100g",
+            "qty": 1,
+            "price": 25.0,
+            "line_total": 25.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh29",
+        "category": "corrections",
+        "utterance": "ek dozen... nahi aadha darjan parle g de do",
+        "gold_items": [
+          {
+            "sku": "parle-g-200g",
+            "qty": 6
+          }
+        ],
+        "pred_items": [],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.0,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "nahi aadha darjan parle g"
+        ]
+      }
+    ],
+    "LLM-only (qwen2.5:3b)": [
+      {
+        "id": "vh03",
+        "category": "spoken_numbers",
+        "utterance": "teen kurkure aur do lays, cash me",
+        "gold_items": [
+          {
+            "sku": "kurkure-masala-75g",
+            "qty": 3
+          },
+          {
+            "sku": "lays-classic-50g",
+            "qty": 2
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lays-classic-50g",
+            "name": "Lay's Classic Salted 50g",
+            "qty": 2,
+            "price": 20.0,
+            "line_total": 40.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh04",
+        "category": "clean",
+        "utterance": "1 tata namak aur 2 vim bar de do bhai",
+        "gold_items": [
+          {
+            "sku": "tata-salt-1kg",
+            "qty": 1
+          },
+          {
+            "sku": "vim-bar-200g",
+            "qty": 2
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "tata-salt-1kg",
+            "name": "Tata Salt 1kg",
+            "qty": 1,
+            "price": 28.0,
+            "line_total": 28.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          },
+          {
+            "sku": "vim-bar-200g",
+            "name": "Vim Dishwash Bar 200g",
+            "qty": 2,
+            "price": 24.0,
+            "line_total": 48.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "udhaar",
+        "gold_customer": null,
+        "pred_customer": "ravi-kumar",
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh10",
+        "category": "udhaar_upi",
+        "utterance": "ek lifebuoy aur ek dove, scan kar diya",
+        "gold_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "qty": 1
+          },
+          {
+            "sku": "dove-100g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "name": "Lifebuoy Total Soap 125g",
+            "qty": 1,
+            "price": 34.0,
+            "line_total": 34.0,
+            "confidence": 0.78,
+            "match_reason": "tier2_fallback"
+          },
+          {
+            "sku": "dove-100g",
+            "name": "Dove Cream Beauty Bar 100g",
+            "qty": 1,
+            "price": 62.0,
+            "line_total": 62.0,
+            "confidence": 0.78,
+            "match_reason": "tier2_fallback"
+          }
+        ],
+        "gold_payment": "upi",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.55,
+        "escalated": true,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "scan"
+        ]
+      },
+      {
+        "id": "vh12",
+        "category": "udhaar_upi",
+        "utterance": "ravi ke khate me 5 kilo atta likh lena",
+        "gold_items": [
+          {
+            "sku": "aashirvaad-atta-5kg",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "aashirvaad-atta-5kg",
+            "name": "Aashirvaad Atta 5kg",
+            "qty": 5,
+            "price": 245.0,
+            "line_total": 1225.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "udhaar",
+        "gold_customer": "ravi-kumar",
+        "pred_customer": "ravi-kumar",
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh18",
+        "category": "corrections",
+        "utterance": "2 parle g de do... nahi nahi 3 de do, cash",
+        "gold_items": [
+          {
+            "sku": "parle-g-200g",
+            "qty": 3
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 5,
+            "price": 10.0,
+            "line_total": 50.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh20",
+        "category": "corrections",
+        "utterance": "ravi ke khate me 2 maggi... nahi 3 maggi likh do",
+        "gold_items": [
+          {
+            "sku": "maggi-70g",
+            "qty": 3
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "maggi-70g",
+            "name": "Maggi Noodles 70g",
+            "qty": 2,
+            "price": 14.0,
+            "line_total": 28.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "udhaar",
+        "gold_customer": "ravi-kumar",
+        "pred_customer": "ravi-kumar",
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh21",
+        "category": "unknown",
+        "utterance": "ek iphone charger aur 1 parle g de do cash me",
+        "gold_items": [
+          {
+            "sku": "parle-g-200g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "tata-tea-250g",
+            "name": "Tata Tea Gold 250g",
+            "qty": 1,
+            "price": 155.0,
+            "line_total": 155.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          },
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh24",
+        "category": "ambiguous",
+        "utterance": "bhaiya biscuit dena do packet",
+        "gold_items": [],
+        "pred_items": [
+          {
+            "sku": "good-day-100g",
+            "name": "Britannia Good Day 100g",
+            "qty": 1,
+            "price": 25.0,
+            "line_total": 25.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "udhaar",
+        "gold_customer": null,
+        "pred_customer": "sunita-tailor",
+        "item_f1": 0.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh25",
+        "category": "ambiguous",
+        "utterance": "ek tel aur ek surf dena",
+        "gold_items": [
+          {
+            "sku": "fortune-oil-1l",
+            "qty": 1
+          },
+          {
+            "sku": "surf-excel-500g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "surf-excel-500g",
+            "name": "Surf Excel Quick Wash 500g",
+            "qty": 1,
+            "price": 65.0,
+            "line_total": 65.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          },
+          {
+            "sku": "fortune-oil-1l",
+            "name": "Fortune Sunflower Oil 1L",
+            "qty": 1,
+            "price": 148.0,
+            "line_total": 148.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "udhaar",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh29",
+        "category": "corrections",
+        "utterance": "ek dozen... nahi aadha darjan parle g de do",
+        "gold_items": [
+          {
+            "sku": "parle-g-200g",
+            "qty": 6
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.92,
+            "match_reason": "tier2_ollama"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "udhaar",
+        "gold_customer": null,
+        "pred_customer": "patil-nivas",
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": true,
+        "llm_called": true,
+        "unknown_items_pred": []
+      }
+    ],
+    "Cascade (qwen2.5:3b)": [
+      {
+        "id": "vh01",
+        "category": "clean",
+        "utterance": "bhaiya 2 maggi aur ek parle g de do, cash",
+        "gold_items": [
+          {
+            "sku": "maggi-70g",
+            "qty": 2
+          },
+          {
+            "sku": "parle-g-200g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.99,
+            "match_reason": "phonetic_fuzzy"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "2 maggi"
+        ]
+      },
+      {
+        "id": "vh10",
+        "category": "udhaar_upi",
+        "utterance": "ek lifebuoy aur ek dove, scan kar diya",
+        "gold_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "qty": 1
+          },
+          {
+            "sku": "dove-100g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lifebuoy-125g",
+            "name": "Lifebuoy Total Soap 125g",
+            "qty": 1,
+            "price": 34.0,
+            "line_total": 34.0,
+            "confidence": 0.78,
+            "match_reason": "tier2_fallback"
+          },
+          {
+            "sku": "dove-100g",
+            "name": "Dove Cream Beauty Bar 100g",
+            "qty": 1,
+            "price": 62.0,
+            "line_total": 62.0,
+            "confidence": 0.78,
+            "match_reason": "tier2_fallback"
+          }
+        ],
+        "gold_payment": "upi",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.55,
+        "escalated": true,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "scan"
+        ]
+      },
+      {
+        "id": "vh12",
+        "category": "udhaar_upi",
+        "utterance": "ravi ke khate me 5 kilo atta likh lena",
+        "gold_items": [
+          {
+            "sku": "aashirvaad-atta-5kg",
+            "qty": 1
+          }
+        ],
+        "pred_items": [],
+        "gold_payment": "udhaar",
+        "pred_payment": "udhaar",
+        "gold_customer": "ravi-kumar",
+        "pred_customer": "ravi-kumar",
+        "item_f1": 0.0,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "atta lena"
+        ]
+      },
+      {
+        "id": "vh15",
+        "category": "udhaar_upi",
+        "utterance": "meena ka khata, 2 tata tea aur 1 parle g",
+        "gold_items": [
+          {
+            "sku": "tata-tea-250g",
+            "qty": 2
+          },
+          {
+            "sku": "parle-g-200g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "tata-tea-250g",
+            "name": "Tata Tea Gold 250g",
+            "qty": 2,
+            "price": 155.0,
+            "line_total": 310.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "parle-g-200g",
+            "name": "Parle-G Biscuits 200g",
+            "qty": 1,
+            "price": 10.0,
+            "line_total": 10.0,
+            "confidence": 0.99,
+            "match_reason": "phonetic_fuzzy"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "cash",
+        "gold_customer": "meena-verma",
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh16",
+        "category": "udhaar_upi",
+        "utterance": "joshi uncle ke naam pe ek ariel aur ek rin bar",
+        "gold_items": [
+          {
+            "sku": "ariel-500g",
+            "qty": 1
+          },
+          {
+            "sku": "rin-bar-250g",
+            "qty": 1
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "ariel-500g",
+            "name": "Ariel Matic Powder 500g",
+            "qty": 1,
+            "price": 125.0,
+            "line_total": 125.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "rin-bar-250g",
+            "name": "Rin Detergent Bar 250g",
+            "qty": 1,
+            "price": 22.0,
+            "line_total": 22.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "udhaar",
+        "pred_payment": "cash",
+        "gold_customer": "joshi-uncle",
+        "pred_customer": null,
+        "item_f1": 1.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh19",
+        "category": "corrections",
+        "utterance": "ek lays aur ek kurkure... kurkure nahi, do lays hi de do",
+        "gold_items": [
+          {
+            "sku": "lays-classic-50g",
+            "qty": 2
+          }
+        ],
+        "pred_items": [
+          {
+            "sku": "lays-classic-50g",
+            "name": "Lay's Classic Salted 50g",
+            "qty": 3,
+            "price": 20.0,
+            "line_total": 60.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          },
+          {
+            "sku": "kurkure-masala-75g",
+            "name": "Kurkure Masala Munch 75g",
+            "qty": 1,
+            "price": 20.0,
+            "line_total": 20.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.667,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "kurkure nahi"
+        ]
+      },
+      {
+        "id": "vh24",
+        "category": "ambiguous",
+        "utterance": "bhaiya biscuit dena do packet",
+        "gold_items": [],
+        "pred_items": [
+          {
+            "sku": "good-day-100g",
+            "name": "Britannia Good Day 100g",
+            "qty": 1,
+            "price": 25.0,
+            "line_total": 25.0,
+            "confidence": 0.99,
+            "match_reason": "exact_alias"
+          }
+        ],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.0,
+        "confidence": 0.9,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": []
+      },
+      {
+        "id": "vh29",
+        "category": "corrections",
+        "utterance": "ek dozen... nahi aadha darjan parle g de do",
+        "gold_items": [
+          {
+            "sku": "parle-g-200g",
+            "qty": 6
+          }
+        ],
+        "pred_items": [],
+        "gold_payment": "cash",
+        "pred_payment": "cash",
+        "gold_customer": null,
+        "pred_customer": null,
+        "item_f1": 0.0,
+        "confidence": 0.85,
+        "escalated": false,
+        "llm_called": false,
+        "unknown_items_pred": [
+          "nahi aadha darjan parle g"
+        ]
+      }
+    ]
+  },
   "cold_vs_warm": [
     {
       "model": "qwen2.5:3b",
-      "cold_ms": 8099.4,
-      "warm_ms": 2968.52
+      "cold_ms": 9497.7,
+      "warm_ms": 3839.63
     }
   ],
   "model_comparison": [
@@ -183,8 +1190,8 @@
       "llm_call_pct": 10.0,
       "schema_fail_pct": 27.5,
       "fallback_pct": 27.5,
-      "p50_ms": 52.59,
-      "p95_ms": 14976.89,
+      "p50_ms": 92.39,
+      "p95_ms": 17175.05,
       "cost_per_1k": 0.0
     },
     {
@@ -198,8 +1205,8 @@
       "llm_call_pct": 0.0,
       "schema_fail_pct": 0.0,
       "fallback_pct": 15.0,
-      "p50_ms": 47.43,
-      "p95_ms": 191.86,
+      "p50_ms": 108.67,
+      "p95_ms": 511.55,
       "cost_per_1k": 0.0
     },
     {

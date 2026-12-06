@@ -5,10 +5,10 @@ This note documents the known methodological boundaries of the Kirana OS v2 voic
 ## 1. Templated Gold Set Circularity (`voice_gold.jsonl`)
 - The 100-row dataset in `backend/evals/voice_gold.jsonl` (60 dev, 40 test) was constructed programmatically against the seeded 60-SKU catalog and 15 customer aliases.
 - Because the phrasing patterns share design assumptions with the deterministic Tier 1 parser, Tier 1 precision on `dev` (`1.000` at threshold `0.60`) and templated `test` accuracy are **optimistic upper bounds** rather than true wild shopkeeper performance.
-- **Mitigation:** `backend/evals/voice_gold_human.jsonl` is reserved strictly as an un-tuned, human-written held-out benchmark (~30 noisy, real-style utterances with typos, half-Hindi phrasing, and interrupted orders). No thresholds or rules may be tuned on `voice_gold_human.jsonl`.
+- **Mitigation:** `backend/evals/voice_gold_human.jsonl` (`n = 30`) holds the **Externally Authored (Claude)** held-out benchmark (noisy counter utterances with Devanagari, ellipses/self-corrections, `"aadha darjan"`, negations, and unknown/ambiguous items). Zero thresholds, aliases, or parser rules are tuned on `voice_gold_human.jsonl`.
 
 ## 2. Small Sample Size & Variance
-- The templated held-out split has `n = 40` rows (each single error shifts `Exact Cart` by `2.5` percentage points), and the human held-out set has `n ~ 30` rows (`~3.3` percentage points per row).
+- The templated held-out split has `n = 40` rows (each single error shifts `Exact Cart` by `2.5` percentage points), and the Externally Authored (Claude) held-out set has `n = 30` rows (`3.3` percentage points per row).
 - **Mitigation:** All `Item F1` and `Exact Cart` numbers in `backend/evals/results/latest.md` include `1,000`-resample bootstrap **95% confidence intervals** alongside exact `n`.
 
 ## 3. Synthetic Catalog & Customer Universe
@@ -16,17 +16,17 @@ This note documents the known methodological boundaries of the Kirana OS v2 voic
 - Top-k candidate retrieval (`<= 12` SKUs, `<= 5` customers) prevents full-catalog prompt bloat, though recall of the retriever itself becomes a critical bottleneck as catalog size scales beyond hundreds of SKUs.
 
 ## 4. Local CPU Inference Latency vs Live Demo Mode
-- On laptops without a dedicated GPU, local 2B to 3B Ollama models (`gemma2:2b`, `qwen2.5:3b`, `llama3.2:3b`) typically take several seconds per Tier 2 call on CPU, especially on cold model load.
+- On laptops without a dedicated GPU, local 2B to 3B Ollama models (`gemma2:2b`, `qwen2.5:3b`, `llama3.2:3b`) typically take several seconds per Tier 2 call on CPU (measured live on `qwen2.5:3b` at `~9.5 s` cold load and `~3.8 s` warm inference; templated `n = 40` Cascade achieves `92.39 ms` median latency with `15.0%` (`6/40`) escalated and a `17.18 s` (`17175.05 ms`) p95 tail on escalated CPU calls; uncached `LLM-only` on `n = 30` external utterances runs `18.80 s` p50 / `52.93 s` p95).
 - **Mitigation:**
   - `OllamaProvider` enforces `keep_alive` (`10m`), caps `num_ctx` (`1024`) and `num_predict` (`128`), and warms the model on FastAPI startup in `live` mode.
-  - The confidence-gated cascade handles straightforward utterances locally in Tier 1 (~50 to 120 ms) and restricts slow LLM calls only to uncertain escalations.
+  - The confidence-gated cascade handles `85%` of utterances in Tier 1 on dev (`n = 60`) and templated test (`n = 40`, `6/40` escalated). On the unseen `Externally Authored (Claude)` set (`n = 30`), Tier 1 was overconfident (`0.85-0.90`) on `7` of `8` failing utterances and escalated only `3.3%` (`1/30`).
   - For deterministic live demos without GPU acceleration, `LLM_MODE=replay` serves recorded Ollama outputs from the hash-keyed cache (`backend/evals/cache/llm_replay.json`), while `LLM_MODE=off` falls back cleanly to deterministic Tier 2 heuristics.
 
 ## 5. Agent Copilot Cascade Splits & Small Sample Size (`agent_gold.jsonl` / `agent_gold_human.jsonl`)
 - `backend/evals/agent_gold.jsonl` has `n = 30` queries split into `n = 15` dev (for confidence threshold tuning) and `n = 15` held-out test (`6.7` percentage points per row).
-- `backend/evals/agent_gold_human.jsonl` (`n = 15`, `6.7` pp per row) currently holds **agent-authored held-out** Hinglish/English queries until replaced by owner-written questions; nothing is tuned on it.
-- Because `0.667` vs `0.600` on `n = 15` is a 1-question difference with heavily overlapping 95% CIs (`[0.400, 0.867]` vs `[0.333, 0.800]`), we only claim the cascade is no worse and may help, never that it strictly improves accuracy.
-- On the templated test split (`1.000` vs `0.400`), templated evals are circular and cached `LLM-only` replay hits (`26.9 ms`) reflect cache lookup rather than real CPU inference (`~7.8 s` p50 uncached).
+- `backend/evals/agent_gold_human.jsonl` (`n = 25`, `4.0` percentage points per row) holds **Externally Authored (Claude)** held-out queries (untuned, including a daily brief, unanswerable/mutation requests, and prompt injection).
+- Because Cascade (`0.720 [0.520, 0.880]`, `18/25`) ties `Deterministic-only` (`0.720 [0.520, 0.880]`, `18/25`: Cascade fixes prompt-injection `agh-25` when escalated but breaks `agh-10` `"kisse paise lene hain?"` while missing `agh-24` `"maaf kar do"` at high deterministic confidence) and both overlap with `LLM-only` (`0.600 [0.400, 0.760]`, `15/25`), we do **not** claim Cascade improves held-out Copilot accuracy over deterministic routing.
+- On the templated test split (`1.000` vs `0.400`), templated evals are circular, and intra-run replay hits (`83.7 ms` on templated `LLM-only`, `946.0 ms` p95 on external `Cascade`) reflect `llm_replay.json` hits rather than cold CPU inference (`7.45 s` p50 / `13.71 s` p95 measured on the uncached `n = 25` external `LLM-only` run).
 
 ## 6. Synthetic Demand & Optimistic Forecasting Accuracy (`seed_shop.py`)
 - The 120-day sales history generated by `backend/seed/seed_shop.py` uses stationary Poisson draws modulated by fixed weekday (`1.28x`), payday (`1.32x`), and periodic festival (`1.50x`) multipliers.
@@ -38,5 +38,5 @@ This note documents the known methodological boundaries of the Kirana OS v2 voic
 
 ## 7. Hand-Set Dukaan Score Weights & Synthetic Internal Consistency (`services/score.py`)
 - KiranaOS v2 has no real historical merchant loan-default dataset, so the 5 factor weights (`turnover_velocity=0.25`, `udhaar_recovery=0.25`, `revenue_stability=0.15`, `digital_logging=0.20`, `dead_stock_ratio=0.15`) are explicitly **hand-set**.
-- Weight sensitivity (`+/- 20%` per factor across 10 perturbations) stays `100%` rank-stable mainly because the three synthetic profiles (`846 > 753 > 581`) are separated by `93` to `172` points. Similarly, counterfactual `+40` infeasibility on `healthy` (`846/900`) is a natural upper-ceiling effect (`+18` headroom left), not a bug.
+- Profile ranking (`healthy=846 > average=753 > stressed=581`) is preserved under `+/- 20%` weight shifts (`10` perturbations), mainly because the three synthetic profiles are separated by `93` to `172` points. Similarly, counterfactual `+40` infeasibility on `healthy` (`846/900`) is a natural upper-ceiling effect (`+18` headroom left), not a bug.
 - In `eval_score_validity.py`, `200` random synthetic shops parameterized by a continuous latent health scalar `z ~ Uniform(0, 1)` yield Spearman `rho = 0.9619` (`95% CI [0.9455, 0.9708]`). **This is an internal-consistency check on synthetic data, not predictive validation**: because the synthetic generator uses `z` to drive the same underlying KPIs (`sales_mult`, `udhaar_balance_mult`, `aging_shift`, `dead_stock_mult`, `upi_share`) that the scorecard aggregates, high correlation only checks that the multi-factor scoring pipeline is monotonic and bug-free (with middle-decile Gaussian scatter visible, notably decile `D5` dipping to `min 573`).
