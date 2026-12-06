@@ -1,0 +1,1535 @@
+{
+  "n_seeds": 20,
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "warmup_days": 30,
+  "sim_days": 120,
+  "lead_time_days": 2,
+  "forecast_models_by_class": {
+    "fast": "ewma (alpha=0.15)",
+    "medium": "lightgbm (pooled causal, 30d refit)",
+    "intermittent": "croston_sba"
+  },
+  "abc_z": {
+    "A": 1.65,
+    "B": 1.28,
+    "C": 1.0
+  },
+  "baseline_mults": [
+    0.6,
+    0.8,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5
+  ],
+  "z_sweep_values": [
+    0.5,
+    0.85,
+    1.0,
+    1.28,
+    1.65,
+    2.0
+  ],
+  "profiles": {
+    "healthy": {
+      "baseline": {
+        "stockout_rate_pct": {
+          "mean": 3.0275,
+          "ci95": 0.128
+        },
+        "service_level_pct": {
+          "mean": 96.4421,
+          "ci95": 0.192
+        },
+        "avg_inv_value_rs": {
+          "mean": 20392.868,
+          "ci95": 70.0176
+        },
+        "total_lost_sales_rs": {
+          "mean": 26765.65,
+          "ci95": 1613.0172
+        },
+        "total_lost_units": {
+          "mean": 592.6,
+          "ci95": 34.8899
+        }
+      },
+      "forecast_safety": {
+        "stockout_rate_pct": {
+          "mean": 0.4918,
+          "ci95": 0.0454
+        },
+        "service_level_pct": {
+          "mean": 99.6182,
+          "ci95": 0.0396
+        },
+        "avg_inv_value_rs": {
+          "mean": 34122.0721,
+          "ci95": 277.7474
+        },
+        "total_lost_sales_rs": {
+          "mean": 3567.55,
+          "ci95": 361.4514
+        },
+        "total_lost_units": {
+          "mean": 63.55,
+          "ci95": 6.6768
+        }
+      }
+    },
+    "average": {
+      "baseline": {
+        "stockout_rate_pct": {
+          "mean": 1.7426,
+          "ci95": 0.092
+        },
+        "service_level_pct": {
+          "mean": 97.6504,
+          "ci95": 0.1625
+        },
+        "avg_inv_value_rs": {
+          "mean": 22045.4713,
+          "ci95": 108.4333
+        },
+        "total_lost_sales_rs": {
+          "mean": 14593.95,
+          "ci95": 1040.9271
+        },
+        "total_lost_units": {
+          "mean": 331.45,
+          "ci95": 24.2092
+        }
+      },
+      "forecast_safety": {
+        "stockout_rate_pct": {
+          "mean": 0.5454,
+          "ci95": 0.0552
+        },
+        "service_level_pct": {
+          "mean": 99.5124,
+          "ci95": 0.0642
+        },
+        "avg_inv_value_rs": {
+          "mean": 30831.2004,
+          "ci95": 430.1648
+        },
+        "total_lost_sales_rs": {
+          "mean": 3756.05,
+          "ci95": 563.4404
+        },
+        "total_lost_units": {
+          "mean": 68.7,
+          "ci95": 8.8995
+        }
+      }
+    },
+    "stressed": {
+      "baseline": {
+        "stockout_rate_pct": {
+          "mean": 0.4144,
+          "ci95": 0.0696
+        },
+        "service_level_pct": {
+          "mean": 99.248,
+          "ci95": 0.1696
+        },
+        "avg_inv_value_rs": {
+          "mean": 25385.8477,
+          "ci95": 135.293
+        },
+        "total_lost_sales_rs": {
+          "mean": 3260.1,
+          "ci95": 731.119
+        },
+        "total_lost_units": {
+          "mean": 70.65,
+          "ci95": 17.0899
+        }
+      },
+      "forecast_safety": {
+        "stockout_rate_pct": {
+          "mean": 0.5863,
+          "ci95": 0.0561
+        },
+        "service_level_pct": {
+          "mean": 99.2142,
+          "ci95": 0.1209
+        },
+        "avg_inv_value_rs": {
+          "mean": 23998.8295,
+          "ci95": 403.2933
+        },
+        "total_lost_sales_rs": {
+          "mean": 3982.45,
+          "ci95": 635.6769
+        },
+        "total_lost_units": {
+          "mean": 73.45,
+          "ci95": 12.1271
+        }
+      }
+    }
+  },
+  "baseline_sweep": {
+    "healthy": {
+      "0.6": {
+        "stockout_rate_pct": {
+          "mean": 13.0335,
+          "ci95": 0.2061
+        },
+        "service_level_pct": {
+          "mean": 84.4894,
+          "ci95": 0.2694
+        },
+        "avg_inv_value_rs": {
+          "mean": 9958.5186,
+          "ci95": 60.4332
+        },
+        "total_lost_sales_rs": {
+          "mean": 126945.05,
+          "ci95": 3547.9619
+        },
+        "total_lost_units": {
+          "mean": 2581.8,
+          "ci95": 59.2695
+        }
+      },
+      "0.8": {
+        "stockout_rate_pct": {
+          "mean": 6.7344,
+          "ci95": 0.1971
+        },
+        "service_level_pct": {
+          "mean": 91.9244,
+          "ci95": 0.2441
+        },
+        "avg_inv_value_rs": {
+          "mean": 14306.7612,
+          "ci95": 53.2242
+        },
+        "total_lost_sales_rs": {
+          "mean": 63319.25,
+          "ci95": 2526.6904
+        },
+        "total_lost_units": {
+          "mean": 1344.6,
+          "ci95": 48.1008
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 3.0275,
+          "ci95": 0.128
+        },
+        "service_level_pct": {
+          "mean": 96.4421,
+          "ci95": 0.192
+        },
+        "avg_inv_value_rs": {
+          "mean": 20392.868,
+          "ci95": 70.0176
+        },
+        "total_lost_sales_rs": {
+          "mean": 26765.65,
+          "ci95": 1613.0172
+        },
+        "total_lost_units": {
+          "mean": 592.6,
+          "ci95": 34.8899
+        }
+      },
+      "1.25": {
+        "stockout_rate_pct": {
+          "mean": 1.0588,
+          "ci95": 0.0761
+        },
+        "service_level_pct": {
+          "mean": 98.7484,
+          "ci95": 0.1232
+        },
+        "avg_inv_value_rs": {
+          "mean": 27628.3528,
+          "ci95": 108.5637
+        },
+        "total_lost_sales_rs": {
+          "mean": 8898.6,
+          "ci95": 836.7953
+        },
+        "total_lost_units": {
+          "mean": 208.6,
+          "ci95": 21.3714
+        }
+      },
+      "1.5": {
+        "stockout_rate_pct": {
+          "mean": 0.3467,
+          "ci95": 0.0376
+        },
+        "service_level_pct": {
+          "mean": 99.5807,
+          "ci95": 0.0598
+        },
+        "avg_inv_value_rs": {
+          "mean": 34926.3633,
+          "ci95": 96.6392
+        },
+        "total_lost_sales_rs": {
+          "mean": 2779.5,
+          "ci95": 389.5216
+        },
+        "total_lost_units": {
+          "mean": 69.8,
+          "ci95": 9.9913
+        }
+      },
+      "1.75": {
+        "stockout_rate_pct": {
+          "mean": 0.1339,
+          "ci95": 0.0192
+        },
+        "service_level_pct": {
+          "mean": 99.8503,
+          "ci95": 0.0395
+        },
+        "avg_inv_value_rs": {
+          "mean": 41986.486,
+          "ci95": 118.5178
+        },
+        "total_lost_sales_rs": {
+          "mean": 1100.35,
+          "ci95": 299.1901
+        },
+        "total_lost_units": {
+          "mean": 25.0,
+          "ci95": 6.7413
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.0365,
+          "ci95": 0.0157
+        },
+        "service_level_pct": {
+          "mean": 99.9641,
+          "ci95": 0.0155
+        },
+        "avg_inv_value_rs": {
+          "mean": 49555.1723,
+          "ci95": 117.2703
+        },
+        "total_lost_sales_rs": {
+          "mean": 288.25,
+          "ci95": 136.5344
+        },
+        "total_lost_units": {
+          "mean": 6.0,
+          "ci95": 2.608
+        }
+      },
+      "2.25": {
+        "stockout_rate_pct": {
+          "mean": 0.0126,
+          "ci95": 0.0069
+        },
+        "service_level_pct": {
+          "mean": 99.9875,
+          "ci95": 0.01
+        },
+        "avg_inv_value_rs": {
+          "mean": 57060.9527,
+          "ci95": 110.2362
+        },
+        "total_lost_sales_rs": {
+          "mean": 75.65,
+          "ci95": 53.0427
+        },
+        "total_lost_units": {
+          "mean": 2.1,
+          "ci95": 1.6765
+        }
+      },
+      "2.5": {
+        "stockout_rate_pct": {
+          "mean": 0.0037,
+          "ci95": 0.0031
+        },
+        "service_level_pct": {
+          "mean": 99.9967,
+          "ci95": 0.0032
+        },
+        "avg_inv_value_rs": {
+          "mean": 64098.5603,
+          "ci95": 127.3571
+        },
+        "total_lost_sales_rs": {
+          "mean": 27.7,
+          "ci95": 26.7487
+        },
+        "total_lost_units": {
+          "mean": 0.55,
+          "ci95": 0.5363
+        }
+      }
+    },
+    "average": {
+      "0.6": {
+        "stockout_rate_pct": {
+          "mean": 9.0409,
+          "ci95": 0.1682
+        },
+        "service_level_pct": {
+          "mean": 88.1612,
+          "ci95": 0.2872
+        },
+        "avg_inv_value_rs": {
+          "mean": 11207.7964,
+          "ci95": 87.8158
+        },
+        "total_lost_sales_rs": {
+          "mean": 82523.75,
+          "ci95": 2591.6381
+        },
+        "total_lost_units": {
+          "mean": 1669.35,
+          "ci95": 48.7944
+        }
+      },
+      "0.8": {
+        "stockout_rate_pct": {
+          "mean": 4.2671,
+          "ci95": 0.1541
+        },
+        "service_level_pct": {
+          "mean": 94.3271,
+          "ci95": 0.2653
+        },
+        "avg_inv_value_rs": {
+          "mean": 15774.796,
+          "ci95": 102.0312
+        },
+        "total_lost_sales_rs": {
+          "mean": 37454.9,
+          "ci95": 1874.3736
+        },
+        "total_lost_units": {
+          "mean": 800.0,
+          "ci95": 40.2151
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 1.7426,
+          "ci95": 0.092
+        },
+        "service_level_pct": {
+          "mean": 97.6504,
+          "ci95": 0.1625
+        },
+        "avg_inv_value_rs": {
+          "mean": 22045.4713,
+          "ci95": 108.4333
+        },
+        "total_lost_sales_rs": {
+          "mean": 14593.95,
+          "ci95": 1040.9271
+        },
+        "total_lost_units": {
+          "mean": 331.45,
+          "ci95": 24.2092
+        }
+      },
+      "1.25": {
+        "stockout_rate_pct": {
+          "mean": 0.5923,
+          "ci95": 0.0548
+        },
+        "service_level_pct": {
+          "mean": 99.2125,
+          "ci95": 0.0935
+        },
+        "avg_inv_value_rs": {
+          "mean": 29302.6405,
+          "ci95": 112.4613
+        },
+        "total_lost_sales_rs": {
+          "mean": 4744.35,
+          "ci95": 604.711
+        },
+        "total_lost_units": {
+          "mean": 111.25,
+          "ci95": 13.76
+        }
+      },
+      "1.5": {
+        "stockout_rate_pct": {
+          "mean": 0.2024,
+          "ci95": 0.0398
+        },
+        "service_level_pct": {
+          "mean": 99.7555,
+          "ci95": 0.0576
+        },
+        "avg_inv_value_rs": {
+          "mean": 36741.109,
+          "ci95": 114.6932
+        },
+        "total_lost_sales_rs": {
+          "mean": 1454.15,
+          "ci95": 292.7
+        },
+        "total_lost_units": {
+          "mean": 34.6,
+          "ci95": 8.352
+        }
+      },
+      "1.75": {
+        "stockout_rate_pct": {
+          "mean": 0.0811,
+          "ci95": 0.0161
+        },
+        "service_level_pct": {
+          "mean": 99.9025,
+          "ci95": 0.0258
+        },
+        "avg_inv_value_rs": {
+          "mean": 43818.3108,
+          "ci95": 94.9133
+        },
+        "total_lost_sales_rs": {
+          "mean": 642.2,
+          "ci95": 200.7441
+        },
+        "total_lost_units": {
+          "mean": 13.8,
+          "ci95": 3.7398
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.0193,
+          "ci95": 0.0068
+        },
+        "service_level_pct": {
+          "mean": 99.9803,
+          "ci95": 0.0098
+        },
+        "avg_inv_value_rs": {
+          "mean": 51412.0952,
+          "ci95": 126.1593
+        },
+        "total_lost_sales_rs": {
+          "mean": 120.05,
+          "ci95": 58.4777
+        },
+        "total_lost_units": {
+          "mean": 2.8,
+          "ci95": 1.4049
+        }
+      },
+      "2.25": {
+        "stockout_rate_pct": {
+          "mean": 0.0022,
+          "ci95": 0.0026
+        },
+        "service_level_pct": {
+          "mean": 99.9954,
+          "ci95": 0.0058
+        },
+        "avg_inv_value_rs": {
+          "mean": 58902.2612,
+          "ci95": 127.0404
+        },
+        "total_lost_sales_rs": {
+          "mean": 30.7,
+          "ci95": 36.6885
+        },
+        "total_lost_units": {
+          "mean": 0.65,
+          "ci95": 0.8216
+        }
+      },
+      "2.5": {
+        "stockout_rate_pct": {
+          "mean": 0.0022,
+          "ci95": 0.0026
+        },
+        "service_level_pct": {
+          "mean": 99.9962,
+          "ci95": 0.0051
+        },
+        "avg_inv_value_rs": {
+          "mean": 65845.7229,
+          "ci95": 133.1899
+        },
+        "total_lost_sales_rs": {
+          "mean": 26.0,
+          "ci95": 33.8867
+        },
+        "total_lost_units": {
+          "mean": 0.55,
+          "ci95": 0.7357
+        }
+      }
+    },
+    "stressed": {
+      "0.6": {
+        "stockout_rate_pct": {
+          "mean": 3.1421,
+          "ci95": 0.2103
+        },
+        "service_level_pct": {
+          "mean": 94.57,
+          "ci95": 0.4425
+        },
+        "avg_inv_value_rs": {
+          "mean": 14085.4905,
+          "ci95": 113.2475
+        },
+        "total_lost_sales_rs": {
+          "mean": 25227.6,
+          "ci95": 2517.2256
+        },
+        "total_lost_units": {
+          "mean": 507.4,
+          "ci95": 49.5838
+        }
+      },
+      "0.8": {
+        "stockout_rate_pct": {
+          "mean": 1.2284,
+          "ci95": 0.1277
+        },
+        "service_level_pct": {
+          "mean": 97.8489,
+          "ci95": 0.2795
+        },
+        "avg_inv_value_rs": {
+          "mean": 18942.3897,
+          "ci95": 115.3622
+        },
+        "total_lost_sales_rs": {
+          "mean": 9750.45,
+          "ci95": 1508.9752
+        },
+        "total_lost_units": {
+          "mean": 201.35,
+          "ci95": 29.2158
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 0.4144,
+          "ci95": 0.0696
+        },
+        "service_level_pct": {
+          "mean": 99.248,
+          "ci95": 0.1696
+        },
+        "avg_inv_value_rs": {
+          "mean": 25385.8477,
+          "ci95": 135.293
+        },
+        "total_lost_sales_rs": {
+          "mean": 3260.1,
+          "ci95": 731.119
+        },
+        "total_lost_units": {
+          "mean": 70.65,
+          "ci95": 17.0899
+        }
+      },
+      "1.25": {
+        "stockout_rate_pct": {
+          "mean": 0.1049,
+          "ci95": 0.0306
+        },
+        "service_level_pct": {
+          "mean": 99.7936,
+          "ci95": 0.0838
+        },
+        "avg_inv_value_rs": {
+          "mean": 32688.2119,
+          "ci95": 122.8595
+        },
+        "total_lost_sales_rs": {
+          "mean": 844.65,
+          "ci95": 292.8152
+        },
+        "total_lost_units": {
+          "mean": 19.5,
+          "ci95": 8.1566
+        }
+      },
+      "1.5": {
+        "stockout_rate_pct": {
+          "mean": 0.0283,
+          "ci95": 0.0119
+        },
+        "service_level_pct": {
+          "mean": 99.951,
+          "ci95": 0.0335
+        },
+        "avg_inv_value_rs": {
+          "mean": 40119.8093,
+          "ci95": 114.6623
+        },
+        "total_lost_sales_rs": {
+          "mean": 211.65,
+          "ci95": 135.7569
+        },
+        "total_lost_units": {
+          "mean": 4.65,
+          "ci95": 3.2999
+        }
+      },
+      "1.75": {
+        "stockout_rate_pct": {
+          "mean": 0.0126,
+          "ci95": 0.0069
+        },
+        "service_level_pct": {
+          "mean": 99.9786,
+          "ci95": 0.0155
+        },
+        "avg_inv_value_rs": {
+          "mean": 47218.0749,
+          "ci95": 132.8311
+        },
+        "total_lost_sales_rs": {
+          "mean": 88.85,
+          "ci95": 63.2887
+        },
+        "total_lost_units": {
+          "mean": 2.0,
+          "ci95": 1.4485
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.0022,
+          "ci95": 0.0026
+        },
+        "service_level_pct": {
+          "mean": 99.9954,
+          "ci95": 0.0053
+        },
+        "avg_inv_value_rs": {
+          "mean": 54973.2915,
+          "ci95": 148.0405
+        },
+        "total_lost_sales_rs": {
+          "mean": 17.4,
+          "ci95": 21.3012
+        },
+        "total_lost_units": {
+          "mean": 0.45,
+          "ci95": 0.5144
+        }
+      },
+      "2.25": {
+        "stockout_rate_pct": {
+          "mean": 0.0,
+          "ci95": 0.0
+        },
+        "service_level_pct": {
+          "mean": 100.0,
+          "ci95": 0.0
+        },
+        "avg_inv_value_rs": {
+          "mean": 62416.7533,
+          "ci95": 142.6889
+        },
+        "total_lost_sales_rs": {
+          "mean": 0.0,
+          "ci95": 0.0
+        },
+        "total_lost_units": {
+          "mean": 0.0,
+          "ci95": 0.0
+        }
+      },
+      "2.5": {
+        "stockout_rate_pct": {
+          "mean": 0.0,
+          "ci95": 0.0
+        },
+        "service_level_pct": {
+          "mean": 100.0,
+          "ci95": 0.0
+        },
+        "avg_inv_value_rs": {
+          "mean": 69538.0958,
+          "ci95": 184.613
+        },
+        "total_lost_sales_rs": {
+          "mean": 0.0,
+          "ci95": 0.0
+        },
+        "total_lost_units": {
+          "mean": 0.0,
+          "ci95": 0.0
+        }
+      }
+    }
+  },
+  "forecast_sweep": {
+    "healthy": {
+      "0.5": {
+        "stockout_rate_pct": {
+          "mean": 1.6057,
+          "ci95": 0.0584
+        },
+        "service_level_pct": {
+          "mean": 98.6172,
+          "ci95": 0.06
+        },
+        "avg_inv_value_rs": {
+          "mean": 27615.4397,
+          "ci95": 226.8577
+        },
+        "total_lost_sales_rs": {
+          "mean": 14270.15,
+          "ci95": 664.6072
+        },
+        "total_lost_units": {
+          "mean": 230.15,
+          "ci95": 10.4445
+        }
+      },
+      "0.85": {
+        "stockout_rate_pct": {
+          "mean": 1.0246,
+          "ci95": 0.0615
+        },
+        "service_level_pct": {
+          "mean": 99.1798,
+          "ci95": 0.0555
+        },
+        "avg_inv_value_rs": {
+          "mean": 29821.0555,
+          "ci95": 245.9658
+        },
+        "total_lost_sales_rs": {
+          "mean": 8471.9,
+          "ci95": 594.5431
+        },
+        "total_lost_units": {
+          "mean": 136.5,
+          "ci95": 9.3646
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 0.8065,
+          "ci95": 0.0447
+        },
+        "service_level_pct": {
+          "mean": 99.3496,
+          "ci95": 0.0474
+        },
+        "avg_inv_value_rs": {
+          "mean": 30833.6867,
+          "ci95": 243.8834
+        },
+        "total_lost_sales_rs": {
+          "mean": 6982.35,
+          "ci95": 397.2492
+        },
+        "total_lost_units": {
+          "mean": 108.25,
+          "ci95": 8.0188
+        }
+      },
+      "1.28": {
+        "stockout_rate_pct": {
+          "mean": 0.5469,
+          "ci95": 0.0459
+        },
+        "service_level_pct": {
+          "mean": 99.5603,
+          "ci95": 0.0443
+        },
+        "avg_inv_value_rs": {
+          "mean": 32716.2792,
+          "ci95": 263.4545
+        },
+        "total_lost_sales_rs": {
+          "mean": 4581.4,
+          "ci95": 408.5151
+        },
+        "total_lost_units": {
+          "mean": 73.2,
+          "ci95": 7.4876
+        }
+      },
+      "1.65": {
+        "stockout_rate_pct": {
+          "mean": 0.3132,
+          "ci95": 0.029
+        },
+        "service_level_pct": {
+          "mean": 99.753,
+          "ci95": 0.0297
+        },
+        "avg_inv_value_rs": {
+          "mean": 35186.04,
+          "ci95": 276.3331
+        },
+        "total_lost_sales_rs": {
+          "mean": 2643.0,
+          "ci95": 407.0472
+        },
+        "total_lost_units": {
+          "mean": 41.1,
+          "ci95": 4.9574
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.1994,
+          "ci95": 0.0243
+        },
+        "service_level_pct": {
+          "mean": 99.8428,
+          "ci95": 0.0245
+        },
+        "avg_inv_value_rs": {
+          "mean": 37580.0998,
+          "ci95": 301.7137
+        },
+        "total_lost_sales_rs": {
+          "mean": 1677.9,
+          "ci95": 282.187
+        },
+        "total_lost_units": {
+          "mean": 26.2,
+          "ci95": 4.1545
+        }
+      }
+    },
+    "average": {
+      "0.5": {
+        "stockout_rate_pct": {
+          "mean": 1.6354,
+          "ci95": 0.0915
+        },
+        "service_level_pct": {
+          "mean": 98.4069,
+          "ci95": 0.1104
+        },
+        "avg_inv_value_rs": {
+          "mean": 24625.4997,
+          "ci95": 370.3551
+        },
+        "total_lost_sales_rs": {
+          "mean": 13991.05,
+          "ci95": 1088.6526
+        },
+        "total_lost_units": {
+          "mean": 224.5,
+          "ci95": 15.446
+        }
+      },
+      "0.85": {
+        "stockout_rate_pct": {
+          "mean": 1.0171,
+          "ci95": 0.0813
+        },
+        "service_level_pct": {
+          "mean": 99.0196,
+          "ci95": 0.0855
+        },
+        "avg_inv_value_rs": {
+          "mean": 26759.2722,
+          "ci95": 400.9872
+        },
+        "total_lost_sales_rs": {
+          "mean": 8525.65,
+          "ci95": 787.794
+        },
+        "total_lost_units": {
+          "mean": 138.25,
+          "ci95": 12.2004
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 0.8802,
+          "ci95": 0.0728
+        },
+        "service_level_pct": {
+          "mean": 99.1768,
+          "ci95": 0.0848
+        },
+        "avg_inv_value_rs": {
+          "mean": 27687.577,
+          "ci95": 384.6187
+        },
+        "total_lost_sales_rs": {
+          "mean": 7179.1,
+          "ci95": 767.9357
+        },
+        "total_lost_units": {
+          "mean": 116.0,
+          "ci95": 11.8204
+        }
+      },
+      "1.28": {
+        "stockout_rate_pct": {
+          "mean": 0.5952,
+          "ci95": 0.0506
+        },
+        "service_level_pct": {
+          "mean": 99.4615,
+          "ci95": 0.0568
+        },
+        "avg_inv_value_rs": {
+          "mean": 29429.0973,
+          "ci95": 391.9836
+        },
+        "total_lost_sales_rs": {
+          "mean": 4784.1,
+          "ci95": 558.1468
+        },
+        "total_lost_units": {
+          "mean": 75.9,
+          "ci95": 8.0002
+        }
+      },
+      "1.65": {
+        "stockout_rate_pct": {
+          "mean": 0.3467,
+          "ci95": 0.0376
+        },
+        "service_level_pct": {
+          "mean": 99.6776,
+          "ci95": 0.0479
+        },
+        "avg_inv_value_rs": {
+          "mean": 31813.0834,
+          "ci95": 444.3699
+        },
+        "total_lost_sales_rs": {
+          "mean": 2801.65,
+          "ci95": 471.8752
+        },
+        "total_lost_units": {
+          "mean": 45.45,
+          "ci95": 6.7215
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.1979,
+          "ci95": 0.034
+        },
+        "service_level_pct": {
+          "mean": 99.8167,
+          "ci95": 0.0423
+        },
+        "avg_inv_value_rs": {
+          "mean": 34033.0362,
+          "ci95": 423.1589
+        },
+        "total_lost_sales_rs": {
+          "mean": 1520.35,
+          "ci95": 353.6182
+        },
+        "total_lost_units": {
+          "mean": 25.85,
+          "ci95": 5.938
+        }
+      }
+    },
+    "stressed": {
+      "0.5": {
+        "stockout_rate_pct": {
+          "mean": 1.7143,
+          "ci95": 0.1024
+        },
+        "service_level_pct": {
+          "mean": 97.5488,
+          "ci95": 0.2177
+        },
+        "avg_inv_value_rs": {
+          "mean": 18943.0082,
+          "ci95": 319.6317
+        },
+        "total_lost_sales_rs": {
+          "mean": 13652.95,
+          "ci95": 1242.7014
+        },
+        "total_lost_units": {
+          "mean": 228.4,
+          "ci95": 22.1658
+        }
+      },
+      "0.85": {
+        "stockout_rate_pct": {
+          "mean": 1.1436,
+          "ci95": 0.0799
+        },
+        "service_level_pct": {
+          "mean": 98.3567,
+          "ci95": 0.1774
+        },
+        "avg_inv_value_rs": {
+          "mean": 20645.7448,
+          "ci95": 349.5606
+        },
+        "total_lost_sales_rs": {
+          "mean": 9104.85,
+          "ci95": 937.8566
+        },
+        "total_lost_units": {
+          "mean": 153.45,
+          "ci95": 18.4979
+        }
+      },
+      "1.0": {
+        "stockout_rate_pct": {
+          "mean": 0.9249,
+          "ci95": 0.0709
+        },
+        "service_level_pct": {
+          "mean": 98.6573,
+          "ci95": 0.1635
+        },
+        "avg_inv_value_rs": {
+          "mean": 21417.5229,
+          "ci95": 343.3593
+        },
+        "total_lost_sales_rs": {
+          "mean": 7175.75,
+          "ci95": 838.6995
+        },
+        "total_lost_units": {
+          "mean": 125.35,
+          "ci95": 16.5658
+        }
+      },
+      "1.28": {
+        "stockout_rate_pct": {
+          "mean": 0.6615,
+          "ci95": 0.0587
+        },
+        "service_level_pct": {
+          "mean": 99.0412,
+          "ci95": 0.1381
+        },
+        "avg_inv_value_rs": {
+          "mean": 22826.8968,
+          "ci95": 380.4973
+        },
+        "total_lost_sales_rs": {
+          "mean": 5409.65,
+          "ci95": 747.3384
+        },
+        "total_lost_units": {
+          "mean": 89.65,
+          "ci95": 14.0817
+        }
+      },
+      "1.65": {
+        "stockout_rate_pct": {
+          "mean": 0.4159,
+          "ci95": 0.0637
+        },
+        "service_level_pct": {
+          "mean": 99.4231,
+          "ci95": 0.1093
+        },
+        "avg_inv_value_rs": {
+          "mean": 24732.5144,
+          "ci95": 419.1421
+        },
+        "total_lost_sales_rs": {
+          "mean": 3250.05,
+          "ci95": 602.5633
+        },
+        "total_lost_units": {
+          "mean": 54.0,
+          "ci95": 10.8364
+        }
+      },
+      "2.0": {
+        "stockout_rate_pct": {
+          "mean": 0.2708,
+          "ci95": 0.0416
+        },
+        "service_level_pct": {
+          "mean": 99.6059,
+          "ci95": 0.077
+        },
+        "avg_inv_value_rs": {
+          "mean": 26612.2355,
+          "ci95": 436.6398
+        },
+        "total_lost_sales_rs": {
+          "mean": 2290.45,
+          "ci95": 438.1957
+        },
+        "total_lost_units": {
+          "mean": 36.9,
+          "ci95": 7.654
+        }
+      }
+    }
+  },
+  "z_sweep_average": {
+    "0.5": {
+      "stockout_rate_pct": {
+        "mean": 1.6354,
+        "ci95": 0.0915
+      },
+      "service_level_pct": {
+        "mean": 98.4069,
+        "ci95": 0.1104
+      },
+      "avg_inv_value_rs": {
+        "mean": 24625.4997,
+        "ci95": 370.3551
+      },
+      "total_lost_sales_rs": {
+        "mean": 13991.05,
+        "ci95": 1088.6526
+      },
+      "total_lost_units": {
+        "mean": 224.5,
+        "ci95": 15.446
+      }
+    },
+    "0.85": {
+      "stockout_rate_pct": {
+        "mean": 1.0171,
+        "ci95": 0.0813
+      },
+      "service_level_pct": {
+        "mean": 99.0196,
+        "ci95": 0.0855
+      },
+      "avg_inv_value_rs": {
+        "mean": 26759.2722,
+        "ci95": 400.9872
+      },
+      "total_lost_sales_rs": {
+        "mean": 8525.65,
+        "ci95": 787.794
+      },
+      "total_lost_units": {
+        "mean": 138.25,
+        "ci95": 12.2004
+      }
+    },
+    "1.0": {
+      "stockout_rate_pct": {
+        "mean": 0.8802,
+        "ci95": 0.0728
+      },
+      "service_level_pct": {
+        "mean": 99.1768,
+        "ci95": 0.0848
+      },
+      "avg_inv_value_rs": {
+        "mean": 27687.577,
+        "ci95": 384.6187
+      },
+      "total_lost_sales_rs": {
+        "mean": 7179.1,
+        "ci95": 767.9357
+      },
+      "total_lost_units": {
+        "mean": 116.0,
+        "ci95": 11.8204
+      }
+    },
+    "1.28": {
+      "stockout_rate_pct": {
+        "mean": 0.5952,
+        "ci95": 0.0506
+      },
+      "service_level_pct": {
+        "mean": 99.4615,
+        "ci95": 0.0568
+      },
+      "avg_inv_value_rs": {
+        "mean": 29429.0973,
+        "ci95": 391.9836
+      },
+      "total_lost_sales_rs": {
+        "mean": 4784.1,
+        "ci95": 558.1468
+      },
+      "total_lost_units": {
+        "mean": 75.9,
+        "ci95": 8.0002
+      }
+    },
+    "1.65": {
+      "stockout_rate_pct": {
+        "mean": 0.3467,
+        "ci95": 0.0376
+      },
+      "service_level_pct": {
+        "mean": 99.6776,
+        "ci95": 0.0479
+      },
+      "avg_inv_value_rs": {
+        "mean": 31813.0834,
+        "ci95": 444.3699
+      },
+      "total_lost_sales_rs": {
+        "mean": 2801.65,
+        "ci95": 471.8752
+      },
+      "total_lost_units": {
+        "mean": 45.45,
+        "ci95": 6.7215
+      }
+    },
+    "2.0": {
+      "stockout_rate_pct": {
+        "mean": 0.1979,
+        "ci95": 0.034
+      },
+      "service_level_pct": {
+        "mean": 99.8167,
+        "ci95": 0.0423
+      },
+      "avg_inv_value_rs": {
+        "mean": 34033.0362,
+        "ci95": 423.1589
+      },
+      "total_lost_sales_rs": {
+        "mean": 1520.35,
+        "ci95": 353.6182
+      },
+      "total_lost_units": {
+        "mean": 25.85,
+        "ci95": 5.938
+      }
+    }
+  },
+  "matched_inventory": {
+    "healthy": {
+      "rows": [
+        {
+          "z": 0.5,
+          "avg_inv_rs": 27615.4,
+          "forecast_lost_rs": 14270.1,
+          "baseline_interp_lost_rs": 8930.5,
+          "lost_diff_rs": 5339.7,
+          "forecast_stockout_pct": 1.606,
+          "baseline_interp_stockout_pct": 1.062,
+          "stockout_diff_pp": 0.543
+        },
+        {
+          "z": 0.85,
+          "avg_inv_rs": 29821.1,
+          "forecast_lost_rs": 8471.9,
+          "baseline_interp_lost_rs": 7060.1,
+          "lost_diff_rs": 1411.8,
+          "forecast_stockout_pct": 1.025,
+          "baseline_interp_stockout_pct": 0.845,
+          "stockout_diff_pp": 0.18
+        },
+        {
+          "z": 1.0,
+          "avg_inv_rs": 30833.7,
+          "forecast_lost_rs": 6982.4,
+          "baseline_interp_lost_rs": 6211.1,
+          "lost_diff_rs": 771.3,
+          "forecast_stockout_pct": 0.806,
+          "baseline_interp_stockout_pct": 0.746,
+          "stockout_diff_pp": 0.06
+        },
+        {
+          "z": 1.28,
+          "avg_inv_rs": 32716.3,
+          "forecast_lost_rs": 4581.4,
+          "baseline_interp_lost_rs": 4632.6,
+          "lost_diff_rs": -51.2,
+          "forecast_stockout_pct": 0.547,
+          "baseline_interp_stockout_pct": 0.562,
+          "stockout_diff_pp": -0.015
+        },
+        {
+          "z": 1.65,
+          "avg_inv_rs": 35186.0,
+          "forecast_lost_rs": 2643.0,
+          "baseline_interp_lost_rs": 2717.7,
+          "lost_diff_rs": -74.7,
+          "forecast_stockout_pct": 0.313,
+          "baseline_interp_stockout_pct": 0.339,
+          "stockout_diff_pp": -0.026
+        },
+        {
+          "z": 2.0,
+          "avg_inv_rs": 37580.1,
+          "forecast_lost_rs": 1677.9,
+          "baseline_interp_lost_rs": 2148.3,
+          "lost_diff_rs": -470.4,
+          "forecast_stockout_pct": 0.199,
+          "baseline_interp_stockout_pct": 0.267,
+          "stockout_diff_pp": -0.067
+        }
+      ],
+      "verdict": "Mixed crossover across matched inventory: Forecast beats baseline at 3/6 points (Rs 32,716..37,580), while scaled baseline beats forecast at 3/6 points (Rs 27,615..30,834)."
+    },
+    "average": {
+      "rows": [
+        {
+          "z": 0.5,
+          "avg_inv_rs": 24625.5,
+          "forecast_lost_rs": 13991.0,
+          "baseline_interp_lost_rs": 11092.3,
+          "lost_diff_rs": 2898.8,
+          "forecast_stockout_pct": 1.635,
+          "baseline_interp_stockout_pct": 1.334,
+          "stockout_diff_pp": 0.302
+        },
+        {
+          "z": 0.85,
+          "avg_inv_rs": 26759.3,
+          "forecast_lost_rs": 8525.6,
+          "baseline_interp_lost_rs": 8196.3,
+          "lost_diff_rs": 329.4,
+          "forecast_stockout_pct": 1.017,
+          "baseline_interp_stockout_pct": 0.995,
+          "stockout_diff_pp": 0.022
+        },
+        {
+          "z": 1.0,
+          "avg_inv_rs": 27687.6,
+          "forecast_lost_rs": 7179.1,
+          "baseline_interp_lost_rs": 6936.4,
+          "lost_diff_rs": 242.7,
+          "forecast_stockout_pct": 0.88,
+          "baseline_interp_stockout_pct": 0.848,
+          "stockout_diff_pp": 0.032
+        },
+        {
+          "z": 1.28,
+          "avg_inv_rs": 29429.1,
+          "forecast_lost_rs": 4784.1,
+          "baseline_interp_lost_rs": 4688.4,
+          "lost_diff_rs": 95.7,
+          "forecast_stockout_pct": 0.595,
+          "baseline_interp_stockout_pct": 0.586,
+          "stockout_diff_pp": 0.01
+        },
+        {
+          "z": 1.65,
+          "avg_inv_rs": 31813.1,
+          "forecast_lost_rs": 2801.7,
+          "baseline_interp_lost_rs": 3633.9,
+          "lost_diff_rs": -832.3,
+          "forecast_stockout_pct": 0.347,
+          "baseline_interp_stockout_pct": 0.461,
+          "stockout_diff_pp": -0.114
+        },
+        {
+          "z": 2.0,
+          "avg_inv_rs": 34033.0,
+          "forecast_lost_rs": 1520.3,
+          "baseline_interp_lost_rs": 2652.0,
+          "lost_diff_rs": -1131.6,
+          "forecast_stockout_pct": 0.198,
+          "baseline_interp_stockout_pct": 0.344,
+          "stockout_diff_pp": -0.146
+        }
+      ],
+      "verdict": "Mixed crossover across matched inventory: Forecast beats baseline at 2/6 points (Rs 31,813..34,033), while scaled baseline beats forecast at 4/6 points (Rs 24,626..29,429)."
+    },
+    "stressed": {
+      "rows": [
+        {
+          "z": 0.5,
+          "avg_inv_rs": 18943.0,
+          "forecast_lost_rs": 13653.0,
+          "baseline_interp_lost_rs": 9749.8,
+          "lost_diff_rs": 3903.1,
+          "forecast_stockout_pct": 1.714,
+          "baseline_interp_stockout_pct": 1.228,
+          "stockout_diff_pp": 0.486
+        },
+        {
+          "z": 0.85,
+          "avg_inv_rs": 20645.7,
+          "forecast_lost_rs": 9104.9,
+          "baseline_interp_lost_rs": 8034.7,
+          "lost_diff_rs": 1070.2,
+          "forecast_stockout_pct": 1.144,
+          "baseline_interp_stockout_pct": 1.013,
+          "stockout_diff_pp": 0.13
+        },
+        {
+          "z": 1.0,
+          "avg_inv_rs": 21417.5,
+          "forecast_lost_rs": 7175.8,
+          "baseline_interp_lost_rs": 7257.3,
+          "lost_diff_rs": -81.6,
+          "forecast_stockout_pct": 0.925,
+          "baseline_interp_stockout_pct": 0.916,
+          "stockout_diff_pp": 0.009
+        },
+        {
+          "z": 1.28,
+          "avg_inv_rs": 22826.9,
+          "forecast_lost_rs": 5409.6,
+          "baseline_interp_lost_rs": 5837.7,
+          "lost_diff_rs": -428.0,
+          "forecast_stockout_pct": 0.661,
+          "baseline_interp_stockout_pct": 0.738,
+          "stockout_diff_pp": -0.076
+        },
+        {
+          "z": 1.65,
+          "avg_inv_rs": 24732.5,
+          "forecast_lost_rs": 3250.1,
+          "baseline_interp_lost_rs": 3918.2,
+          "lost_diff_rs": -668.1,
+          "forecast_stockout_pct": 0.416,
+          "baseline_interp_stockout_pct": 0.497,
+          "stockout_diff_pp": -0.081
+        },
+        {
+          "z": 2.0,
+          "avg_inv_rs": 26612.2,
+          "forecast_lost_rs": 2290.4,
+          "baseline_interp_lost_rs": 2854.4,
+          "lost_diff_rs": -564.0,
+          "forecast_stockout_pct": 0.271,
+          "baseline_interp_stockout_pct": 0.362,
+          "stockout_diff_pp": -0.092
+        }
+      ],
+      "verdict": "Mixed crossover across matched inventory: Forecast beats baseline at 4/6 points (Rs 21,418..26,612), while scaled baseline beats forecast at 2/6 points (Rs 18,943..20,646)."
+    }
+  },
+  "plot_path": "backend/evals/results/policy_tradeoff.png"
+}

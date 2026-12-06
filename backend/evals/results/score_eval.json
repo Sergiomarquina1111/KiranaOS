@@ -1,0 +1,552 @@
+{
+  "profiles": [
+    {
+      "profile": "healthy",
+      "score": 846,
+      "band": "Prime",
+      "reconciled": true,
+      "factors": [
+        {
+          "key": "turnover_velocity",
+          "name": "Inventory Turnover Velocity",
+          "reason_code": "ACTIVE_SKU_VELOCITY",
+          "weight": 0.25,
+          "health_ratio": 0.96,
+          "points": 219,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 144,
+          "detail": "56/60 SKUs sold in 30d; 30d COGS Rs 124433 vs Rs 55136 stock"
+        },
+        {
+          "key": "udhaar_recovery",
+          "name": "Udhaar Recovery & Aging Health",
+          "reason_code": "AGING_DELINQUENCY_LOAD",
+          "weight": 0.25,
+          "health_ratio": 0.9764,
+          "points": 221,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 146,
+          "detail": "0-7d Rs 2785, 8-30d Rs 3734, 30+d Rs 0 (weighted load Rs 2285)"
+        },
+        {
+          "key": "revenue_stability",
+          "name": "Revenue Stability (1 - CV)",
+          "reason_code": "DAILY_REVENUE_CV",
+          "weight": 0.15,
+          "health_ratio": 0.8816,
+          "points": 124,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 79,
+          "detail": "30d daily revenue mean Rs 4955, CV=0.18"
+        },
+        {
+          "key": "digital_logging",
+          "name": "Digital POS & UPI Consistency",
+          "reason_code": "DIGITAL_POS_CAPTURE",
+          "weight": 0.2,
+          "health_ratio": 0.857,
+          "points": 163,
+          "min_points": 60,
+          "max_points": 180,
+          "earned_points": 103,
+          "detail": "30/30 POS days logged; UPI share 52.3%"
+        },
+        {
+          "key": "dead_stock_ratio",
+          "name": "Dead-Stock Capital Efficiency",
+          "reason_code": "CAPITAL_LOCKUP_RATIO",
+          "weight": 0.15,
+          "health_ratio": 0.822,
+          "points": 119,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 74,
+          "detail": "Rs 3925 locked across 4 stagnant SKUs (7.1% of stock value)"
+        }
+      ],
+      "metrics": {
+        "revenue_30d": 148638.0,
+        "cogs_30d": 124433.3,
+        "inventory_cost": 55135.5,
+        "dead_stock_capital": 3925.0,
+        "dead_sku_count": 4,
+        "revenue_cv": 0.1775,
+        "logged_days_30d": 30,
+        "upi_share": 0.5233,
+        "udhaar_total": 6518.4,
+        "udhaar_0_7": 2784.6,
+        "udhaar_8_30": 3733.8,
+        "udhaar_30_plus": 0.0
+      },
+      "cf_target_40": {
+        "feasible": false,
+        "target_gain": 40,
+        "achieved_gain": 18,
+        "current_score": 846,
+        "projected_score": 864,
+        "total_cost_rs": 1086.53,
+        "selected_actions": [
+          {
+            "type": "recover_udhaar",
+            "customer_id": "joshi-uncle",
+            "label": "Recover Rs 202 (50%) from Joshi Uncle (14d overdue)",
+            "amount": 201.6,
+            "step_gain": 1,
+            "step_cost_rs": 10.08
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "imported-truffle-box",
+            "label": "Clear all 4 units of Imported Chocolate Truffle Box at 20% discount",
+            "qty": 4,
+            "discount_pct": 20.0,
+            "step_gain": 6,
+            "step_cost_rs": 360.0
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "organic-quinoa-500g",
+            "label": "Clear all 3 units of Organic White Quinoa 500g at 20% discount",
+            "qty": 3,
+            "discount_pct": 20.0,
+            "step_gain": 3,
+            "step_cost_rs": 204.0
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "gourmet-matcha-tin",
+            "label": "Clear all 2 units of Ceremonial Matcha Tin 50g at 20% discount",
+            "qty": 2,
+            "discount_pct": 20.0,
+            "step_gain": 3,
+            "step_cost_rs": 208.0
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "scented-candle-set",
+            "label": "Clear all 4 units of Artisanal Scented Candle Set at 20% discount",
+            "qty": 4,
+            "discount_pct": 20.0,
+            "step_gain": 4,
+            "step_cost_rs": 232.0
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ravi-kumar",
+            "label": "Recover full Rs 1449 from Ravi Kumar (14d overdue)",
+            "amount": 1449.0,
+            "step_gain": 1,
+            "step_cost_rs": 72.45
+          }
+        ],
+        "reason": "Max feasible gain from remaining bounds is +18 (target was +40)"
+      }
+    },
+    {
+      "profile": "average",
+      "score": 753,
+      "band": "Prime",
+      "reconciled": true,
+      "factors": [
+        {
+          "key": "turnover_velocity",
+          "name": "Inventory Turnover Velocity",
+          "reason_code": "ACTIVE_SKU_VELOCITY",
+          "weight": 0.25,
+          "health_ratio": 0.96,
+          "points": 219,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 144,
+          "detail": "56/60 SKUs sold in 30d; 30d COGS Rs 94792 vs Rs 52981 stock"
+        },
+        {
+          "key": "udhaar_recovery",
+          "name": "Udhaar Recovery & Aging Health",
+          "reason_code": "AGING_DELINQUENCY_LOAD",
+          "weight": 0.25,
+          "health_ratio": 0.867,
+          "points": 205,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 130,
+          "detail": "0-7d Rs 4830, 8-30d Rs 3290, 30+d Rs 7400 (weighted load Rs 9770)"
+        },
+        {
+          "key": "revenue_stability",
+          "name": "Revenue Stability (1 - CV)",
+          "reason_code": "DAILY_REVENUE_CV",
+          "weight": 0.15,
+          "health_ratio": 0.7097,
+          "points": 109,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 64,
+          "detail": "30d daily revenue mean Rs 3767, CV=0.44"
+        },
+        {
+          "key": "digital_logging",
+          "name": "Digital POS & UPI Consistency",
+          "reason_code": "DIGITAL_POS_CAPTURE",
+          "weight": 0.2,
+          "health_ratio": 0.7377,
+          "points": 149,
+          "min_points": 60,
+          "max_points": 180,
+          "earned_points": 89,
+          "detail": "27/30 POS days logged; UPI share 35.9%"
+        },
+        {
+          "key": "dead_stock_ratio",
+          "name": "Dead-Stock Capital Efficiency",
+          "reason_code": "CAPITAL_LOCKUP_RATIO",
+          "weight": 0.15,
+          "health_ratio": 0.2863,
+          "points": 71,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 26,
+          "detail": "Rs 15125 locked across 4 stagnant SKUs (28.5% of stock value)"
+        }
+      ],
+      "metrics": {
+        "revenue_30d": 113019.0,
+        "cogs_30d": 94792.0,
+        "inventory_cost": 52981.3,
+        "dead_stock_capital": 15125.0,
+        "dead_sku_count": 4,
+        "revenue_cv": 0.4354,
+        "logged_days_30d": 27,
+        "upi_share": 0.359,
+        "udhaar_total": 15520.0,
+        "udhaar_0_7": 4830.0,
+        "udhaar_8_30": 3290.0,
+        "udhaar_30_plus": 7400.0
+      },
+      "cf_target_40": {
+        "feasible": true,
+        "target_gain": 40,
+        "achieved_gain": 46,
+        "current_score": 753,
+        "projected_score": 799,
+        "total_cost_rs": 2361.0,
+        "selected_actions": [
+          {
+            "type": "log_digital_days",
+            "label": "Log digital POS sales consistently for +3 more days",
+            "days": 3,
+            "step_gain": 8,
+            "step_cost_rs": 120.0
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ravi-kumar",
+            "label": "Recover Rs 1725 (50%) from Ravi Kumar (38d overdue)",
+            "amount": 1725.0,
+            "step_gain": 4,
+            "step_cost_rs": 86.25
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ashok-tea-stall",
+            "label": "Recover Rs 1050 (50%) from Ashok Tea Stall (45d overdue)",
+            "amount": 1050.0,
+            "step_gain": 2,
+            "step_cost_rs": 52.5
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "vikram-auto",
+            "label": "Recover Rs 925 (50%) from Vikram Auto (34d overdue)",
+            "amount": 925.0,
+            "step_gain": 2,
+            "step_cost_rs": 46.25
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "joshi-uncle",
+            "label": "Recover full Rs 960 from Joshi Uncle (24d overdue)",
+            "amount": 960.0,
+            "step_gain": 1,
+            "step_cost_rs": 48.0
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "imported-truffle-box",
+            "label": "Clear all 14 units of Imported Chocolate Truffle Box at 20% discount",
+            "qty": 14,
+            "discount_pct": 20.0,
+            "step_gain": 17,
+            "step_cost_rs": 1260.0
+          },
+          {
+            "type": "clear_dead_stock",
+            "sku": "organic-quinoa-500g",
+            "label": "Clear all 11 units of Organic White Quinoa 500g at 20% discount",
+            "qty": 11,
+            "discount_pct": 20.0,
+            "step_gain": 12,
+            "step_cost_rs": 748.0
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "profile": "stressed",
+      "score": 581,
+      "band": "Fair",
+      "reconciled": true,
+      "factors": [
+        {
+          "key": "turnover_velocity",
+          "name": "Inventory Turnover Velocity",
+          "reason_code": "ACTIVE_SKU_VELOCITY",
+          "weight": 0.25,
+          "health_ratio": 0.8083,
+          "points": 196,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 121,
+          "detail": "56/60 SKUs sold in 30d; 30d COGS Rs 49281 vs Rs 52932 stock"
+        },
+        {
+          "key": "udhaar_recovery",
+          "name": "Udhaar Recovery & Aging Health",
+          "reason_code": "AGING_DELINQUENCY_LOAD",
+          "weight": 0.25,
+          "health_ratio": 0.3994,
+          "points": 135,
+          "min_points": 75,
+          "max_points": 225,
+          "earned_points": 60,
+          "detail": "0-7d Rs 0, 8-30d Rs 8452, 30+d Rs 18708 (weighted load Rs 22934)"
+        },
+        {
+          "key": "revenue_stability",
+          "name": "Revenue Stability (1 - CV)",
+          "reason_code": "DAILY_REVENUE_CV",
+          "weight": 0.15,
+          "health_ratio": 0.4597,
+          "points": 86,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 41,
+          "detail": "30d daily revenue mean Rs 1958, CV=0.81"
+        },
+        {
+          "key": "digital_logging",
+          "name": "Digital POS & UPI Consistency",
+          "reason_code": "DIGITAL_POS_CAPTURE",
+          "weight": 0.2,
+          "health_ratio": 0.4902,
+          "points": 119,
+          "min_points": 60,
+          "max_points": 180,
+          "earned_points": 59,
+          "detail": "20/30 POS days logged; UPI share 7.9%"
+        },
+        {
+          "key": "dead_stock_ratio",
+          "name": "Dead-Stock Capital Efficiency",
+          "reason_code": "CAPITAL_LOCKUP_RATIO",
+          "weight": 0.15,
+          "health_ratio": 0.0,
+          "points": 45,
+          "min_points": 45,
+          "max_points": 135,
+          "earned_points": 0,
+          "detail": "Rs 30250 locked across 4 stagnant SKUs (57.1% of stock value)"
+        }
+      ],
+      "metrics": {
+        "revenue_30d": 58747.0,
+        "cogs_30d": 49280.8,
+        "inventory_cost": 52932.4,
+        "dead_stock_capital": 30250.0,
+        "dead_sku_count": 4,
+        "revenue_cv": 0.8105,
+        "logged_days_30d": 20,
+        "upi_share": 0.0785,
+        "udhaar_total": 27160.0,
+        "udhaar_0_7": 0.0,
+        "udhaar_8_30": 8452.5,
+        "udhaar_30_plus": 18707.5
+      },
+      "cf_target_40": {
+        "feasible": true,
+        "target_gain": 40,
+        "achieved_gain": 43,
+        "current_score": 581,
+        "projected_score": 624,
+        "total_cost_rs": 543.38,
+        "selected_actions": [
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ramesh-electrician",
+            "label": "Recover Rs 464 (50%) from Ramesh Electrician (41d overdue)",
+            "amount": 463.75,
+            "step_gain": 2,
+            "step_cost_rs": 23.19
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "meena-verma",
+            "label": "Recover full Rs 735 from Meena Verma (36d overdue)",
+            "amount": 735.0,
+            "step_gain": 3,
+            "step_cost_rs": 36.75
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "neha-apartments",
+            "label": "Recover full Rs 1295 from Neha Apartments (33d overdue)",
+            "amount": 1295.0,
+            "step_gain": 5,
+            "step_cost_rs": 64.75
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ravi-kumar",
+            "label": "Recover Rs 3019 (50%) from Ravi Kumar (60d overdue)",
+            "amount": 3018.75,
+            "step_gain": 12,
+            "step_cost_rs": 150.94
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "ashok-tea-stall",
+            "label": "Recover full Rs 3675 from Ashok Tea Stall (67d overdue)",
+            "amount": 3675.0,
+            "step_gain": 14,
+            "step_cost_rs": 183.75
+          },
+          {
+            "type": "recover_udhaar",
+            "customer_id": "joshi-uncle",
+            "label": "Recover full Rs 1680 from Joshi Uncle (46d overdue)",
+            "amount": 1680.0,
+            "step_gain": 7,
+            "step_cost_rs": 84.0
+          }
+        ],
+        "reason": null
+      }
+    }
+  ],
+  "sensitivity": {
+    "baseline_scores": {
+      "healthy": 846,
+      "average": 753,
+      "stressed": 581
+    },
+    "baseline_rank_preserved": true,
+    "perturbation_count": 10,
+    "rank_stability_rate": 1.0,
+    "runs": [
+      {
+        "perturbed_factor": "turnover_velocity",
+        "shift": "-20%",
+        "scores": {
+          "healthy": 845,
+          "average": 746,
+          "stressed": 571
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "turnover_velocity",
+        "shift": "+20%",
+        "scores": {
+          "healthy": 848,
+          "average": 758,
+          "stressed": 591
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "udhaar_recovery",
+        "shift": "-20%",
+        "scores": {
+          "healthy": 845,
+          "average": 749,
+          "stressed": 584
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "udhaar_recovery",
+        "shift": "+20%",
+        "scores": {
+          "healthy": 848,
+          "average": 755,
+          "stressed": 579
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "revenue_stability",
+        "shift": "-20%",
+        "scores": {
+          "healthy": 847,
+          "average": 753,
+          "stressed": 582
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "revenue_stability",
+        "shift": "+20%",
+        "scores": {
+          "healthy": 846,
+          "average": 751,
+          "stressed": 581
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "digital_logging",
+        "shift": "-20%",
+        "scores": {
+          "healthy": 848,
+          "average": 753,
+          "stressed": 581
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "digital_logging",
+        "shift": "+20%",
+        "scores": {
+          "healthy": 845,
+          "average": 752,
+          "stressed": 582
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "dead_stock_ratio",
+        "shift": "-20%",
+        "scores": {
+          "healthy": 848,
+          "average": 761,
+          "stressed": 590
+        },
+        "rank_preserved": true
+      },
+      {
+        "perturbed_factor": "dead_stock_ratio",
+        "shift": "+20%",
+        "scores": {
+          "healthy": 845,
+          "average": 744,
+          "stressed": 573
+        },
+        "rank_preserved": true
+      }
+    ]
+  }
+}

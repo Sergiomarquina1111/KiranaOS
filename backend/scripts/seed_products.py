@@ -5,7 +5,6 @@ Replace the barcodes with the real ones from your shop's products.
 """
 import pathlib
 import sys
-from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -21,10 +20,4 @@ SAMPLE_PRODUCTS = [
 ]
 
 if __name__ == "__main__":
-    db = get_db()
-    now = datetime.now(timezone.utc)
-    for p in SAMPLE_PRODUCTS:
-        barcode = p.pop("barcode")
-        db.collection("products").document(barcode).set({**p, "unit": "pc", "updated_at": now}, merge=True)
-        print(f"Saved {p['name']}")
-    print("Done. Check the Firestore Data tab in the Firebase console.")
+    main()

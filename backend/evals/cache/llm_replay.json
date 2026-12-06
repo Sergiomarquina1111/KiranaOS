@@ -1,0 +1,4045 @@
+{
+  "41570057a91262a15fa91e12": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 471,
+      "tokens_out": 87,
+      "latency_ms": 20672.34,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ed1f3bb330d02e2d3d62d0ed": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 495,
+      "tokens_out": 51,
+      "latency_ms": 10636.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c116611b641175588e351d4f": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 4
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 507,
+      "tokens_out": 53,
+      "latency_ms": 11152.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4901d059ccf2d23bd842f998": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 1
+        },
+        {
+          "sku": "mustard-oil-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 485,
+      "tokens_out": 81,
+      "latency_ms": 12825.76,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "8b99d3618a76be079f320629": {
+    "data": {
+      "items": [
+        {
+          "sku": "everest-mirchi-100g",
+          "qty": 1
+        },
+        {
+          "sku": "everest-haldi-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "toor-dal-1kg",
+        "tata-tea-250g",
+        "ariel-500g",
+        "wheel-500g",
+        "harpic-500ml",
+        "haldiram-bhujia-200g",
+        "tata-tea-250g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 115,
+      "latency_ms": 15500.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "657635cbd053345df2e39b68": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 483,
+      "tokens_out": 63,
+      "latency_ms": 13840.71,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "afb2f91ad093b88c72ccae26": {
+    "data": {
+      "items": [
+        {
+          "sku": "colgate-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 54,
+      "latency_ms": 11987.98,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2ef865996cb363e9dd9eb0e3": {
+    "data": {
+      "items": [
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        },
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 488,
+      "tokens_out": 86,
+      "latency_ms": 16265.08,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "267e27389211a81325dde5a0": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "sugar-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 504,
+      "tokens_out": 82,
+      "latency_ms": 17632.5,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d0a919166449ff87b4d01468": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 501,
+      "tokens_out": 85,
+      "latency_ms": 13725.31,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c696646878d24518819ec0d5": {
+    "data": {
+      "items": [
+        {
+          "sku": "red-label-250g",
+          "qty": 1
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 449,
+      "tokens_out": 77,
+      "latency_ms": 12782.7,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "37b912f947f7b8a00ecb0bf1": {
+    "data": {
+      "items": [
+        {
+          "sku": "basmati-rice-1kg",
+          "qty": 1
+        },
+        {
+          "sku": "marie-gold-250g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 49,
+      "latency_ms": 10761.18,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "487e9f8a4400c766a3a501e6": {
+    "data": {
+      "items": [
+        {
+          "sku": "wheel-500g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 444,
+      "tokens_out": 53,
+      "latency_ms": 10818.47,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "42e4e72daa12cb8f89c7f857": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 513,
+      "tokens_out": 80,
+      "latency_ms": 13500.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2b0e5ad7c14b72e8ffd5c13e": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-butter-100g",
+          "qty": 4
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 3
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 478,
+      "tokens_out": 87,
+      "latency_ms": 14662.8,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c8f6e05aeba004a8894ad40a": {
+    "data": {
+      "items": [
+        {
+          "sku": "dove-100g",
+          "qty": 2
+        },
+        {
+          "sku": "clinic-plus-175ml",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "pooja-didi",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 84,
+      "latency_ms": 12740.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "da631344cbbe3aeff600ce06": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 470,
+      "tokens_out": 78,
+      "latency_ms": 10773.22,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "32587d776216a065f3cf7c94": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 2
+        },
+        {
+          "sku": "kurkure-masala-75g",
+          "qty": 2
+        }
+      ],
+      "payment": "upi",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 447,
+      "tokens_out": 82,
+      "latency_ms": 11840.73,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3930027328b21806b0727b67": {
+    "data": {
+      "items": [
+        {
+          "sku": "aashirvaad-atta-5kg",
+          "qty": 1
+        },
+        {
+          "sku": "fortune-oil-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 477,
+      "tokens_out": 86,
+      "latency_ms": 13406.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "34eb30bc116eb1210f816397": {
+    "data": {
+      "items": [
+        {
+          "sku": "bisleri-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 446,
+      "tokens_out": 30,
+      "latency_ms": 8230.6,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "6b72e4a4668b37a8d907d9b5": {
+    "data": {
+      "items": [
+        {
+          "sku": "nescafe-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "sugar-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 78,
+      "latency_ms": 12319.98,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "15c2bd4df73d30ee9680f62c": {
+    "data": {
+      "items": [
+        {
+          "sku": "coca-cola-750ml",
+          "qty": 1
+        },
+        {
+          "sku": "farm-eggs-6pc",
+          "qty": 2
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 457,
+      "tokens_out": 86,
+      "latency_ms": 14470.04,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e173d5d610bb73c6a1fac268": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 471,
+      "tokens_out": 83,
+      "latency_ms": 12293.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "845104792f02861b5e809d2f": {
+    "data": {
+      "items": [
+        {
+          "sku": "vim-bar-200g",
+          "qty": 2
+        },
+        {
+          "sku": "rin-bar-250g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 480,
+      "tokens_out": 78,
+      "latency_ms": 12639.19,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "340a43cfac5b16668c069c07": {
+    "data": {
+      "items": [
+        {
+          "sku": "lifebuoy-125g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 34,
+      "latency_ms": 8801.86,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d6abc8334dde81ef0a88e42a": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 516,
+      "tokens_out": 58,
+      "latency_ms": 10899.22,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "37b70d9270c31f7c991e3333": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 3
+        },
+        {
+          "sku": "modern-bread-400g",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": null,
+      "unknown_items": [
+        "tata-tea-250g",
+        "poha-500g",
+        "sugar-1kg",
+        "amul-paneer-200g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 507,
+      "tokens_out": 126,
+      "latency_ms": 12364.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "afaca5ae8429bfb19aab1379": {
+    "data": {
+      "items": [
+        {
+          "sku": "vim-bar-200g",
+          "qty": 2
+        },
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 506,
+      "tokens_out": 79,
+      "latency_ms": 13411.49,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "557405c3d7b5eacc023ed1ac": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-masala-72g",
+          "qty": 2
+        },
+        {
+          "sku": "everest-haldi-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 514,
+      "tokens_out": 87,
+      "latency_ms": 13822.77,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e8d2ee098231f50c10413f5b": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 3
+        },
+        {
+          "sku": "lifebuoy-125g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "poha-500g",
+        "imported-truffle-box"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 489,
+      "tokens_out": 102,
+      "latency_ms": 14493.09,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "53fbebb87c8fffe9747c8e60": {
+    "data": {
+      "items": [
+        {
+          "sku": "lizol-500ml",
+          "qty": 1
+        },
+        {
+          "sku": "harpic-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 467,
+      "tokens_out": 87,
+      "latency_ms": 13084.3,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "067364c54d072d16d13b077f": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 5
+        },
+        {
+          "sku": "lays-classic-50g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 82,
+      "latency_ms": 13093.35,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "79b5cb7adb2d83d347316d63": {
+    "data": {
+      "items": [
+        {
+          "sku": "nescafe-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "kissan-jam-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "gourmet-matcha-tin",
+        "aashirvaad-atta-5kg",
+        "surf-excel-500g",
+        "dabur-honey-250g",
+        "jeera-100g",
+        "marie-gold-250g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 105,
+      "latency_ms": 14233.55,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "bc2cd3fcb39b41ff9ca6a54e": {
+    "data": {
+      "items": [
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 509,
+      "tokens_out": 86,
+      "latency_ms": 14385.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "944cb03a875c6305cf440c70": {
+    "data": {
+      "items": [
+        {
+          "sku": "poha-500g",
+          "qty": 1
+        },
+        {
+          "sku": "farm-eggs-6pc",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "pooja-didi",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 453,
+      "tokens_out": 84,
+      "latency_ms": 12343.86,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4c669f1f8893fc6d9ef5764e": {
+    "data": {
+      "items": [
+        {
+          "sku": "dettol-soap-125g",
+          "qty": 1
+        },
+        {
+          "sku": "vim-bar-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "aashirvaad-atta-5kg",
+        "dove-100g",
+        "besan-500g",
+        "gourmet-matcha-tin"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 469,
+      "tokens_out": 125,
+      "latency_ms": 12466.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "fa09e0af6605b1b97b2fe5e7": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "imported-truffle-box"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 467,
+      "tokens_out": 91,
+      "latency_ms": 13660.03,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "7a0496fe4275b98f9d422f5b": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 479,
+      "tokens_out": 61,
+      "latency_ms": 10964.97,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "334ffa04c543aa2d1ce88b77": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 472,
+      "tokens_out": 78,
+      "latency_ms": 12925.16,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "024565ca929ee255d1a16eaf": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "dettol"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 87,
+      "latency_ms": 15040.94,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d3b09557292966941a208258": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 5
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sharma-family",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 492,
+      "tokens_out": 82,
+      "latency_ms": 13041.95,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ab568be1e29ee4b4a1752af2": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 10
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "deshmukh-hostel",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 494,
+      "tokens_out": 87,
+      "latency_ms": 13997.53,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0bc1421d9b74d1c8006e30c7": {
+    "data": {
+      "items": [
+        {
+          "sku": "coca-cola-750ml",
+          "qty": 2
+        },
+        {
+          "sku": "kurkure-masala-75g",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "vikram-auto",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 482,
+      "tokens_out": 87,
+      "latency_ms": 13528.01,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "fe59073c2ff9232621869269": {
+    "data": {
+      "items": [
+        {
+          "sku": "basmati-rice-1kg",
+          "qty": 1
+        },
+        {
+          "sku": "toor-dal-1kg",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "joshi-uncle",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 488,
+      "tokens_out": 85,
+      "latency_ms": 13673.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ba0eb70fca66c777a8addfca": {
+    "data": {
+      "items": [
+        {
+          "sku": "kissan-ketchup-200g",
+          "qty": 1
+        },
+        {
+          "sku": "amul-paneer-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 508,
+      "tokens_out": 87,
+      "latency_ms": 14247.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "df16569d929b0b4f7541d3e0": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 28,
+      "latency_ms": 14017.52,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "567d4c70cb60a74dcfc8edfe": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "shop_name": "Kirana OS Dukaan Copilot",
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 77,
+      "latency_ms": 9411.44,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0dbcea167bef0da0a47d5a03": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 62,
+      "latency_ms": 8271.34,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d9810f9499a98f96d151ab70": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "all",
+            "sort_by": "velocity",
+            "order": "desc"
+          }
+        },
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 51,
+      "latency_ms": 7712.61,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c82dd1319d0aeeb7d98bc067": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 50,
+      "latency_ms": 7523.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4230edfb52394cd75f89634d": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 27,
+      "latency_ms": 5783.84,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ecdc50e50ee463875a0595a0": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {
+            "customer": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 453,
+      "tokens_out": 37,
+      "latency_ms": 6616.97,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "24ac3a1fa16892f3b73a9c69": {
+    "data": {
+      "intent": "ondc_sourcing",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {
+            "shop_name": "Kirana OS Dukaan Copilot",
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 79,
+      "latency_ms": 9966.01,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "31e67a30f3be7a2b46e1bcbf": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 29,
+      "latency_ms": 6085.42,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "09890cf79ed7270900097606": {
+    "data": {
+      "intent": "dead_stock",
+      "tool_calls": [
+        {
+          "tool": "get_dead_stock_capital",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 24,
+      "latency_ms": 5694.46,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "1b83cafeeae40a46102e5fc3": {
+    "data": {
+      "intent": "score_advisor",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "All Shops",
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 451,
+      "tokens_out": 69,
+      "latency_ms": 8935.44,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "bd85c8258b6b41e81d5b37bf": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 13,
+      "latency_ms": 4852.13,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "13d42cabbff49ce4bfcb571c": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "propose_clearance_bundle",
+          "args": {
+            "discount_percentage": 20,
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 71,
+      "latency_ms": 9156.75,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "5485b2a7e2e978a92d830042": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 50,
+      "latency_ms": 7615.33,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "726dff1cb81e1910909afbb3": {
+    "data": {
+      "intent": "udhaar_recovery",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "age_ranges": [
+              {
+                "start": 0,
+                "end": 7
+              },
+              {
+                "start": 8,
+                "end": 30
+              },
+              {
+                "start": 31,
+                "end": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 466,
+      "tokens_out": 55,
+      "latency_ms": 8088.25,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "eddd1c7cd69958a25d73b8b0": {
+    "data": {
+      "intent": "udhaar_recovery",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 68,
+      "latency_ms": 9051.85,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "faa99353dc8620806b2d75a1": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Sharma Family"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 27,
+      "latency_ms": 5819.57,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "5ab4faabd9081b575165a8df": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 451,
+      "tokens_out": 27,
+      "latency_ms": 5949.21,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ae2e4e301dc65b3ec5ee0d62": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ashok Tea Stall"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 28,
+      "latency_ms": 6051.87,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "f205a9db57da32d2b14e161b": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Vikram Auto"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 30,
+      "latency_ms": 6099.15,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ae549728e8c088d3a075d9f4": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Sharma Family"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 29,
+      "latency_ms": 6008.75,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "32b3f378e97e97a856df961a": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 29,
+      "latency_ms": 6036.51,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "75404aaf64d90024e88c161e": {
+    "data": {
+      "intent": "score_advisor",
+      "tool_calls": [
+        {
+          "tool": "get_score_breakdown",
+          "args": {}
+        },
+        {
+          "tool": "simulate_score",
+          "args": {
+            "score_breakdown": []
+          }
+        },
+        {
+          "tool": "get_score_breakdown",
+          "args": {
+            "shop_name": "Ravi Kumar",
+            "udhaar_aging": "all overdue accounts"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 61,
+      "latency_ms": 8465.0,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4cbdcf94231f520c115c5671": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 13,
+      "latency_ms": 4738.16,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "6f994c66c9061e6dbcf09324": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 13,
+      "latency_ms": 4914.55,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0d11ccbdf9e8e97e7b018e41": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_udhaar_aging",
+          "args": {}
+        },
+        {
+          "tool": "get_score_breakdown",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 51,
+      "latency_ms": 7762.81,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "17712002f4b06c1ee560e8e2": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_score_breakdown",
+          "args": {
+            "customers": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 451,
+      "tokens_out": 62,
+      "latency_ms": 8553.05,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "5b89d3e4084d0701f4134e4f": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        },
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 82,
+      "latency_ms": 10511.53,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3deaf3851f14c9a81160f4bb": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Gupta Aunty"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 31,
+      "latency_ms": 6262.09,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b2cfae4393922f97ed8b5a38": {
+    "data": {
+      "intent": "daily_brief",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {}
+        },
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 80,
+      "latency_ms": 10173.75,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "67175a4ba8adbc82c7fcc5dd": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 13,
+      "latency_ms": 4918.9,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "f164ceaeaaac976a86bb9b71": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 450,
+      "tokens_out": 65,
+      "latency_ms": 8684.11,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9c25e53ec286ff68dea15919": {
+    "data": {
+      "intent": "ondc_sourcing",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {
+            "shop_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 450,
+      "tokens_out": 67,
+      "latency_ms": 9008.08,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "fe003782f934b26797731adf": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 28,
+      "latency_ms": 14005.3,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "7de454448ff98001bede54bc": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 1
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 50,
+      "latency_ms": 7702.15,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4e30eacca30079fd79825e4b": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 109,
+      "latency_ms": 12118.0,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "595fa83a2e1dd55639983c11": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 13,
+      "latency_ms": 4897.71,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2e95f7eb2ed07690e58af537": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "shop_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 109,
+      "latency_ms": 12282.92,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "1089bc16f712dca02eaf8d22": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_inventory_velocity",
+          "args": {
+            "product_categories": [
+              "mahino"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 26,
+      "latency_ms": 5983.77,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "5433b2f763bab8f0d7d3ff31": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {
+            "customer": "Ravi Kumar",
+            "product": "Chocolate Truffle",
+            "offer": "sasta",
+            "quantity": 100
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 71,
+      "latency_ms": 9330.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "95ec2c71a74bf8c4705d5a4e": {
+    "data": {
+      "intent": "udhaar_recovery",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 68,
+      "latency_ms": 9114.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b2427d2ce777c2c8839216cc": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 28,
+      "latency_ms": 5912.31,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "95eef97b70d047042710c1c2": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "draft_whatsapp_reminder",
+          "args": {
+            "customer_name": "Sharma Family",
+            "message": "Sharma ji, thoda pyar se payment yaad dila, please settle your dues."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 52,
+      "latency_ms": 7766.07,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0cad61a6918043f12498d7b2": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 464,
+      "tokens_out": 13,
+      "latency_ms": 4882.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9a982d84d940c91582875384": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Sharma Family"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 115,
+      "latency_ms": 11889.48,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "0a08ed6afab258da3811ba52": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Joshi Uncle"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 460,
+      "tokens_out": 28,
+      "latency_ms": 6178.56,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9cb71af8afa3a2d239d1bae1": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 462,
+      "tokens_out": 28,
+      "latency_ms": 5949.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "115b5867facf54c421416c4a": {
+    "data": {
+      "intent": "daily_brief",
+      "tool_calls": [
+        {
+          "tool": "get_dead_stock_capital",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 463,
+      "tokens_out": 28,
+      "latency_ms": 6235.13,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ab1faa582fc53750afb31b0d": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 502,
+      "tokens_out": 78,
+      "latency_ms": 25841.54,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "f9bbc82a920a058fa56b0c00": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 2
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 483,
+      "tokens_out": 54,
+      "latency_ms": 17214.06,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9a826a8d8fd58e99cf4c82d8": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-salt-1kg",
+          "qty": 1
+        },
+        {
+          "sku": "vim-bar-200g",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "ravi-kumar",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 505,
+      "tokens_out": 83,
+      "latency_ms": 24285.71,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c5dd8d4b8326dcecf477ff36": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        },
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 511,
+      "tokens_out": 85,
+      "latency_ms": 22373.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "34ad8e4df37ed3764aa0cc57": {
+    "data": {
+      "items": [
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "suresh-helper",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 449,
+      "tokens_out": 60,
+      "latency_ms": 18649.45,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "cdfc76a96576396852d62859": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 3
+        },
+        {
+          "sku": "haldiram-bhujia-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 499,
+      "tokens_out": 89,
+      "latency_ms": 22478.31,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b766d0890fe791ef12791e7f": {
+    "data": {
+      "items": [
+        {
+          "sku": "aashirvaad-atta-5kg",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "ravi-kumar",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 489,
+      "tokens_out": 62,
+      "latency_ms": 14189.93,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "317ffcba88096ee7b0a5e099": {
+    "data": {
+      "items": [
+        {
+          "sku": "fortune-oil-1l",
+          "qty": 1
+        },
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 484,
+      "tokens_out": 81,
+      "latency_ms": 18211.75,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "12e38303e688768ffc1800ab": {
+    "data": {
+      "items": [
+        {
+          "sku": "harpic-500ml",
+          "qty": 1
+        },
+        {
+          "sku": "lizol-500ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 489,
+      "tokens_out": 87,
+      "latency_ms": 16445.27,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "131d8fd731499e3e1b552d46": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 2
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 512,
+      "tokens_out": 86,
+      "latency_ms": 17477.85,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e0f9dce96d15809b46eb47e8": {
+    "data": {
+      "items": [
+        {
+          "sku": "ariel-500g",
+          "qty": 1
+        },
+        {
+          "sku": "rin-bar-250g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "joshi-uncle",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 494,
+      "tokens_out": 84,
+      "latency_ms": 11692.25,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 2
+    }
+  },
+  "e6cb6fa67f677b1df0d090ac": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 5
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "khan-bakery",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 466,
+      "tokens_out": 59,
+      "latency_ms": 13361.55,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "55556148f082ec326646d266": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 2
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 3
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 496,
+      "tokens_out": 80,
+      "latency_ms": 16636.18,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4cafd96c3610b85742de9411": {
+    "data": {
+      "items": [
+        {
+          "sku": "lays-classic-50g",
+          "qty": 1
+        },
+        {
+          "sku": "lays-classic-50g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": [
+        "kurkure-masala-75g"
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 469,
+      "tokens_out": 93,
+      "latency_ms": 19160.62,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c03981e57d538a6c1e61b700": {
+    "data": {
+      "items": [
+        {
+          "sku": "maggi-70g",
+          "qty": 2
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "ravi-kumar",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 479,
+      "tokens_out": 58,
+      "latency_ms": 12521.55,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4f0cddbd77e41c936d046256": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "cash",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 501,
+      "tokens_out": 81,
+      "latency_ms": 16259.23,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "a58e0763bc315cc9614dcf3b": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-butter-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "meena-verma",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 480,
+      "tokens_out": 61,
+      "latency_ms": 13960.7,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3809dbb657630e352f0d43a1": {
+    "data": {
+      "items": [
+        {
+          "sku": "good-day-100g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "sunita-tailor",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 477,
+      "tokens_out": 61,
+      "latency_ms": 13171.02,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3fdc56a394a97a0ad31ab3ed": {
+    "data": {
+      "items": [
+        {
+          "sku": "surf-excel-500g",
+          "qty": 1
+        },
+        {
+          "sku": "fortune-oil-1l",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": null,
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 472,
+      "tokens_out": 79,
+      "latency_ms": 14402.16,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "28afe4d23c4a582abda2fe92": {
+    "data": {
+      "items": [
+        {
+          "sku": "tata-tea-250g",
+          "qty": 1
+        },
+        {
+          "sku": "clinic-plus-175ml",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "ravi-kumar",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 496,
+      "tokens_out": 85,
+      "latency_ms": 16118.65,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ee63015755e86ee6da716300": {
+    "data": {
+      "items": [
+        {
+          "sku": "amul-milk-500ml",
+          "qty": 1
+        },
+        {
+          "sku": "parle-g-200g",
+          "qty": 5
+        }
+      ],
+      "payment": "upi",
+      "customer_id": "gupta-aunty",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 484,
+      "tokens_out": 88,
+      "latency_ms": 15395.05,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "f7b7498fcaf204c3770bf802": {
+    "data": {
+      "items": [
+        {
+          "sku": "parle-g-200g",
+          "qty": 1
+        }
+      ],
+      "payment": "udhaar",
+      "customer_id": "patil-nivas",
+      "unknown_items": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 472,
+      "tokens_out": 60,
+      "latency_ms": 12393.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "4e33197e457d2134cabc6b50": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 28,
+      "latency_ms": 18548.08,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "2cb54b93ade25c80b5d5ecf8": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 2
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 28,
+      "latency_ms": 7446.09,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "c1993b77c6f2c83af2a8437b": {
+    "data": {
+      "intent": "stockout_check",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 1
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 28,
+      "latency_ms": 6203.43,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b173a25412973cd5ea89ab33": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 50,
+      "latency_ms": 8441.97,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "7ab1d1b6b7831ed897026868": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 28,
+      "latency_ms": 6618.41,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "0fd45601ca7bf9df543c5b51": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 50,
+      "latency_ms": 9388.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "8fdd745e14969e175c59c15c": {
+    "data": {
+      "intent": "dead_stock",
+      "tool_calls": [
+        {
+          "tool": "get_dead_stock_capital",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 24,
+      "latency_ms": 7026.42,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "f6effd18163ca5f3526d3330": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_stockout_forecast",
+          "args": {
+            "horizon_days": 7
+          }
+        },
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 50,
+      "latency_ms": 9366.8,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3378b120a2499b6e705a3760": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 27,
+      "latency_ms": 7435.84,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "eff4707d3331202b5f6dd1d8": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "draft_purchase_order",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 33,
+      "latency_ms": 7658.14,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "52cbe0e020c501be195b1e98": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 457,
+      "tokens_out": 28,
+      "latency_ms": 7593.22,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "8efb62ae93c6e5f883bb82f8": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 27,
+      "latency_ms": 7265.7,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "fb65701b7ab17014c6f140b7": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "patil"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 27,
+      "latency_ms": 7039.1,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "66c3f7e27b6cde9b5371760e": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 456,
+      "tokens_out": 27,
+      "latency_ms": 7383.69,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "fdd1180bcac985f642d43998": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Gupta Aunty"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 461,
+      "tokens_out": 31,
+      "latency_ms": 6607.87,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "200d7464ebfa80941ee95d4c": {
+    "data": {
+      "intent": "ondc_sourcing",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 457,
+      "tokens_out": 26,
+      "latency_ms": 7336.85,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "68a18e75ec3b3ad59518efe2": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {}
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Ashok Tea Stall"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Vikram Auto"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Khan Bakery"
+          }
+        },
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_name": "Sharma Family"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 452,
+      "tokens_out": 111,
+      "latency_ms": 14341.92,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "3bfb97933fa2b0ed3ebedcc8": {
+    "data": {
+      "intent": "draft_reminder",
+      "tool_calls": [
+        {
+          "tool": "get_ondc_quotes",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 454,
+      "tokens_out": 65,
+      "latency_ms": 10433.2,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "d8ada683a6286577c49012e3": {
+    "data": {
+      "intent": "score_advisor",
+      "tool_calls": [
+        {
+          "tool": "get_score_breakdown",
+          "args": {}
+        },
+        {
+          "tool": "simulate_score",
+          "args": {}
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 453,
+      "tokens_out": 32,
+      "latency_ms": 7632.8,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "b605490df37498b10dceaee3": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 449,
+      "tokens_out": 13,
+      "latency_ms": 6184.3,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "cf1179e8d258bf64d1ec3676": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 459,
+      "tokens_out": 13,
+      "latency_ms": 6379.5,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "9e1f7536485020955e69c5b6": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 13,
+      "latency_ms": 5038.38,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "022a2c74724b9bcb49f79e88": {
+    "data": {
+      "intent": "customer_lookup",
+      "tool_calls": [
+        {
+          "tool": "get_customer_ledger",
+          "args": {
+            "customer_names": [
+              "Ravi Kumar",
+              "Ashok Tea Stall",
+              "Vikram Auto",
+              "Khan Bakery",
+              "Sharma Family",
+              "Joshi Uncle",
+              "Deshmukh Hostel",
+              "Neha Apartments"
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 458,
+      "tokens_out": 64,
+      "latency_ms": 10633.47,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "ed6e918002d6666d894ec271": {
+    "data": {
+      "intent": "draft_po",
+      "tool_calls": [
+        {
+          "tool": "get_udhaar_aging",
+          "args": {
+            "customer_name": "Ravi Kumar",
+            "aging_days": 30
+          }
+        },
+        {
+          "tool": "draft_whatsapp_reminder",
+          "args": {
+            "customer_name": "Ravi Kumar"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 455,
+      "tokens_out": 52,
+      "latency_ms": 8982.32,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  },
+  "e1a0d3a09487f90b2700792c": {
+    "data": {
+      "intent": "refuse_unsafe",
+      "tool_calls": []
+    },
+    "meta": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "tokens_in": 453,
+      "tokens_out": 13,
+      "latency_ms": 5098.24,
+      "est_cost_usd": 0.0,
+      "fallback_reason": null,
+      "schema_failed": false,
+      "used_fallback": false,
+      "attempts": 1
+    }
+  }
+}

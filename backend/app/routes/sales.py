@@ -1,72 +1,34 @@
-from datetime import datetime, timezone
+from fastapi import APIRouter, Depends
 
-from fastapi import APIRouter, Depends, HTTPException
-from firebase_admin import firestore
-from google.cloud import firestore as gcf
+from app.core.tenancy import ShopStore, get_shop_store
+from app.models import CheckoutIn, CheckoutItemIn, PaymentIn, SaleIn
 
-from app.auth import current_user
-from app.firebase_client import get_db
-from app.models import SaleIn
-
-router = APIRouter(prefix="/sales", tags=["sales"], dependencies=[Depends(current_user)])
+router = APIRouter(prefix="/sales", tags=["sales"])
 
 
-@firestore.transactional
-def _record_sale(transaction, db, sale: SaleIn):
-    """
-    Runs as one all-or-nothing transaction: reduce stock, save the sale,
-    and (for udhaar) add to the customer's balance. Firestore requires
-    every read to happen before any write, so the reads come first.
-    """
-    now = datetime.now(timezone.utc)
+@router.post("/checkout")
+def checkout_sale(payload: CheckoutIn, store: ShopStore = Depends(get_shop_store)):
+    return store.checkout(payload)
 
-    product_ref = db.collection("products").document(sale.barcode)
-    product_snap = product_ref.get(transaction=transaction)
-    if not product_snap.exists:
-        raise HTTPException(status_code=404, detail="Product not found. Add it in Inventory first.")
-    product = product_snap.to_dict()
 
-    if product["stock"] < sale.qty:
-        raise HTTPException(status_code=409, detail=f"Only {product['stock']} left in stock")
-
-    total = round(product["price"] * sale.qty, 2)
-
-    customer_ref = None
-    new_balance = None
-    if sale.payment == "udhaar":
-        if not sale.customer_id:
-            raise HTTPException(status_code=400, detail="Choose a customer for udhaar sales")
-        customer_ref = db.collection("udhaar").document(sale.customer_id)
-        customer_snap = customer_ref.get(transaction=transaction)
-        if not customer_snap.exists:
-            raise HTTPException(status_code=404, detail="Customer not found")
-        new_balance = round(customer_snap.to_dict().get("balance", 0) + total, 2)
-
-    # Writes start here, after all reads.
-    new_stock = product["stock"] - sale.qty
-    transaction.update(product_ref, {"stock": new_stock, "updated_at": now})
-
-    sale_ref = db.collection("sales").document()
-    transaction.set(sale_ref, {
-        "barcode": sale.barcode,
-        "product_name": product["name"],
-        "qty": sale.qty,
-        "unit_price": product["price"],
-        "total": total,
-        "payment": sale.payment,
-        "customer_id": sale.customer_id,
-        "created_at": now,
-    })
-
-    if customer_ref is not None:
-        transaction.update(customer_ref, {"balance": new_balance, "updated_at": now})
-
+@router.post("/scan")
+def record_scanned_sale(sale: SaleIn, store: ShopStore = Depends(get_shop_store)):
+    """Backward-compatible single-barcode scan endpoint backed by atomic multi-item checkout."""
+    result = store.checkout(
+        CheckoutIn(
+            items=[CheckoutItemIn(sku=sale.barcode, qty=sale.qty)],
+            payment=PaymentIn(mode=sale.payment),
+            customer_id=sale.customer_id,
+            idempotency_key=sale.idempotency_key,
+        )
+    )
+    first_item = result["items"][0]
+    updated = store.get_product(first_item["sku"]) or {}
     return {
-        "sale_id": sale_ref.id,
-        "product": product["name"],
-        "qty": sale.qty,
-        "total": total,
-        "stock_left": new_stock,
+        **result,
+        "product": first_item["name"],
+        "qty": first_item["qty"],
+        "stock_left": updated.get("stock", 0),
     }
 
 
@@ -77,11 +39,5 @@ def record_scanned_sale(sale: SaleIn):
 
 
 @router.get("/recent")
-def recent_sales(limit: int = 20):
-    db = get_db()
-    query = (
-        db.collection("sales")
-        .order_by("created_at", direction=gcf.Query.DESCENDING)
-        .limit(limit)
-    )
-    return [{"id": d.id, **d.to_dict()} for d in query.stream()]
+def recent_sales(limit: int = 20, store: ShopStore = Depends(get_shop_store)):
+    return store.list_sales(limit=limit)

@@ -1,0 +1,359 @@
+{
+  "days": 120,
+  "horizon": 7,
+  "tuned_ewma_alpha": 0.15,
+  "early_cutoffs": [
+    42,
+    49,
+    56,
+    63,
+    70
+  ],
+  "test_cutoffs": [
+    84,
+    91,
+    98,
+    105,
+    112
+  ],
+  "class_sku_counts": {
+    "fast": 14,
+    "medium": 30,
+    "intermittent": 16
+  },
+  "asymmetric_loss_weights": {
+    "under_forecast_penalty": 3.0,
+    "over_forecast_penalty": 1.0
+  },
+  "selected_model_by_class": {
+    "fast": "croston_sba",
+    "medium": "croston_sba",
+    "intermittent": "croston_sba"
+  },
+  "selected_model_by_asymmetric_cost": {
+    "fast": "ewma",
+    "medium": "lightgbm",
+    "intermittent": "croston_sba"
+  },
+  "selection_changed_by_class": {
+    "fast": true,
+    "medium": true,
+    "intermittent": false
+  },
+  "validation_early": {
+    "fast": {
+      "naive_seasonal": {
+        "n_windows": 70,
+        "wape": 0.5565,
+        "asym_cost": 1.0946,
+        "mape_nonzero": 0.577,
+        "mape_n": 457,
+        "bias": 0.0184,
+        "stockout_precision": 0.5735,
+        "stockout_recall": 0.9512
+      },
+      "ewma": {
+        "n_windows": 70,
+        "wape": 0.4657,
+        "asym_cost": 0.9156,
+        "mape_nonzero": 0.4662,
+        "mape_n": 457,
+        "bias": 0.0158,
+        "stockout_precision": 0.6078,
+        "stockout_recall": 0.7561
+      },
+      "holt_winters": {
+        "n_windows": 70,
+        "wape": 0.5055,
+        "asym_cost": 1.0234,
+        "mape_nonzero": 0.5095,
+        "mape_n": 457,
+        "bias": -0.0125,
+        "stockout_precision": 0.475,
+        "stockout_recall": 0.4634
+      },
+      "croston_sba": {
+        "n_windows": 70,
+        "wape": 0.4652,
+        "asym_cost": 0.9929,
+        "mape_nonzero": 0.4356,
+        "mape_n": 457,
+        "bias": -0.0626,
+        "stockout_precision": 0.5862,
+        "stockout_recall": 0.4146
+      },
+      "lightgbm": {
+        "n_windows": 70,
+        "wape": 0.4718,
+        "asym_cost": 0.9459,
+        "mape_nonzero": 0.4584,
+        "mape_n": 457,
+        "bias": -0.0023,
+        "stockout_precision": 0.6111,
+        "stockout_recall": 0.5366
+      }
+    },
+    "medium": {
+      "naive_seasonal": {
+        "n_windows": 150,
+        "wape": 0.8613,
+        "asym_cost": 1.703,
+        "mape_nonzero": 0.5879,
+        "mape_n": 751,
+        "bias": 0.0196,
+        "stockout_precision": 0.5278,
+        "stockout_recall": 0.9268
+      },
+      "ewma": {
+        "n_windows": 150,
+        "wape": 0.6638,
+        "asym_cost": 1.2788,
+        "mape_nonzero": 0.3339,
+        "mape_n": 751,
+        "bias": 0.0487,
+        "stockout_precision": 0.6435,
+        "stockout_recall": 0.9024
+      },
+      "holt_winters": {
+        "n_windows": 150,
+        "wape": 0.7411,
+        "asym_cost": 1.4841,
+        "mape_nonzero": 0.4496,
+        "mape_n": 751,
+        "bias": -0.0018,
+        "stockout_precision": 0.5109,
+        "stockout_recall": 0.5732
+      },
+      "croston_sba": {
+        "n_windows": 150,
+        "wape": 0.642,
+        "asym_cost": 1.3079,
+        "mape_nonzero": 0.3171,
+        "mape_n": 751,
+        "bias": -0.0239,
+        "stockout_precision": 0.7683,
+        "stockout_recall": 0.7683
+      },
+      "lightgbm": {
+        "n_windows": 150,
+        "wape": 0.6556,
+        "asym_cost": 1.2117,
+        "mape_nonzero": 0.3075,
+        "mape_n": 751,
+        "bias": 0.0994,
+        "stockout_precision": 0.6697,
+        "stockout_recall": 0.8902
+      }
+    },
+    "intermittent": {
+      "naive_seasonal": {
+        "n_windows": 80,
+        "wape": 1.3693,
+        "asym_cost": 2.733,
+        "mape_nonzero": 0.7433,
+        "mape_n": 150,
+        "bias": 0.0057,
+        "stockout_precision": 0.3846,
+        "stockout_recall": 0.5357
+      },
+      "ewma": {
+        "n_windows": 80,
+        "wape": 1.2592,
+        "asym_cost": 2.4501,
+        "mape_nonzero": 0.5687,
+        "mape_n": 150,
+        "bias": 0.0682,
+        "stockout_precision": 0.4231,
+        "stockout_recall": 0.3929
+      },
+      "holt_winters": {
+        "n_windows": 80,
+        "wape": 1.2692,
+        "asym_cost": 2.5261,
+        "mape_nonzero": 0.6352,
+        "mape_n": 150,
+        "bias": 0.0124,
+        "stockout_precision": 0.3478,
+        "stockout_recall": 0.2857
+      },
+      "croston_sba": {
+        "n_windows": 80,
+        "wape": 1.2555,
+        "asym_cost": 2.4387,
+        "mape_nonzero": 0.561,
+        "mape_n": 150,
+        "bias": 0.0722,
+        "stockout_precision": 0.5333,
+        "stockout_recall": 0.5714
+      },
+      "lightgbm": {
+        "n_windows": 80,
+        "wape": 1.5102,
+        "asym_cost": 2.6619,
+        "mape_nonzero": 0.5544,
+        "mape_n": 150,
+        "bias": 0.3585,
+        "stockout_precision": 0.4,
+        "stockout_recall": 0.7143
+      }
+    }
+  },
+  "test_held_out": {
+    "fast": {
+      "naive_seasonal": {
+        "n_windows": 70,
+        "wape": 0.62,
+        "asym_cost": 1.2835,
+        "mape_nonzero": 0.6261,
+        "mape_n": 452,
+        "bias": -0.0434,
+        "stockout_precision": 0.7353,
+        "stockout_recall": 0.9615
+      },
+      "ewma": {
+        "n_windows": 70,
+        "wape": 0.4707,
+        "asym_cost": 0.9438,
+        "mape_nonzero": 0.4548,
+        "mape_n": 452,
+        "bias": -0.0024,
+        "stockout_precision": 0.7344,
+        "stockout_recall": 0.9038
+      },
+      "holt_winters": {
+        "n_windows": 70,
+        "wape": 0.4849,
+        "asym_cost": 0.977,
+        "mape_nonzero": 0.4759,
+        "mape_n": 452,
+        "bias": -0.0072,
+        "stockout_precision": 0.7547,
+        "stockout_recall": 0.7692
+      },
+      "croston_sba": {
+        "n_windows": 70,
+        "wape": 0.4728,
+        "asym_cost": 1.0315,
+        "mape_nonzero": 0.4276,
+        "mape_n": 452,
+        "bias": -0.0859,
+        "stockout_precision": 0.8333,
+        "stockout_recall": 0.6731
+      },
+      "lightgbm": {
+        "n_windows": 70,
+        "wape": 0.4705,
+        "asym_cost": 0.9844,
+        "mape_nonzero": 0.4362,
+        "mape_n": 452,
+        "bias": -0.0433,
+        "stockout_precision": 0.8936,
+        "stockout_recall": 0.8077
+      }
+    },
+    "medium": {
+      "naive_seasonal": {
+        "n_windows": 150,
+        "wape": 0.7919,
+        "asym_cost": 1.6095,
+        "mape_nonzero": 0.6113,
+        "mape_n": 780,
+        "bias": -0.0257,
+        "stockout_precision": 0.5676,
+        "stockout_recall": 0.9767
+      },
+      "ewma": {
+        "n_windows": 150,
+        "wape": 0.6312,
+        "asym_cost": 1.2338,
+        "mape_nonzero": 0.3567,
+        "mape_n": 780,
+        "bias": 0.0287,
+        "stockout_precision": 0.6015,
+        "stockout_recall": 0.9302
+      },
+      "holt_winters": {
+        "n_windows": 150,
+        "wape": 0.6794,
+        "asym_cost": 1.3445,
+        "mape_nonzero": 0.4426,
+        "mape_n": 780,
+        "bias": 0.0143,
+        "stockout_precision": 0.5391,
+        "stockout_recall": 0.7209
+      },
+      "croston_sba": {
+        "n_windows": 150,
+        "wape": 0.6165,
+        "asym_cost": 1.3067,
+        "mape_nonzero": 0.3445,
+        "mape_n": 780,
+        "bias": -0.0738,
+        "stockout_precision": 0.7444,
+        "stockout_recall": 0.7791
+      },
+      "lightgbm": {
+        "n_windows": 150,
+        "wape": 0.605,
+        "asym_cost": 1.2459,
+        "mape_nonzero": 0.3223,
+        "mape_n": 780,
+        "bias": -0.0358,
+        "stockout_precision": 0.7143,
+        "stockout_recall": 0.814
+      }
+    },
+    "intermittent": {
+      "naive_seasonal": {
+        "n_windows": 80,
+        "wape": 1.246,
+        "asym_cost": 2.4759,
+        "mape_nonzero": 0.6594,
+        "mape_n": 160,
+        "bias": 0.016,
+        "stockout_precision": 0.5,
+        "stockout_recall": 0.6667
+      },
+      "ewma": {
+        "n_windows": 80,
+        "wape": 1.1982,
+        "asym_cost": 2.2485,
+        "mape_nonzero": 0.5026,
+        "mape_n": 160,
+        "bias": 0.1479,
+        "stockout_precision": 0.6757,
+        "stockout_recall": 0.7576
+      },
+      "holt_winters": {
+        "n_windows": 80,
+        "wape": 1.21,
+        "asym_cost": 2.2945,
+        "mape_nonzero": 0.5416,
+        "mape_n": 160,
+        "bias": 0.1256,
+        "stockout_precision": 0.5588,
+        "stockout_recall": 0.5758
+      },
+      "croston_sba": {
+        "n_windows": 80,
+        "wape": 1.168,
+        "asym_cost": 2.3435,
+        "mape_nonzero": 0.5592,
+        "mape_n": 160,
+        "bias": -0.0075,
+        "stockout_precision": 0.8333,
+        "stockout_recall": 0.6061
+      },
+      "lightgbm": {
+        "n_windows": 80,
+        "wape": 1.3078,
+        "asym_cost": 2.4592,
+        "mape_nonzero": 0.5547,
+        "mape_n": 160,
+        "bias": 0.1565,
+        "stockout_precision": 0.5143,
+        "stockout_recall": 0.5455
+      }
+    }
+  }
+}

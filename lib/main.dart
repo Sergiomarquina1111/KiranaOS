@@ -1,23 +1,35 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'config/app_config.dart';
 import 'firebase_options.dart';
-import 'theme/app_theme.dart';
+import 'screens/copilot_chat_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/udhaar_screen.dart';
-import 'screens/inventory_screen.dart';
-import 'screens/sourcing_screen.dart';
 import 'screens/lending_screen.dart';
 import 'screens/login_screen.dart';
-import 'screens/scan_sale_screen.dart';
+import 'screens/pos_checkout_screen.dart';
+import 'screens/udhaar_screen.dart';
+import 'screens/voice_capture_screen.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: 'assets/.env');
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const KiranaOsApp());
+  try {
+    await dotenv.load(fileName: 'assets/.env');
+  } catch (_) {
+    // --dart-define overrides still work without assets/.env
+  }
+  if (!AppConfig.demoMode) {
+    try {
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    } catch (_) {
+      // Allow UI tests or demo setups without local Firebase native options
+    }
+  }
+  runApp(const ProviderScope(child: KiranaOsApp()));
 }
 
 class KiranaOsApp extends StatelessWidget {
@@ -34,12 +46,16 @@ class KiranaOsApp extends StatelessWidget {
   }
 }
 
-/// Shows the login screen when nobody is signed in, and the app when someone is.
+/// Shows LoginScreen when authenticated mode is active without a user;
+/// in `DEMO=true` launches AppShell directly using backend dev uid headers.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
+    if (AppConfig.demoMode) {
+      return const AppShell();
+    }
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
@@ -52,47 +68,72 @@ class AuthGate extends StatelessWidget {
   }
 }
 
-/// Bottom-nav shell. The centre scan button is the main sales action.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  final int initialIndex;
+  const AppShell({super.key, this.initialIndex = 0});
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
-  int _index = 0;
+  late int _index;
 
-  final _screens = const [
-    HomeScreen(),
-    UdhaarScreen(),
-    InventoryScreen(),
-    SourcingScreen(),
-    LendingScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _index = widget.initialIndex;
+  }
+
+  List<Widget> get _screens => [
+        HomeScreen(onNavigateTab: (tab) => setState(() => _index = tab)),
+        const PosCheckoutScreen(),
+        const UdhaarScreen(),
+        const CopilotChatScreen(),
+        const LendingScreen(),
+      ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(index: _index, children: _screens),
       floatingActionButton: FloatingActionButton(
-        tooltip: 'Scan to sell',
+        tooltip: 'Voice Billing (Bolo)',
         onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const ScanSaleScreen()),
+          MaterialPageRoute(builder: (_) => const VoiceCaptureScreen()),
         ),
-        child: const Icon(Icons.qr_code_scanner),
+        child: const Icon(Icons.mic_rounded),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
         onTap: (i) => setState(() => _index = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.storefront_outlined), activeIcon: Icon(Icons.storefront), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book_outlined), activeIcon: Icon(Icons.menu_book), label: 'Udhaar'),
-          BottomNavigationBarItem(icon: Icon(Icons.inventory_2_outlined), activeIcon: Icon(Icons.inventory_2), label: 'Inventory'),
-          BottomNavigationBarItem(icon: Icon(Icons.local_shipping_outlined), activeIcon: Icon(Icons.local_shipping), label: 'Sourcing'),
-          BottomNavigationBarItem(icon: Icon(Icons.account_balance_outlined), activeIcon: Icon(Icons.account_balance), label: 'Loans'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.storefront_outlined),
+            activeIcon: Icon(Icons.storefront),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart_outlined),
+            activeIcon: Icon(Icons.shopping_cart),
+            label: 'POS',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.menu_book_outlined),
+            activeIcon: Icon(Icons.menu_book),
+            label: 'Udhaar',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.auto_awesome_outlined),
+            activeIcon: Icon(Icons.auto_awesome),
+            label: 'Copilot',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance_outlined),
+            activeIcon: Icon(Icons.account_balance),
+            label: 'Score',
+          ),
         ],
       ),
     );

@@ -1,0 +1,114 @@
+{
+  "n_shops": 200,
+  "seed": 2026,
+  "spearman_rho": 0.9619,
+  "spearman_ci95": [
+    0.9455,
+    0.9708
+  ],
+  "spearman_p_value": 1.691132827300349e-113,
+  "pearson_r": 0.9429,
+  "deciles": [
+    {
+      "decile": 1,
+      "n": 20,
+      "mean_z": 0.075,
+      "z_range": "[0.02, 0.11]",
+      "mean_score": 582.5,
+      "std_score": 56.4,
+      "min_score": 485,
+      "max_score": 662
+    },
+    {
+      "decile": 2,
+      "n": 20,
+      "mean_z": 0.15,
+      "z_range": "[0.12, 0.19]",
+      "mean_score": 602.0,
+      "std_score": 36.3,
+      "min_score": 538,
+      "max_score": 668
+    },
+    {
+      "decile": 3,
+      "n": 20,
+      "mean_z": 0.242,
+      "z_range": "[0.19, 0.29]",
+      "mean_score": 654.2,
+      "std_score": 29.5,
+      "min_score": 581,
+      "max_score": 705
+    },
+    {
+      "decile": 4,
+      "n": 20,
+      "mean_z": 0.35,
+      "z_range": "[0.30, 0.39]",
+      "mean_score": 687.5,
+      "std_score": 20.8,
+      "min_score": 653,
+      "max_score": 725
+    },
+    {
+      "decile": 5,
+      "n": 20,
+      "mean_z": 0.454,
+      "z_range": "[0.39, 0.50]",
+      "mean_score": 703.9,
+      "std_score": 38.2,
+      "min_score": 573,
+      "max_score": 753
+    },
+    {
+      "decile": 6,
+      "n": 20,
+      "mean_z": 0.559,
+      "z_range": "[0.50, 0.60]",
+      "mean_score": 740.5,
+      "std_score": 24.0,
+      "min_score": 693,
+      "max_score": 788
+    },
+    {
+      "decile": 7,
+      "n": 20,
+      "mean_z": 0.648,
+      "z_range": "[0.60, 0.70]",
+      "mean_score": 759.5,
+      "std_score": 17.1,
+      "min_score": 723,
+      "max_score": 785
+    },
+    {
+      "decile": 8,
+      "n": 20,
+      "mean_z": 0.767,
+      "z_range": "[0.71, 0.82]",
+      "mean_score": 787.5,
+      "std_score": 22.3,
+      "min_score": 748,
+      "max_score": 829
+    },
+    {
+      "decile": 9,
+      "n": 20,
+      "mean_z": 0.876,
+      "z_range": "[0.83, 0.93]",
+      "mean_score": 820.8,
+      "std_score": 13.8,
+      "min_score": 796,
+      "max_score": 845
+    },
+    {
+      "decile": 10,
+      "n": 20,
+      "mean_z": 0.962,
+      "z_range": "[0.93, 1.00]",
+      "mean_score": 834.0,
+      "std_score": 13.7,
+      "min_score": 801,
+      "max_score": 851
+    }
+  ],
+  "validity_scope_note": "Checks internal consistency and construct monotonicity on synthetic shops parameterized by latent health z; NOT real credit default validation."
+}

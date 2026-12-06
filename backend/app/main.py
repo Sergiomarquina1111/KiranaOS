@@ -13,7 +13,7 @@ app = FastAPI(title="Kirana OS API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=config.CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -33,8 +33,26 @@ def load_voice_model():
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "version": "2.0.0",
+        "auth_mode": config.AUTH_MODE,
+        "llm_mode": config.LLM_MODE,
+        "storage_backend": config.STORAGE_BACKEND,
+        "demo_mode": config.AUTH_MODE == "dev",
+    }
 
 
-for router in (products.router, sales.router, udhaar.router, dashboard.router, agent.router):
+for router in (
+    shop.router,
+    products.router,
+    inventory.router,
+    forecast.router,
+    score.router,
+    sales.router,
+    udhaar.router,
+    dashboard.router,
+    agent.router,
+    voice.router,
+):
     app.include_router(router)
