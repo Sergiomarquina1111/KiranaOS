@@ -1,33 +1,15 @@
 import logging
-from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app import config
-from app.core.llm import OllamaProvider
-from app.routes import agent, dashboard, forecast, inventory, products, sales, score, shop, udhaar, voice
+from app.config import CORS_ORIGINS
+from app.routes import agent, dashboard, products, sales, udhaar
+from app.services.llm import ModelNotReady, get_llm
 
-logger = logging.getLogger(__name__)
+log = logging.getLogger("kirana_os")
 
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    if config.AUTH_MODE == "dev":
-        logger.warning(
-            "SECURITY WARNING: AUTH_MODE=dev is active (DEMO-ONLY fixed shop uid=%s). Never use in production.",
-            config.DEMO_SHOP_UID,
-        )
-    if config.LLM_MODE == "live":
-        try:
-            ms = OllamaProvider().warm_up(timeout=15.0)
-            logger.info("Warmed Ollama model %s in %.1f ms", config.OLLAMA_MODEL, ms)
-        except Exception as exc:
-            logger.warning("Ollama warm-up skipped (%s): %s", config.OLLAMA_MODEL, exc)
-    yield
-
-
-app = FastAPI(title="Kirana OS API", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="Kirana OS API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -35,6 +17,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+def load_voice_model():
+    """Load the AI model when the server starts, so the first voice command is not slow."""
+    try:
+        get_llm()
+        log.info("Voice model loaded.")
+    except ModelNotReady as e:
+        log.warning("Voice assistant is off: %s", e)
+    except Exception as e:  # never stop the rest of the backend
+        log.warning("Voice assistant is off: unexpected error: %s", e)
 
 
 @app.get("/health")

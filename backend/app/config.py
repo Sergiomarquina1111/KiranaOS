@@ -14,25 +14,16 @@ STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "auto").lower()
 LOCAL_STORE_PATH = os.getenv("LOCAL_STORE_PATH", "").strip()
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
 
-DEFAULT_UPI_VPA = os.getenv("DEFAULT_UPI_VPA", "kiranaos@upi")
-DEFAULT_CREDIT_LIMIT = float(os.getenv("DEFAULT_CREDIT_LIMIT", "5000"))
-
-LLM_MODE = os.getenv("LLM_MODE", "off").lower()  # live | replay | off
-OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
-OLLAMA_KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE", "10m")
-OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "1024"))
-OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "128"))
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "45"))
-LLM_CACHE_PATH = os.getenv(
-    "LLM_CACHE_PATH", str(BASE_DIR / "evals" / "cache" / "llm_replay.json")
+# Local AI model (llama.cpp). The file is downloaded by build.bat from MODEL_URL.
+MODEL_PATH = os.getenv("MODEL_PATH", "models/qwen2.5-3b-instruct-q4_0.gguf")
+MODEL_URL = os.getenv(
+    "MODEL_URL",
+    "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_0.gguf",
 )
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-GEMINI_TIER3_ENABLED = os.getenv("GEMINI_TIER3_ENABLED", "false").lower() == "true"
-OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "").strip().rstrip("/")
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-VOICE_CONFIDENCE_THRESHOLD = float(os.getenv("VOICE_CONFIDENCE_THRESHOLD", "0.60"))
-AGENT_CONFIDENCE_THRESHOLD = float(os.getenv("AGENT_CONFIDENCE_THRESHOLD", "0.75"))
-AGENT_CONFIRM_SECRET = os.getenv("AGENT_CONFIRM_SECRET", "kirana-dev-confirm-secret")
+# -1 = offload every layer to the GPU through OpenCL (if the build supports it). 0 = CPU only.
+N_GPU_LAYERS = int(os.getenv("N_GPU_LAYERS", "-1"))
+N_CTX = int(os.getenv("N_CTX", "4096"))
+
+# UPI payee for the demo QR code. Put your UPI ID here, for example shop@okhdfcbank.
+UPI_VPA = os.getenv("UPI_VPA", "")
+UPI_PAYEE_NAME = os.getenv("UPI_PAYEE_NAME", "Kirana OS Store")

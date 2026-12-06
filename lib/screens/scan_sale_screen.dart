@@ -4,7 +4,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../services/api_client.dart';
 import '../services/auth_service.dart';
-import '../state/providers.dart';
+import 'voice_command_screen.dart';
 
 class ScanSaleScreen extends ConsumerStatefulWidget {
   const ScanSaleScreen({super.key});
@@ -80,6 +80,13 @@ class _ScanSaleScreenState extends ConsumerState<ScanSaleScreen> {
       appBar: AppBar(
         title: const Text('Scan & Sell'),
         actions: [
+          IconButton(
+            tooltip: 'Voice assistant',
+            icon: const Icon(Icons.mic),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const VoiceCommandScreen()),
+            ),
+          ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),

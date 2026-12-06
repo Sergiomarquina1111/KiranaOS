@@ -32,6 +32,12 @@ def record_scanned_sale(sale: SaleIn, store: ShopStore = Depends(get_shop_store)
     }
 
 
+@router.post("/scan")
+def record_scanned_sale(sale: SaleIn):
+    db = get_db()
+    return _record_sale(db.transaction(), db, sale)
+
+
 @router.get("/recent")
 def recent_sales(limit: int = 20, store: ShopStore = Depends(get_shop_store)):
     return store.list_sales(limit=limit)

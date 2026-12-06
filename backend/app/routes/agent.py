@@ -1,76 +1,47 @@
-from __future__ import annotations
-
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.auth import current_user
-from app.core.tenancy import ShopStore, get_shop_store
-from app.services.agent.copilot import run_agent_chat
-from app.services.agent.guardrails import confirm_and_execute_action
+from app.firebase_client import get_db
+from app.services.llm import ModelNotReady
 from app.services.stock_agent import plan_reorders
+from app.services.voice_agent import confirm_plan, plan_command
 
 router = APIRouter(prefix="/agent", tags=["agent"], dependencies=[Depends(current_user)])
 
 
-class AgentChatIn(BaseModel):
-    question: str = Field(min_length=1, max_length=800)
-    mode: Literal["auto", "deterministic", "cascade", "deterministic_only", "llm_only"] = "cascade"
-    allow_llm_rephrase: bool = False
+class CommandIn(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
 
 
-class ActionConfirmIn(BaseModel):
-    confirmation_token: str = Field(min_length=1)
+class ConfirmIn(BaseModel):
+    plan_id: str
+    payment: Literal["cash", "upi"] = "cash"
+
+
+def _load_products(db) -> list[dict]:
+    return [{"id": d.id, **d.to_dict()} for d in db.collection("products").stream()]
+
+
+@router.post("/command")
+def voice_command(body: CommandIn):
+    """Understands one English sentence. Sales are returned for confirmation, not saved yet."""
+    db = get_db()
+    try:
+        return plan_command(body.text, _load_products(db))
+    except ModelNotReady as e:
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@router.post("/confirm")
+def voice_confirm(body: ConfirmIn):
+    """Saves a sale the shopkeeper has confirmed on screen."""
+    return confirm_plan(body.plan_id, body.payment, get_db())
 
 
 @router.get("/reorder-plan")
-def reorder_plan(store: ShopStore = Depends(get_shop_store)):
-    products = store.list_products()
-    return {"shop_id": store.uid, "actions": plan_reorders(products)}
-
-
-@router.post("/chat")
-def agent_chat(payload: AgentChatIn, store: ShopStore = Depends(get_shop_store)):
-    is_det = payload.mode in {"deterministic", "deterministic_only"}
-    planner_mode = "cascade" if payload.mode == "auto" else ("deterministic_only" if is_det else payload.mode)
-    return run_agent_chat(
-        store=store,
-        question=payload.question,
-        force_deterministic=is_det,
-        planner_mode=planner_mode,
-        allow_llm_rephrase=payload.allow_llm_rephrase,
-    )
-
-
-@router.get("/runs")
-def list_agent_runs(limit: int = 20, store: ShopStore = Depends(get_shop_store)):
-    safe_limit = max(1, min(limit, 50))
-    return {"shop_id": store.uid, "runs": store.list_agent_runs(limit=safe_limit)}
-
-
-@router.get("/runs/{run_id}")
-def get_agent_run(run_id: str, store: ShopStore = Depends(get_shop_store)):
-    run = store.get_agent_run(run_id)
-    if run is None:
-        raise HTTPException(status_code=404, detail="Agent run not found for this shop")
-    return run
-
-
-@router.post("/actions/{action_id}/confirm")
-def confirm_agent_action(
-    action_id: str,
-    payload: ActionConfirmIn,
-    store: ShopStore = Depends(get_shop_store),
-):
-    return confirm_and_execute_action(
-        store=store,
-        action_id=action_id,
-        confirmation_token=payload.confirmation_token,
-    )
-
-
-@router.get("/purchase-orders")
-def list_purchase_orders(limit: int = 20, store: ShopStore = Depends(get_shop_store)):
-    safe_limit = max(1, min(limit, 50))
-    return {"shop_id": store.uid, "purchase_orders": store.list_purchase_orders(limit=safe_limit)}
+def reorder_plan():
+    products = _load_products(get_db())
+    return {"actions": plan_reorders(products)}
