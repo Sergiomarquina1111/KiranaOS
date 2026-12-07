@@ -31,67 +31,14 @@ class HomeScreen extends ConsumerWidget {
 
   Future<void> _showServerDialog(BuildContext context, WidgetRef ref) async {
     final current = ref.read(serverUrlProvider);
-    final ctrl = TextEditingController(text: current);
-    await showDialog<void>(
+    final saved = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Backend Server URL'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Enter your PC Wi-Fi/hotspot URL (from ipconfig) or use 127.0.0.1:8001 over USB adb reverse.',
-              style: AppText.bodyMuted.copyWith(fontSize: 12),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: ctrl,
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
-                labelText: 'Server URL',
-                hintText: 'http://192.168.1.5:8001',
-              ),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                ActionChip(
-                  label: const Text('USB (127.0.0.1:8001)'),
-                  onPressed: () => ctrl.text = 'http://127.0.0.1:8001',
-                ),
-                ActionChip(
-                  label: const Text('Build Default'),
-                  onPressed: () => ctrl.text = AppConfig.defaultApiBaseUrl,
-                ),
-              ],
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              var raw = ctrl.text.trim();
-              if (raw.isNotEmpty && !raw.startsWith('http://') && !raw.startsWith('https://')) {
-                raw = 'http://$raw';
-              }
-              AppConfig.setRuntimeBaseUrl(raw);
-              ref.read(serverUrlProvider.notifier).state = AppConfig.apiBaseUrl;
-              Navigator.of(ctx).pop();
-              _refreshAll(ref);
-            },
-            child: const Text('Save & Connect'),
-          ),
-        ],
-      ),
+      builder: (_) => _ServerUrlDialog(initialUrl: current),
     );
-    ctrl.dispose();
+    if (saved == null || !context.mounted) return;
+    AppConfig.setRuntimeBaseUrl(saved);
+    ref.read(serverUrlProvider.notifier).state = AppConfig.apiBaseUrl;
+    _refreshAll(ref);
   }
 
   @override
@@ -115,17 +62,18 @@ class HomeScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text('Namaste, Dukaandar', style: AppText.bodyMuted),
-                            if (AppConfig.demoMode) ...[
-                              const SizedBox(width: 8),
+                            if (AppConfig.demoMode)
                               const StatusPill(
                                 text: 'DEMO MODE',
                                 background: AppColors.accentSoft,
                                 foreground: Color(0xFF8A5A16),
                               ),
-                            ],
                           ],
                         ),
                         const SizedBox(height: 2),
@@ -413,6 +361,95 @@ class _ErrorBanner extends StatelessWidget {
           TextButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),
+    );
+  }
+}
+
+class _ServerUrlDialog extends StatefulWidget {
+  final String initialUrl;
+  const _ServerUrlDialog({required this.initialUrl});
+
+  @override
+  State<_ServerUrlDialog> createState() => _ServerUrlDialogState();
+}
+
+class _ServerUrlDialogState extends State<_ServerUrlDialog> {
+  late final TextEditingController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.initialUrl);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    var raw = _ctrl.text.trim();
+    if (raw.isNotEmpty && !raw.startsWith('http://') && !raw.startsWith('https://')) {
+      raw = 'http://$raw';
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.of(context).pop(raw);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Backend Server URL'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Enter your PC Wi-Fi/hotspot URL (from ipconfig) or use 127.0.0.1:8001 over USB adb reverse.',
+            style: AppText.bodyMuted.copyWith(fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _ctrl,
+            keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _save(),
+            decoration: const InputDecoration(
+              labelText: 'Server URL',
+              hintText: 'http://10.64.139.74:8001',
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              ActionChip(
+                label: const Text('USB (127.0.0.1:8001)'),
+                onPressed: () => _ctrl.text = 'http://127.0.0.1:8001',
+              ),
+              ActionChip(
+                label: const Text('Build Default'),
+                onPressed: () => _ctrl.text = AppConfig.defaultApiBaseUrl,
+              ),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            Navigator.of(context).pop();
+          },
+          child: const Text('Cancel'),
+        ),
+        ElevatedButton(
+          onPressed: _save,
+          child: const Text('Save & Connect'),
+        ),
+      ],
     );
   }
 }
