@@ -11,8 +11,9 @@ class AppConfig {
   static const String _envApiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: '');
   static const bool demoMode = bool.fromEnvironment('DEMO', defaultValue: false);
   static const String devUid = String.fromEnvironment('DEV_UID', defaultValue: 'demo-shop');
+  static String? runtimeBaseUrlOverride;
 
-  static String get apiBaseUrl {
+  static String get defaultApiBaseUrl {
     if (_envApiBaseUrl.isNotEmpty) {
       return _normalizeBaseUrl(_envApiBaseUrl);
     }
@@ -25,6 +26,19 @@ class AppConfig {
       // dotenv may not be initialized in unit/widget tests or when assets/.env is absent
     }
     return 'http://10.0.2.2:8000';
+  }
+
+  static String get apiBaseUrl {
+    final override = runtimeBaseUrlOverride?.trim();
+    if (override != null && override.isNotEmpty) {
+      return _normalizeBaseUrl(override);
+    }
+    return defaultApiBaseUrl;
+  }
+
+  static void setRuntimeBaseUrl(String? raw) {
+    final trimmed = raw?.trim();
+    runtimeBaseUrlOverride = (trimmed == null || trimmed.isEmpty) ? null : _normalizeBaseUrl(trimmed);
   }
 
   static String _normalizeBaseUrl(String raw) {

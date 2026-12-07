@@ -22,9 +22,76 @@ class HomeScreen extends ConsumerWidget {
     ref.invalidate(dashboardSummaryProvider);
     ref.invalidate(inventoryVelocityProvider);
     ref.invalidate(scoreProvider);
+    ref.invalidate(productsProvider);
+    ref.invalidate(customersProvider);
     try {
       await ref.read(dashboardSummaryProvider.future);
     } catch (_) {}
+  }
+
+  Future<void> _showServerDialog(BuildContext context, WidgetRef ref) async {
+    final current = ref.read(serverUrlProvider);
+    final ctrl = TextEditingController(text: current);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Backend Server URL'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Enter your PC Wi-Fi/hotspot URL (from ipconfig) or use 127.0.0.1:8001 over USB adb reverse.',
+              style: AppText.bodyMuted.copyWith(fontSize: 12),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: ctrl,
+              keyboardType: TextInputType.url,
+              decoration: const InputDecoration(
+                labelText: 'Server URL',
+                hintText: 'http://192.168.1.5:8001',
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                ActionChip(
+                  label: const Text('USB (127.0.0.1:8001)'),
+                  onPressed: () => ctrl.text = 'http://127.0.0.1:8001',
+                ),
+                ActionChip(
+                  label: const Text('Build Default'),
+                  onPressed: () => ctrl.text = AppConfig.defaultApiBaseUrl,
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              var raw = ctrl.text.trim();
+              if (raw.isNotEmpty && !raw.startsWith('http://') && !raw.startsWith('https://')) {
+                raw = 'http://$raw';
+              }
+              AppConfig.setRuntimeBaseUrl(raw);
+              ref.read(serverUrlProvider.notifier).state = AppConfig.apiBaseUrl;
+              Navigator.of(ctx).pop();
+              _refreshAll(ref);
+            },
+            child: const Text('Save & Connect'),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
   }
 
   @override
@@ -65,6 +132,11 @@ class HomeScreen extends ConsumerWidget {
                         Text('Kirana OS Counter', style: AppText.h1),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'Server URL',
+                    onPressed: () => _showServerDialog(context, ref),
+                    icon: const Icon(Icons.dns_outlined, color: AppColors.primary),
                   ),
                   IconButton(
                     tooltip: 'Barcode Scan',
@@ -194,8 +266,9 @@ class HomeScreen extends ConsumerWidget {
               summaryAsync.when(
                 loading: () => const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
                 error: (err, _) => _ErrorBanner(
-                  message: 'Could not load KPIs: $err',
+                  message: 'Could not load KPIs (${ref.watch(serverUrlProvider)}): $err',
                   onRetry: () => ref.invalidate(dashboardSummaryProvider),
+                  onConfigureServer: () => _showServerDialog(context, ref),
                 ),
                 data: (summary) => GridView.count(
                   crossAxisCount: 2,
@@ -321,7 +394,8 @@ class HomeScreen extends ConsumerWidget {
 class _ErrorBanner extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
-  const _ErrorBanner({required this.message, required this.onRetry});
+  final VoidCallback? onConfigureServer;
+  const _ErrorBanner({required this.message, required this.onRetry, this.onConfigureServer});
 
   @override
   Widget build(BuildContext context) {
@@ -334,6 +408,8 @@ class _ErrorBanner extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(message, style: AppText.body.copyWith(color: AppColors.danger))),
+          if (onConfigureServer != null)
+            TextButton(onPressed: onConfigureServer, child: const Text('Server IP')),
           TextButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),

@@ -1,10 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../config/app_config.dart';
 import '../models/models.dart';
 import '../repositories/kirana_repository.dart';
 import '../services/api_client.dart';
 
-final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
+final serverUrlProvider = StateProvider<String>((ref) => AppConfig.apiBaseUrl);
+
+final apiClientProvider = Provider<ApiClient>((ref) {
+  final url = ref.watch(serverUrlProvider);
+  return ApiClient(baseUrl: url);
+});
 
 final kiranaRepositoryProvider = Provider<KiranaRepository>(
   (ref) => KiranaRepository(ref.watch(apiClientProvider)),
