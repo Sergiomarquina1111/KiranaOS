@@ -111,52 +111,29 @@ We evaluated 120 simulated days across `n=20` paired seeds (`healthy`, `average`
 
 ---
 
-## Full version (v0.3): backend, login, scan-to-sell, and voice assistant
+## 8. Viva FAQ (Examiner Questions)
 
-There are three build files:
-
-- **`build_backend.bat`** sets up and runs the backend. Run it from "x64 Native Tools Command Prompt for VS". It installs Python packages, llama.cpp (OpenCL, with CPU fallback), the AI model, and sample products, then starts the server. Leave its window open.
-- **`build_flutter.bat`** sets up and runs the Flutter app. Run it once the backend is up.
-- **`build.bat`** runs both: it opens the backend in its own window, then starts the Flutter app.
-
-Double-clicking also works, because the backend file finds Visual Studio on its own. It installs and sets up:
-
-- Python environment and backend packages (FastAPI, Firebase)
-- The local AI engine (llama.cpp), built with OpenCL for PCs without an NVIDIA GPU. It falls back to a CPU build if OpenCL is not available.
-- The AI model (about 2 GB, downloaded once)
-- Android permissions for camera, microphone, and internet
-- Sample products in Firestore (once)
-- The backend server, in its own window
-- The Flutter app, on your emulator or phone
-
-Before the first run, copy these files into place (they are not in this zip because they contain your private keys):
-
-- `lib\firebase_options.dart` (from `flutterfire configure`)
-- `backend\serviceAccountKey.json` (from the Firebase console)
-
-Optional: set `UPI_VPA` in `backend\.env` to your UPI ID to show payment QR codes.
-
-### Using the voice assistant (English)
-
-1. Open the app, sign in, and tap the mic icon at the top of the Sell screen.
-2. Tap the mic and say, for example: "five Parle-G and two Rin sold".
-3. Check the list and total on the screen, then tap **Paid in cash** or **Show UPI QR**.
-4. Ask questions too, such as "how much Maggi is left?"
-
-Nothing is saved until you confirm. Stock is checked again at the moment of saving.
-
-### Files
-
-- `build.bat`: the single build and run file
-- `backend\app\services\llm.py`: loads the llama.cpp model
-- `backend\app\services\voice_agent.py`: plans, checks, and saves voice commands
-- `backend\app\routes\agent.py`: `/agent/command` (understand) and `/agent/confirm` (save)
-- `lib\screens\voice_command_screen.dart`: the voice screen
-- `OPENCL_NOTES.txt`: what to do if the OpenCL build does not work
-- `docs\SETUP_FIREBASE.md`: one-time Firebase setup
-
-### Future scope
-
-- Hindi, Marathi, and other Indian languages (the speech and the model prompt both need changing)
-- Udhaar and reminders through voice
-- A payment provider integration so UPI payments are confirmed automatically
+1. **Why use a confidence-gated cascade instead of sending every voice or chat query to the LLM?**
+   Empirical ablations show Tier 1 handles **85% on the dev set and 85% (6/40 escalated) on templated test** at `92.39 ms` median latency (with a `~17.2 s` p95 tail on escalated CPU calls), lifting templated exact-cart accuracy (`0.875 -> 0.950`, CI `[0.875, 1.000]`) while avoiding `13.7 s` (`p50`) per query on `qwen2.5:3b` (`0.650` Exact Cart). On the untuned **Externally Authored (Claude)** set (`n=30`), Tier 1 + Cascade scored `0.733` Exact Cart vs LLM-only `0.667`, but revealed Tier 1 overconfidence (`0.85-0.90`) on 7 of 8 failures where `qwen2.5:3b` achieved higher Item F1 (`0.944` vs `0.878`) ([latest.md](backend/evals/results/latest.md), [docs/test-report.md](docs/test-report.md)).
+2. **Why run local 3B Ollama (`qwen2.5:3b`) instead of calling a frontier cloud API for everything?**
+   Kirana margins are thin and counter connectivity fluctuates; keeping parsing local eliminates API spend (`$0.0000 / 1k` tokens) and preserves data privacy while capping GPU-free CPU load via `num_ctx=1024`, `num_predict=128`, and `keep_alive=10m` (optional Gemini Tier 3 stays behind `GEMINI_TIER3_ENABLED`).
+3. **How do guardrails stop the Copilot agent from corrupting balances or placing unauthorized POs?**
+   `TOOL_REGISTRY` exposes only read and draft tools (zero mutations). Draft tools store `status="draft"` and return a single-use HMAC-SHA256 `confirmation_token` (`300 s` TTL, bound to `uid`, `action_id`, and payload SHA-256) that must be tapped by the user and verified inside an atomic `execute_agent_action` lock/transaction (`409` on replay). See [docs/threat-model.md](docs/threat-model.md).
+4. **Why use synthetic data, and how should evaluators interpret your metrics?**
+   Without access to real shop POS ledgers or MSME loan defaults, synthetic multi-profile generation (`healthy`, `average`, `stressed`) lets us test leak-free pipeline boundaries and edge cases reproducibly (`seed=42`). All synthetic accuracy and simulation figures are upper-bound engineering benchmarks, explicitly disclosed in [docs/eval_validity.md](docs/eval_validity.md).
+5. **Isn't the forecast policy gain just coming from holding more stock? Couldn't I raise `reorder_level`?**
+   Yes, our unmatched `1.0x` snapshot mostly held more buffer. When we ran a matched-inventory sweep across `m in [0.6..2.5]` (`eval_policy.py`), both curves traced an equivalent working-capital frontier; `Forecast + safety` outperforms scaled baseline mainly at high service targets (`z >= 1.65`) while offering automatic demand adaptation and an explicit `z` dial ([policy_latest.md](backend/evals/results/policy_latest.md)).
+6. **Why did the baseline have a lower stockout rate than Forecast on the `stressed` shop (`0.41%` vs `0.59%`)?**
+   Because `seed_shop.py` keeps static catalog `reorder_level` values unchanged even when `stressed` sales drop to `0.65x`, causing the `1.0x` baseline to over-hold inventory (`Rs 25,386` vs `Rs 23,999`). Under matched inventory (`z=1.00..2.00`), the forecast policy adapts downward and achieves lower lost sales (`-Rs 82` to `-Rs 668`).
+7. **Why add a `3:1` asymmetric stockout penalty in forecast selection, and did it change anything?**
+   Under-forecasting risks lost daily counter sales while minor over-forecasting mostly shifts timing on staples. Replacing symmetric WAPE selection on early cutoffs switched `fast` from negatively biased `croston_sba` (`-0.0859` bias) to `ewma` (`-0.0024` bias, test asym cost `0.9438` vs `1.0315`) and `medium` to pooled `lightgbm` (`1.2459` vs `1.3067`), though test margins are modest ([forecast_latest.md](backend/evals/results/forecast_latest.md)).
+8. **Why does simple `ewma` match or beat `lightgbm` on fast/intermittent SKUs, and why is intermittent WAPE `> 1.0`?**
+   With only ~60-90 days of sparse Poisson daily counts per SKU, heavy tree lag models overfit small noise whereas `ewma` and `croston_sba` preserve smooth level estimates cleanly. Sparse SKUs (`~0.35` units/day) have extreme day-to-day zero variance, making single-week point forecasts inherently noisy (`WAPE 1.17-1.31`).
+9. **What does the `0.9619` Spearman correlation on 200 synthetic shops prove vs NOT prove?**
+   Because the generator's `latent_z` parameter drives the same operational KPIs read by `compute_score_from_state`, `rho=0.9619` only confirms internal monotonic consistency (checking the scorecard pipeline has no sign inversions, plus expected middle-decile Gaussian scatter such as `D5` dipping to `573`). It is **not** predictive credit-default validation ([score_validity_latest.md](backend/evals/results/score_validity_latest.md)).
+10. **How is prompt injection defended if malicious text enters a customer note or chat prompt?**
+    Planner tool selection ignores free-form instructions outside the strict Pydantic schema + `TOOL_REGISTRY` allowlist (zero mutation tools exist); `sanitizer.py` strips injection phrases/tags and wraps tool data in `<tool_data untrusted="true">`; `groundedness.py` verifies numbers and entities match tool outputs (`16/16` on a self-written red-team suite; on external test `agent_gold_human.jsonl`, `TOOL_REGISTRY` blocked mutations on `agh-24`/`agh-25`, though deterministic `_is_unsafe_request` missed Hinglish `"maaf kar do"` until escalated/reported honestly).
+11. **Why require an explicit `AUTH_MODE=dev` flag for demos instead of disabling auth cleanly for testing?**
+    Defaulting `AUTH_MODE=firebase` (`AUTH_ENABLED=true`) is implemented (real Firebase login not yet tested on a device) and fails closed (`401` tested in CI without `AUTH_MODE=dev`), preventing accidental unauthenticated exposure if env config is omitted ([docs/threat-model.md](docs/threat-model.md)).
+12. **What parts of Kirana OS v2 are currently unverified on real hardware or human data?**
+    Live Firebase Emulator execution (`firestore.rules` are written, statically tested; not emulator-verified), real Firebase login on a physical device, interactive Realme phone UI walkthrough (mic ASR, WhatsApp app launch, barcode camera), and larger merchant-recorded voice corpora beyond the small-`n` Externally Authored (Claude) sets (`n=30` voice, `n=25` agent) ([docs/test-report.md](docs/test-report.md)).

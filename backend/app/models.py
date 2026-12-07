@@ -21,7 +21,25 @@ class ProductIn(BaseModel):
     reorder_level: int = Field(default=5, ge=0)
     category: str = "General"
     unit: str = "pc"
-    aliases: list[str] = Field(default_factory=list, description="Other names the shopkeeper may say")
+    supplier_quotes: list[SupplierQuoteIn] = Field(default_factory=list)
+
+
+class CheckoutItemIn(BaseModel):
+    sku: str = Field(min_length=1, description="SKU id or product barcode")
+    qty: int = Field(default=1, ge=1)
+
+
+class PaymentIn(BaseModel):
+    mode: Literal["cash", "upi", "udhaar"] = "cash"
+    upi_ref: str | None = None
+
+
+class CheckoutIn(BaseModel):
+    items: list[CheckoutItemIn] = Field(min_length=1)
+    payment: PaymentIn = Field(default_factory=PaymentIn)
+    customer_id: str | None = None
+    idempotency_key: str | None = Field(default=None, min_length=1)
+    note: str | None = None
 
 
 class SaleIn(BaseModel):

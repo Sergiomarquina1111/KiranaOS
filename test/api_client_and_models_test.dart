@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:kirana_os/config/app_config.dart';
 import 'package:kirana_os/models/models.dart';
 import 'package:kirana_os/repositories/kirana_repository.dart';
 import 'package:kirana_os/services/api_client.dart';
@@ -258,6 +259,13 @@ void main() {
       expect(velItem.quoteWorstPrice, 8.5);
       expect(velItem.quoteSavingsAmount, closeTo(1.1, 0.01));
       expect(requestsSeen, containsAll(['POST /products', 'GET /agent/runs', 'GET /agent/purchase-orders', 'POST /agent/chat']));
+    });
+
+    test('AppConfig runtimeBaseUrlOverride normalizes and resets cleanly', () {
+      AppConfig.setRuntimeBaseUrl('http://192.168.1.99:8001/');
+      expect(AppConfig.apiBaseUrl, 'http://192.168.1.99:8001');
+      AppConfig.setRuntimeBaseUrl('');
+      expect(AppConfig.apiBaseUrl, AppConfig.defaultApiBaseUrl);
     });
   });
 }

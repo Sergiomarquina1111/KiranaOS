@@ -1,7 +1,7 @@
 name: kirana_os
 description: "Kirana OS - zero-friction operating system for Indian kirana stores."
 publish_to: 'none'
-version: 0.3.0+1
+version: 2.0.0+1
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -20,7 +20,8 @@ dependencies:
   material_ui: ^1.11.1
   mobile_scanner: ^5.2.3
   speech_to_text: ^7.0.0
-  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.0
+  uuid: ^4.5.0
 
 dev_dependencies:
   flutter_test:
